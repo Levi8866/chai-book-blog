@@ -1,6 +1,26 @@
 ---
 const books = await import('../data/books.js').catch(() => ({ all: [] }));
 const list = Array.isArray(books.all) ? books.all : [];
+const sorted = [...list].sort((a,b) => (b.date||'').localeCompare(a.date||''));
+
+// 每本书稳定封面色卡（基于 slug hash，从暗色/琥珀金系中选）
+const palettes = [
+  { bg:'#c8a24b', fg:'#11141b' }, // 琥珀金
+  { bg:'#8a7438', fg:'#f5f1e6' }, // 深金
+  { bg:'#343e55', fg:'#e8e6e1' }, // 藏蓝
+  { bg:'#3d3a2e', fg:'#e3c878' }, // 橄榄
+  { bg:'#4a2f2b', fg:'#e8c6a0' }, // 赭红
+  { bg:'#23424a', fg:'#cfe0dc' }, // 黛青
+];
+function shade(slug){
+  let h = 0;
+  for (const c of String(slug)) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  return palettes[h % palettes.length];
+}
+function firstWord(title){
+  const m = String(title).match(/《([^》]+)》/);
+  return (m ? m[1] : String(title).trim()).slice(0,1);
+}
 ---
 
 <!doctype html>
@@ -8,44 +28,123 @@ const list = Array.isArray(books.all) ? books.all : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="利维的拆书笔记与认知漫游" />
-    <title>拆书沉浮 - 认知策展</title>
+    <meta name="description" content="拆书沉浮 · 利维的认知策展。把一本书嚼碎，再喂给今天的自己。" />
+    <title>拆书沉浮 · 认知策展</title>
     <style>
-      :root { --bg:#fafafa; --fg:#1f2937; --accent:#7c3aed; --muted:#6b7280; }
+      :root {
+        --ink:#e8e6e1; --bg:#11141b; --bg-2:#171b24;
+        --gold:#c8a24b; --gold-dim:#8a7438; --muted:#8a8f9c;
+        --card:#1a1f2c; --line:#2a3040; --accent:#d6b65e;
+      }
       * { box-sizing:border-box; }
-      body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; }
-      header { border-bottom:1px solid #e5e7eb; padding:24px; background:#fff; }
-      .wrap { max-width:780px; margin:0 auto; padding:0 20px; }
-      h1 { font-size:1.6rem; margin:8px 0 4px; }
-      .tagline { color:var(--muted); margin:0 0 12px; }
-      main { padding:32px 20px; }
-      .book-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:20px 24px; margin-bottom:18px; transition:box-shadow .2s; }
-      .book-card:hover { box-shadow:0 4px 14px rgba(0,0,0,.06); }
-      .book-card h2 { margin:0 0 6px; font-size:1.15rem; }
-      .book-card h2 a { color:var(--fg); text-decoration:none; }
-      .book-card h2 a:hover { color:var(--accent); }
-      .book-card p { margin:0; color:var(--muted); font-size:.95rem; }
-      .meta { color:#9ca3af; font-size:.82rem; margin-top:8px; }
-      footer { border-top:1px solid #e5e7eb; padding:20px; text-align:center; color:#9ca3af; font-size:.85rem; }
+      body {
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:Georgia,"Noto Serif SC","Songti SC",serif; line-height:1.8;
+      }
+      /* 右侧书脊纹理 */
+      body::after {
+        content:""; position:fixed; top:0; right:0; height:100%; width:1px;
+        background:linear-gradient(to bottom,transparent,var(--gold-dim),transparent);
+        opacity:.35;
+      }
+      header {
+        padding:56px 24px 40px; text-align:center;
+        background:radial-gradient(1200px 400px at 50% -50%, #1d2330, var(--bg));
+        border-bottom:1px solid var(--line); position:relative;
+      }
+      .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+      .wordmark {
+        display:inline-block; letter-spacing:.35em; font-size:1.05rem;
+        color:var(--gold); text-transform:uppercase; margin-bottom:14px;
+      }
+      h1 {
+        font-size:2.5rem; margin:0 0 14px; font-weight:600;
+        background:linear-gradient(180deg,#fff,var(--ink));
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+      }
+      .tagline { color:var(--muted); font-size:1.05rem; margin:0 0 6px; font-style:italic; }
+      .quote {
+        display:block; margin:18px auto 0; max-width:520px; color:var(--gold-dim);
+        font-size:.92rem; font-style:italic;
+      }
+      main { padding:40px 24px 60px; }
+      .lede {
+        max-width:760px; margin:0 auto 32px; color:var(--muted);
+        font-size:.95rem; text-align:center;
+        border-top:1px solid var(--line); padding-top:22px;
+      }
+      .books { max-width:760px; margin:0 auto; }
+      .book {
+        background:var(--card); border:1px solid var(--line); border-radius:4px;
+        padding:18px 24px; margin-bottom:14px;
+        display:flex; gap:18px; align-items:stretch;
+        text-decoration:none; color:inherit; position:relative;
+        transition:transform .15s ease, border-color .2s, background .2s;
+      }
+      .book:hover { transform:translateX(4px); border-color:var(--gold-dim); background:#1c2231; }
+      .book-spine {
+        flex:0 0 54px; border-radius:3px; display:flex; align-items:center; justify-content:center;
+        font-family:Georgia,"Noto Serif SC",serif; font-size:1.5rem; font-weight:700;
+        box-shadow:inset -3px 0 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
+      }
+      .book-body { flex:1; min-width:0; }
+      .book-num {
+        color:var(--gold-dim); font-size:.78rem; letter-spacing:.2em;
+        margin-bottom:4px; display:block;
+      }
+      .book h2 { margin:0 0 6px; font-size:1.18rem; font-weight:600; color:var(--ink); }
+      .book .src { color:var(--gold); font-size:.85rem; margin-bottom:8px; }
+      .book p { margin:0; color:var(--muted); font-size:.92rem; }
+      .book .date { margin-top:10px; color:#5b6170; font-size:.78rem; display:block; }
+      .empty { color:var(--muted); text-align:center; padding:60px 0; }
+      footer {
+        border-top:1px solid var(--line); padding:28px; text-align:center;
+        color:#5b6170; font-size:.82rem;
+      }
+      footer b { color:var(--gold-dim); font-weight:500; }
     </style>
   </head>
   <body>
     <header>
       <div class="wrap">
+        <span class="wordmark">认知策展 · 思想沉浮录</span>
         <h1>拆书沉浮</h1>
-        <p class="tagline">认知策展 · 把书里的东西变成自己的</p>
+        <p class="tagline">把一本书嚼碎，再喂给今天的自己。</p>
+        <span class="quote">—— 书的沉浮，就是读它的人的沉浮。</span>
       </div>
     </header>
-    <main class="wrap">
-      <p style="color:var(--muted)">共 {list.length} 篇拆书笔记</p>
-      {list.map(b => (
-        <article class="book-card">
-          <h2><a href={'/books/' + b.slug + '/'}>{b.title}</a></h2>
-          <p>{b.summary}</p>
-          <div class="meta">{b.author || ''} · 整理于 {b.date || ''}</div>
-        </article>
-      ))}
+
+    <main>
+      <div class="lede">
+        已策展 <b style="color:var(--gold)">{list.length}</b> 本书。每篇不是书评，是把一本书榨成能带走的东西——骨架、原则、盲点、可动手的实验。
+      </div>
+
+      {sorted.length ? (
+        <div class="books">
+          {sorted.map((b,i) => {
+            const s = shade(b.slug);
+            const fw = firstWord(b.title);
+            return (
+            <a class="book" href={'/books/' + b.slug + '/'}>
+              <div class="book-spine" style={`background:${s.bg};color:${s.fg}`}>{fw||'书'}</div>
+              <div class="book-body">
+                <span class="book-num">No.{String(i+1).padStart(2,'0')}</span>
+                <h2>{b.title}</h2>
+                {b.author && <div class="src">{b.author}</div>}
+                {b.summary && <p>{b.summary}</p>}
+                <span class="date">策展于 {b.date} · 沉浮之间</span>
+              </div>
+            </a>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="empty">暂无拆书，等待第一卷。</div>
+      )}
     </main>
-    <footer>© Levi · 拆书沉浮 · Cloudflare Pages</footer>
+
+    <footer>
+      <b>拆书沉浮</b> · 利维的认知策展 · 由 Cloudflare Pages 承载
+    </footer>
   </body>
 </html>

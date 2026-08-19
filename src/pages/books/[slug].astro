@@ -9,15 +9,75 @@ export function getStaticPaths() {
 }
 const { slug, title, author, summary, date } = Astro.props;
 
+// 每本书稳定封面色卡
+const palettes = [
+  { bg:'#c8a24b', fg:'#11141b' }, { bg:'#8a7438', fg:'#f5f1e6' },
+  { bg:'#343e55', fg:'#e8e6e1' }, { bg:'#3d3a2e', fg:'#e3c878' },
+  { bg:'#4a2f2b', fg:'#e8c6a0' }, { bg:'#23424a', fg:'#cfe0dc' },
+];
+function shade(s){
+  let h=0; for (const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0;
+  return palettes[h%palettes.length];
+}
+function firstWord(t){
+  const m=String(t).match(/《([^》]+)》/);
+  return (m?m[1]:String(t).trim()).slice(0,1);
+}
+const pal = shade(slug);
+
 // 读取该书拆书正文
 const booksDir = path.join(process.env.HOME, '.openclaw/workspace/books', slug);
 const files = fs.existsSync(booksDir) ? fs.readdirSync(booksDir) : [];
 let mdFile = files.find(f => f === 'LIGHT_notes.md')
   || files.find(f => f.endsWith('formatted.md'))
   || files.find(f => f.endsWith('.md') && f !== 'models.md');
+
+// 清理拆书笔记正文的元信息行，只保留可读正文
+// 目标：去掉「- 作者/书名/出版/主题/日期/方式/类型」元信息列表、顶部多余 YAML/分隔线、
+// 以及以元信息关键词开头的引用行（如 > 作者、> 拆解方式、> 出版），
+// 但保留真正有信息量的引言（不匹配元信息关键词的行）。
+function cleanMeta(md) {
+  const metaKw = /^(书名|作者|出版|主题|日期|方式|类型|体例|来源|拆解|整理|分类|标签|ISBN|定位)/;
+  let lines = md.split('\n');
+  // 去掉顶部连续的 YAML(frontmatter)块
+  let started = false;
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    // 跳过文件开头的 frontmatter：第一个非空行是 --- 且后面还有 ---
+    if (!started && i === 0 && l.trim() === '---') {
+      // 找到闭合的 ---
+      let end = -1;
+      for (let j = i + 1; j < lines.length; j++) {
+        if (lines[j].trim() === '---') { end = j; break; }
+      }
+      if (end > -1) { i = end; started = true; continue; }
+    }
+    started = true;
+    out.push(l);
+  }
+  // 过滤元信息行
+  const filtered = out.filter(l => {
+    const t = l.trim();
+    if (!t) return true;
+    // 列表元信息：- **作者** / - 作者 / - 书名: 等
+    if (/^[-*]\s+(?:\*{1,2})?(?:书名|作者|出版|主题|日期|方式|类型|体例|来源|拆解|整理|分类|标签|ISBN|定位)\s*[：:]/.test(t)) return false;
+    // 引用行仅剔除含元信息关键词的（保留引言/一句话核心）
+    if (/^>\s+/.test(t)) {
+      return !metaKw.test(t.replace(/^>\s+/, '').replace(/^\*{1,2}/, ''));
+    }
+    // 纯文本行：仅剔除以元信息关键词开头的（如「作者：xxx」「出版年：2018」
+    if (/^(?:书名|作者|出版|主题|日期|体例|来源|拆解类型|整理方式)\s*[：:]/.test(t)) return false;
+    return true;
+  });
+  // 去掉标题后连续的空行和多余分隔线
+  return filtered.join('\n').replace(/^\s*---\s*\n+/, '').trim();
+}
+
 let html = '';
 if (mdFile) {
-  const md = fs.readFileSync(path.join(booksDir, mdFile), 'utf-8');
+  const raw = fs.readFileSync(path.join(booksDir, mdFile), 'utf-8');
+  const md = cleanMeta(raw);
   const processor = await createMarkdownProcessor();
   html = (await processor.render(md)).code;
 }
@@ -30,38 +90,106 @@ if (mdFile) {
     <meta name="description" content={summary || title} />
     <title>{title} · 拆书沉浮</title>
     <style>
-      :root { --bg:#fafafa; --fg:#1f2937; --accent:#7c3aed; --muted:#6b7280; }
+      :root {
+        --ink:#e8e6e1; --bg:#11141b; --bg-2:#171b24;
+        --gold:#c8a24b; --gold-dim:#8a7438; --muted:#8a8f9c;
+        --card:#1a1f2c; --line:#2a3040; --accent:#d6b65e;
+      }
       * { box-sizing:border-box; }
-      body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.85; }
-      header { border-bottom:1px solid #e5e7eb; padding:22px 24px; background:#fff; }
-      .wrap { max-width:780px; margin:0 auto; padding:0 20px; }
-      .back { color:var(--accent); text-decoration:none; font-size:.9rem; }
-      h1 { font-size:1.7rem; margin:14px 0 6px; }
-      .meta { color:var(--muted); font-size:.88rem; margin-bottom:10px; }
-      .summary { color:#374151; background:#f3f4f6; padding:12px 16px; border-radius:8px; font-size:.95rem; }
-      article { padding:30px 0; }
-      article :is(h1,h2,h3) { line-height:1.4; margin-top:1.6em; color:var(--fg); }
-      article h2 { border-bottom:1px solid #eee; padding-bottom:6px; }
-      article table { border-collapse:collapse; width:100%; margin:16px 0; font-size:.92rem; }
-      article th, article td { border:1px solid #e5e7eb; padding:8px 10px; text-align:left; }
-      article th { background:#f9fafb; }
-      article blockquote { border-left:3px solid var(--accent); margin:14px 0; padding:6px 16px; color:#374151; background:#f8f7fd; }
-      article code { background:#f3f4f6; padding:2px 5px; border-radius:4px; font-size:.9em; }
-      footer { border-top:1px solid #e5e7eb; padding:20px; text-align:center; color:#9ca3af; font-size:.85rem; }
+      body {
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:Georgia,"Noto Serif SC","Songti SC",serif; line-height:1.9;
+      }
+      header {
+        padding:44px 24px 34px; text-align:center;
+        background:radial-gradient(1000px 360px at 50% -50%, #1d2330, var(--bg));
+        border-bottom:1px solid var(--line); position:relative;
+      }
+      .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+      .back {
+        display:inline-block; color:var(--gold); text-decoration:none; font-size:.88rem;
+        letter-spacing:.05em; margin-bottom:20px;
+      }
+      .back:hover { color:var(--accent); }
+      .wordmark {
+        display:block; letter-spacing:.3em; font-size:.8rem;
+        color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px;
+      }
+      .cover {
+        display:flex; align-items:center; gap:16px; margin:0 auto 18px;
+        max-width:360px; border-radius:6px; overflow:hidden;
+        box-shadow:0 14px 34px rgba(0,0,0,.5);
+      }
+      .cover-letter {
+        flex:0 0 74px; align-self:stretch; min-height:96px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:2.4rem; font-weight:700; font-family:Georgia,"Noto Serif SC",serif;
+        box-shadow: inset -3px 0 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.08);
+      }
+      .cover-meta { flex:1; text-align:left; }
+      .cover-meta b { display:block; font-size:.96rem; font-weight:600; line-height:1.4; margin:0 0 6px; }
+      .cover-meta span { display:block; font-size:.75rem; opacity:.85; letter-spacing:.08em; }
+      h1 { font-size:1.9rem; margin:0 0 10px; font-weight:600; line-height:1.35; }
+      .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
+      .summary {
+        color:var(--gold); background:rgba(200,162,75,.06); border:1px solid var(--line);
+        padding:12px 16px; border-radius:4px; font-size:.95rem; font-style:italic;
+        display:inline-block; max-width:600px;
+      }
+      article {
+        max-width:760px; margin:0 auto; padding:34px 24px 60px; font-size:1.02rem;
+      }
+      article :is(h1,h2,h3) { line-height:1.4; margin-top:1.9em; color:#fff; font-weight:600; }
+      article h2 { border-bottom:1px solid var(--line); padding-bottom:8px; color:var(--accent); }
+      article h3 { color:var(--ink); }
+      article p { margin:0.8em 0; }
+      article strong { color:#fff; }
+      article a { color:var(--gold); }
+      article ul, article ol { padding-left:1.4em; }
+      article li { margin:0.35em 0; }
+      article table { border-collapse:collapse; width:100%; margin:18px 0; font-size:.92rem; }
+      article th, article td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+      article th { background:var(--bg-2); color:var(--accent); font-weight:600; }
+      article blockquote {
+        border-left:3px solid var(--gold-dim); margin:16px 0; padding:8px 18px;
+        color:var(--muted); background:rgba(200,162,75,.04); font-style:italic;
+      }
+      article code {
+        background:var(--bg-2); color:var(--accent); padding:2px 6px;
+        border-radius:3px; font-size:.9em;
+      }
+      article hr { border:none; border-top:1px solid var(--line); margin:26px 0; }
+      article img { max-width:100%; border-radius:4px; border:1px solid var(--line); }
+      footer {
+        border-top:1px solid var(--line); padding:26px; text-align:center;
+        color:#5b6170; font-size:.82rem;
+      }
+      footer b { color:var(--gold-dim); font-weight:500; }
     </style>
   </head>
   <body>
     <header>
       <div class="wrap">
-        <a class="back" href="/">&larr; 返回全部拆书</a>
-        <h1>{title}</h1>
-        <div class="meta">{author}{author && date ? ' · ' : ''}{date}</div>
+        <a class="back" href="/">&larr; 返回认知策展</a>
+        <span class="wordmark">拆书沉浮</span>
+        <div class="cover" style={`background:${pal.bg}`}>
+          <div class="cover-letter" style={`background:${pal.bg};color:${pal.fg}`}>{firstWord(title)||'书'}</div>
+          <div class="cover-meta" style={`color:${pal.fg}`}>
+            <b>{title.replace(/\s*\(.*?\)\s*$/, '').trim()}</b>
+            <span>认知策展 · 拆书沉浮</span>
+          </div>
+        </div>
+        <h1 style="margin-top:6px">{title}</h1>
+        <div class="meta">{author ? author + ' · ' : ''}策展于{date || '沉浮之间'}</div>
         {summary && <div class="summary">{summary}</div>}
       </div>
     </header>
+
     <article class="wrap" set:html={html}>
-      {(html === '' ) ? '<p style="color:#9ca3af">（未找到拆书正文）</p>' : ''}
     </article>
-    <footer>© Levi · 拆书沉浮</footer>
+
+    <footer>
+      <b>拆书沉浮</b> · 利维的认知策展 · 是把一本书嚼碎，再喂给自己
+    </footer>
   </body>
 </html>

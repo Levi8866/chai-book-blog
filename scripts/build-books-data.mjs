@@ -19,15 +19,35 @@ function extractMeta(md) {
   if (authorMatch) {
     author = (authorMatch[1] || '').split('（')[0].split('(')[0].trim();
   }
-  // 一句话核心：多格式
-  const coreMatch =
-    md.match(/一句话核心[：:]\s*([^\n]+)/) ||
-    md.match(/(?:^|\n)\s*[->]\s*(?:一句话核心|核心)[：:]\s*([^\n]+)/) ||
-    md.match(/核心[：:]\s*([^\n]+)/);
-  let summary = (coreMatch ? coreMatch[1] : '').trim();
-  // 保底：抓不到名词时，取正文第一段非标题文字
-  if (!summary) {
-    const firstPara = md.split(/\n{2,}/).find(p => p.trim() && !p.trim().startsWith('#') && !p.trim().startsWith('-') && !p.trim().startsWith('>'));
+  // 一句话核心：优先抓「一句话核心」标题下的首段，且过滤元数据行
+  // 1) 找『一句话核心』标题后的第一段
+  const coreBlock = md.match(/一句话核心\s*\n\n?([^\n\-](?:[^\n]*\n?)*?)(?=\n\s*(?:#|##|核心|$))/);
+  let summary = '';
+  if (coreBlock) {
+    summary = coreBlock[1]
+      .split(/\n{2,}/)[0]
+      .replace(/[#*>`\-]/g, '')
+      .trim();
+  }
+  // 过滤元信息行(作者/出版年/体例/来源/整理/拆解类型等)作为摘要
+  summary = summary
+    .split(/\n/)
+    .filter(l => l.trim() && !/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:]/i.test(l.trim()))
+    .join(' ')
+    .trim();
+  // 若还不行，退回老逻辑
+  if (!summary || summary.length < 5 || /^(作者|出版|体例|核心)[：:]/.test(summary)) {
+    const coreMatch2 =
+      md.match(/一句话核心[：:]\s*([^\n]+)/) ||
+      md.match(/(?:^|\n)\s*[->]\s*(?:一句话核心|核心)[：:]\s*([^\n]+)/) ||
+      md.match(/核心[：:]\s*([^\n]+)/);
+    summary = (coreMatch2 ? coreMatch2[1] : '')
+      .replace(/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:].*$/gm, '')
+      .trim();
+  }
+  // 保底：取正文第一段非标题/非元信息文字
+  if (!summary || summary.length < 4) {
+    const firstPara = md.split(/\n{2,}/).find(p => p.trim() && !p.trim().startsWith('#') && !p.trim().startsWith('-') && !p.trim().startsWith('>') && !/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:]/.test(p.trim()));
     if (firstPara) summary = firstPara.replace(/[#>*`]/g, '').trim().slice(0, 60);
   }
   return { title, author, summary };
@@ -55,7 +75,7 @@ if (fs.existsSync(BOOKS_DIR)) {
     if (!title || title === 'null' || !title.includes('《')) continue;
     results.push({
       slug,
-      title: title.replace(/^《|》$/g, ''),
+      title,
       author,
       summary,
       date: fs.statSync(dir).mtime.toISOString().slice(0, 10)

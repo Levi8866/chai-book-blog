@@ -12,5 +12,8 @@ npm-debug.log*
 .env
 .env.*
 
+# 敏感 token（禁止提交）
+.cf-token
+
 # system
 .DS_Store
