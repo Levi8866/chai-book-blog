@@ -14,6 +14,7 @@ npm-debug.log*
 
 # 敏感 token（禁止提交）
 .cf-token
+.ms-token
 
 # system
 .DS_Store
