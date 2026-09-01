@@ -3,11 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { all } from '../../data/books.js';
+import knowledge from '../../data/knowledge.json';
 
 export function getStaticPaths() {
   return all.map(b => ({ params: { slug: b.slug }, props: b }));
 }
 const { slug, title, author, summary, date } = Astro.props;
+// 该书可复用思维模型（由 scripts/extract-knowledge.mjs 从 models.md 抽取）
+const kb = knowledge.books && knowledge.books[slug];
 
 // ColaSkill 风格暖色封面色卡（与首页一致）
 const palettes = [
@@ -206,6 +209,26 @@ if (mdFile) {
       .rd-btn.rd-primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
       .rd-btn.rd-primary:hover:not(:disabled) { background:var(--deep); border-color:var(--deep); }
       .rd-status { flex-basis:100%; color:var(--muted); font-size:.82rem; margin-top:2px; }
+      /* 可复用思维模型卡片 */
+      .kb { max-width:760px; margin:0 auto; padding:0 24px 56px; }
+      .kb-title {
+        font-size:1.12rem; color:var(--deep); margin:0 0 14px;
+        border-bottom:2px solid var(--paper-2); padding-bottom:8px; font-weight:700;
+      }
+      .kb-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+      .kb-card {
+        display:flex; gap:12px; background:#fff; border:1px solid var(--line);
+        border-radius:12px; padding:16px;
+      }
+      .kb-n {
+        flex:0 0 auto; width:34px; height:34px; border-radius:10px;
+        background:var(--paper-3); color:var(--deep); font-weight:700;
+        display:flex; align-items:center; justify-content:center; font-size:.85rem;
+      }
+      .kb-body { min-width:0; }
+      .kb-body > b { display:block; margin-bottom:6px; font-size:.98rem; line-height:1.45; }
+      .kb-body ul { margin:0; padding-left:1.1em; color:var(--ink-2); font-size:.88rem; line-height:1.65; }
+      .kb-body li { margin:3px 0; }
       /* 手机适配 */
       @media (max-width:640px) {
         header { padding:28px 16px 26px; }
@@ -216,6 +239,7 @@ if (mdFile) {
         .cover { max-width:100%; }
         .reader { gap:8px; padding:12px; }
         .rd-voice, .rd-btn { padding:7px 12px; font-size:.84rem; }
+        .kb { padding:0 16px 44px; }
       }
     </style>
   </head>
@@ -328,6 +352,27 @@ if (mdFile) {
       ) : null}
       <div set:html={html}></div>
     </article>
+
+    {kb && kb.count > 0 && (
+      <section class="kb">
+        <h2 class="kb-title">♻ 可复用思维模型 · {kb.count} 条</h2>
+        <div class="kb-grid">
+          {kb.items.map((it) => (
+            <div class="kb-card">
+              <div class="kb-n">{String(it.n).padStart(2, '0')}</div>
+              <div class="kb-body">
+                <b>{it.title}</b>
+                {it.body && it.body.length > 0 && (
+                  <ul>
+                    {it.body.map((line) => <li>{line}</li>)}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
 
     <footer>
       <b>拆书沉浮</b> · 利维的认知策展 · 是把一本书嚼碎，再喂给自己

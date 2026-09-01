@@ -71,8 +71,14 @@ if (fs.existsSync(BOOKS_DIR)) {
     if (!mdPath) continue;
 
     const md = fs.readFileSync(path.join(dir, mdPath), 'utf-8');
-    const { title, author, summary } = extractMeta(md);
-    if (!title || title === 'null' || !title.includes('《')) continue;
+    let { title, author, summary } = extractMeta(md);
+    if (!title || title === 'null') continue;
+    // 标题归一化：缺《》书名号的自动补上（如「竞争战略：拆出…」→《竞争战略》：…）
+    if (!title.includes('《')) {
+      const m = title.match(/^([^：:·—-]{1,30})/);
+      if (m) title = title.replace(m[1], `《${m[1]}》`);
+    }
+    if (!title.includes('《')) continue;
     results.push({
       slug,
       title,

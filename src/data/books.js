@@ -1,5 +1,19 @@
 export const all = [
   {
+    "slug": "48-bu-ji-lu-pian",
+    "title": "《48部认知提升纪录片》轻拆笔记",
+    "author": "",
+    "summary": "纪录片是普通人最低成本的认知突围：用一两小时跨地域、时代、阶层看一段文明、懂一类人生，主动打破信息茧房——\"肚里没墨\"缺的不是知识量，而是被短视频算法越收越紧的认知边界。",
+    "date": "2026-08-30"
+  },
+  {
+    "slug": "antifragile",
+    "title": "《反脆弱》轻拆笔记",
+    "author": "Nassim Nicholas Taleb",
+    "summary": "反脆弱不是\"坚固\"，而是从波动、压力、混乱、随机性中反而变得更强——真正的韧性不是扛住打击，而是借打击成为自己升级的燃料。",
+    "date": "2026-08-23"
+  },
+  {
     "slug": "atomic-habits",
     "title": "《原子习惯》(Atomic Habits) 轻拆笔记",
     "author": "James Clear",
@@ -35,6 +49,20 @@ export const all = [
     "date": "2026-08-06"
   },
   {
+    "slug": "design-of-everyday-things",
+    "title": "《设计心理学》轻拆笔记",
+    "author": "唐纳德·A·诺曼",
+    "summary": "好设计的标准不是\"好看\"，而是\"让你不用想就知道怎么用\"；当用户操作出错时，错几乎永远在设计师，而不在用户。",
+    "date": "2026-08-27"
+  },
+  {
+    "slug": "good-strategy-bad-strategy",
+    "title": "《好战略，坏战略》拆书笔记",
+    "author": "Richard Rumelt",
+    "summary": "战略不是愿景、目标或雄心，而是一个聚焦的“力量内核”——用诊断 + 指导方针 + 连贯行动，把有限的资源集中到能撬动全局的那一点上。",
+    "date": "2026-08-29"
+  },
+  {
     "slug": "guaidan-xingweixue",
     "title": "《怪诞行为学》(Predictably Irrational) 拆书笔记",
     "author": "Dan Ariely",
@@ -49,11 +77,53 @@ export const all = [
     "date": "2026-08-16"
   },
   {
+    "slug": "huo-chu-sheng-ming-de-yi-yi",
+    "title": "《活出生命的意义》拆解笔记（轻拆）",
+    "author": "Viktor E. Frankl",
+    "summary": "人无法选择境遇，但永远可以选择面对境遇的态度；找到\"为什么而活\"，就能承受\"任何如何活\"。",
+    "date": "2026-08-26"
+  },
+  {
+    "slug": "jing-yi-chuang-ye",
+    "title": "《精益创业》拆书笔记（轻拆）",
+    "author": "",
+    "summary": "创业不是\"先想好完美计划再执行\"，而是用最小可行产品（MVP）快速开启「构建—测量—学习」循环，用验证式学习在浪费最少资源的前提下，找到可持续的商业模式。",
+    "date": "2026-08-25"
+  },
+  {
+    "slug": "jing-zheng-zhan-lve",
+    "title": "《竞争战略》：拆出一套可复用的竞争思维",
+    "author": "迈克尔·波特",
+    "summary": "竞争优势不是\"做得更好\"，而是\"选择不同的做法\"——先在行业内部看清五种力量的博弈，再选定一种通用战略并坚持到底。",
+    "date": "2026-08-18"
+  },
+  {
+    "slug": "ke-xue-ge-ming-de-jie-gou",
+    "title": "《科学革命的结构》拆书笔记",
+    "author": "托马斯·库恩",
+    "summary": "作者：托马斯·库恩（Thomas S. Kuhn）｜初版：1962年｜主题：科学史与科学哲学里程碑",
+    "date": "2026-08-28"
+  },
+  {
+    "slug": "ke-yi-lian-xi",
+    "title": "《刻意练习：如何从新手到大师》拆书笔记",
+    "author": "安德斯·艾利克森",
+    "summary": "顶尖能力不是天赋，而是\"有目的的刻意练习\"长期塑造的结果。",
+    "date": "2026-08-21"
+  },
+  {
     "slug": "na-wa-er-bao-dian",
     "title": "《纳瓦尔宝典》轻拆笔记 (2026-08-17)",
     "author": "埃里克·乔根森",
     "summary": "财富不靠出卖时间换取，而靠特定知识 + 杠杆 + 承担责任的复利;幸福是可以通过「修剪欲望、活在当下、做回自我」来练习的技艺。",
     "date": "2026-08-17"
+  },
+  {
+    "slug": "nudge",
+    "title": "《助推》(Nudge: Improving Decisions About Health, Wealth, and Happiness)",
+    "author": "理查德·塞勒",
+    "summary": "人是非理性的\"普通人\"而非完美计算的\"经济人\"，与其强迫或禁止，不如通过设计\"选择架构\"（默认选项、披露、反馈等）温和地助推人们做出更健康、更富有、更幸福的决定——既保自由又改结果。",
+    "date": "2026-09-01"
   },
   {
     "slug": "out-of-control",
@@ -63,11 +133,39 @@ export const all = [
     "date": "2026-08-16"
   },
   {
+    "slug": "pin-qiong-de-ben-zhi",
+    "title": "《贫穷的本质》拆书笔记",
+    "author": "[印度",
+    "summary": "贫穷的本质不是单纯的\"缺钱\"或\"懒\"，而是穷人被困在一系列相互锁死的\"贫穷陷阱\"里——信息匮乏、信念偏差、健康与教育投资不足、风险无处对冲——导致他们即使拿到钱也养不成\"走向富裕的复利路径\"。反贫困的出路不是宏大叙事，而是一点一滴用证据(RCT)找到\"管用的那一针\"，对症下药。",
+    "date": "2026-08-20"
+  },
+  {
     "slug": "poor-charlies-almanack",
     "title": "LIGHT_notes — 《穷查理宝典》（轻拆）",
     "author": "查理·芒格",
     "summary": "1. 多元思维模型（Latticework of Mental Models）\n   —— 调用：做任何重要决策前，强制",
     "date": "2026-08-16"
+  },
+  {
+    "slug": "ren-lei-jian-shi",
+    "title": "《人类简史：从动物到上帝》拆书笔记",
+    "author": "尤瓦尔·赫拉利",
+    "summary": "智人之所以能统治地球，靠的不是个体智慧或力量，而是大规模灵活协作的能力——这种能力建立在虚构故事（想象秩序）之上；全书以认知革命、农业革命、科学革命三大革命为轴，拆解人类历史为何如此“偶然”与“非必然”。",
+    "date": "2026-08-30"
+  },
+  {
+    "slug": "superforecasting",
+    "title": "《超级预测》轻拆笔记",
+    "author": "Philip",
+    "summary": "预测能力不是天赋，而是一套后天可训练的思维方式——把判断拆解成可检验的小问题，用外部反馈不断校准，最终能达到甚至超过大多数专家。",
+    "date": "2026-08-22"
+  },
+  {
+    "slug": "the-society-of-mind",
+    "title": "《心智社会》(The Society of Mind) 拆书笔记",
+    "author": "Marvin Minsky",
+    "summary": "人类智能不是来自某个中心\"大脑皇帝\"，而是由大量简单、无意识、各自为战的智能体（agents）相互协作、竞争、妥协后涌现出的\"心智社会\"——正如一群蚂蚁、一支乐队、一间会议室。",
+    "date": "2026-08-31"
   },
   {
     "slug": "thinking-fast-and-slow",
@@ -98,11 +196,11 @@ export const all = [
     "date": "2026-08-18"
   },
   {
-    "slug": "ying-xiang-li",
-    "title": "《影响力》拆书笔记",
-    "author": "罗伯特·西奥迪尼",
-    "summary": "书名：《影响力》(Influence: The Psychology of Persuasion)\n作者：罗伯特·西奥迪",
-    "date": "2026-08-12"
+    "slug": "xinliu-optimum-experience",
+    "title": "《心流：最优体验心理学》拆书笔记",
+    "author": "",
+    "summary": "心流，是在\"挑战与技能高度匹配\"的活动中进入的完全沉浸状态——目标清晰、反馈即时、注意力全神贯注、自我与时间感暂时消失，是通往最优体验和真正幸福感的路径。",
+    "date": "2026-08-16"
   },
   {
     "slug": "yingxiangli",
@@ -110,6 +208,13 @@ export const all = [
     "author": "",
     "summary": "西奥迪尼把销售、募捐、广告、谈判、政治宣传、组织管理和日常交往中的顺从现象，归纳为六类核心原则：互惠、承诺与一致、社会认",
     "date": "2026-08-12"
+  },
+  {
+    "slug": "zen-and-the-art-of-motorcycle-maintenance",
+    "title": "《禅与摩托车维修艺术》轻拆笔记",
+    "author": "Robert M. Pirsig",
+    "summary": "\"良质\"（Quality）不是主观也不是客观，而是主观与客观相遇之前的先验存在；真正的价值在于\"关心\"（ caring）——当你真正关心一件事，质量自然发生，这正是科学与禅、理性与情感、古典与浪漫二分得以弥合的钥匙。",
+    "date": "2026-08-20"
   },
   {
     "slug": "zero-to-one",
@@ -126,10 +231,10 @@ export const all = [
     "date": "2026-08-16"
   },
   {
-    "slug": "心流-最优体验心理学",
-    "title": "《心流》轻拆笔记（2026-08-10）",
-    "author": "米哈里·契克森米哈赖",
-    "summary": "幸福不是靠追求享乐获得的，而是当我们全神贯注、全身心投入一项有挑战且需要技巧的活动、达到「心流」状态时自然涌现的最优体验。",
-    "date": "2026-08-10"
+    "slug": "自控力",
+    "title": "《自控力》：不是美德，而是可以训练的肌肉",
+    "author": "",
+    "summary": "一句话核心：自控力不是一种与生俱来、固定不变的道德品质，而是可以像肌肉一样被训练的大脑机能；意志力的本质是三种力量的博弈",
+    "date": "2026-08-24"
   }
 ];
