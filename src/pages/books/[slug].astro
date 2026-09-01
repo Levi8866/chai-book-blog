@@ -9,11 +9,11 @@ export function getStaticPaths() {
 }
 const { slug, title, author, summary, date } = Astro.props;
 
-// 每本书稳定封面色卡
+// ColaSkill 风格暖色封面色卡（与首页一致）
 const palettes = [
-  { bg:'#c8a24b', fg:'#11141b' }, { bg:'#8a7438', fg:'#f5f1e6' },
-  { bg:'#343e55', fg:'#e8e6e1' }, { bg:'#3d3a2e', fg:'#e3c878' },
-  { bg:'#4a2f2b', fg:'#e8c6a0' }, { bg:'#23424a', fg:'#cfe0dc' },
+  { bg:'#ce8a39', fg:'#fff8e6' }, { bg:'#a4481a', fg:'#fffbf5' },
+  { bg:'#683159', fg:'#f4eddd' }, { bg:'#442d22', fg:'#efdcc2' },
+  { bg:'#447ac8', fg:'#fffbf5' }, { bg:'#b4a082', fg:'#201914' },
 ];
 function shade(s){
   let h=0; for (const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0;
@@ -75,11 +75,26 @@ function cleanMeta(md) {
 }
 
 let html = '';
+let plainText = ''; // 供语音朗读的纯文本（未命中音色文件时回退）
+// 可用音色 mp3 列表（public/tts/<slug>/<id>.mp3），静态构建时由 tts-generate.mjs 生成
+const VOICES = [
+  { id: 'xiaoxiao', name: '晓晓', tag: 'zh-CN-XiaoxiaoNeural', desc: '温暖女声 · 自然' },
+  { id: 'yunxi', name: '云希', tag: 'zh-CN-YunxiNeural', desc: '清爽男声 · 清晰' },
+  { id: 'xiaoyi', name: '晓伊', tag: 'zh-CN-XiaoyiNeural', desc: '明亮女声 · 亲和' },
+];
+// 检查 public/tts/<slug>/ 下已生成的音色
+const ttsDir = path.join(process.cwd(), 'public', 'tts', slug);
+const voicesReady = fs.existsSync(ttsDir)
+  ? VOICES.filter(v => fs.existsSync(path.join(ttsDir, v.id + '.mp3')))
+  : [];
+const hasTTS = voicesReady.length > 0;
 if (mdFile) {
   const raw = fs.readFileSync(path.join(booksDir, mdFile), 'utf-8');
   const md = cleanMeta(raw);
   const processor = await createMarkdownProcessor();
   html = (await processor.render(md)).code;
+  // 同时保留清理后的 markdown，前端用轻量 md→text 转换供朗读
+  plainText = md;
 }
 ---
 <!doctype html>
@@ -91,83 +106,192 @@ if (mdFile) {
     <title>{title} · 拆书沉浮</title>
     <style>
       :root {
-        --ink:#e8e6e1; --bg:#11141b; --bg-2:#171b24;
-        --gold:#c8a24b; --gold-dim:#8a7438; --muted:#8a8f9c;
-        --card:#1a1f2c; --line:#2a3040; --accent:#d6b65e;
+        --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
+        --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
+        --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
       }
       * { box-sizing:border-box; }
       body {
-        margin:0; background:var(--bg); color:var(--ink);
-        font-family:Georgia,"Noto Serif SC","Songti SC",serif; line-height:1.9;
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+        line-height:1.8; -webkit-font-smoothing:antialiased;
       }
       header {
-        padding:44px 24px 34px; text-align:center;
-        background:radial-gradient(1000px 360px at 50% -50%, #1d2330, var(--bg));
-        border-bottom:1px solid var(--line); position:relative;
+        padding:38px 24px 34px; text-align:center;
+        background:linear-gradient(180deg,var(--paper-2),var(--paper));
+        border-bottom:1px solid var(--line);
       }
       .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
       .back {
-        display:inline-block; color:var(--gold); text-decoration:none; font-size:.88rem;
-        letter-spacing:.05em; margin-bottom:20px;
+        display:inline-block; color:var(--deep); text-decoration:none; font-size:.88rem;
+        letter-spacing:.05em; margin-bottom:18px;
       }
-      .back:hover { color:var(--accent); }
+      .back:hover { color:var(--orange); }
       .wordmark {
-        display:block; letter-spacing:.3em; font-size:.8rem;
-        color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px;
+        display:block; letter-spacing:.3em; font-size:.78rem;
+        color:var(--muted); text-transform:uppercase; margin-bottom:14px;
       }
       .cover {
         display:flex; align-items:center; gap:16px; margin:0 auto 18px;
-        max-width:360px; border-radius:6px; overflow:hidden;
-        box-shadow:0 14px 34px rgba(0,0,0,.5);
+        max-width:380px; border-radius:12px; overflow:hidden;
+        box-shadow:0 10px 26px rgba(68,45,34,.16);
       }
       .cover-letter {
         flex:0 0 74px; align-self:stretch; min-height:96px;
         display:flex; align-items:center; justify-content:center;
-        font-size:2.4rem; font-weight:700; font-family:Georgia,"Noto Serif SC",serif;
-        box-shadow: inset -3px 0 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.08);
+        font-size:2.4rem; font-weight:700;
       }
       .cover-meta { flex:1; text-align:left; }
-      .cover-meta b { display:block; font-size:.96rem; font-weight:600; line-height:1.4; margin:0 0 6px; }
+      .cover-meta b { display:block; font-size:.96rem; font-weight:650; line-height:1.4; margin:0 0 6px; }
       .cover-meta span { display:block; font-size:.75rem; opacity:.85; letter-spacing:.08em; }
-      h1 { font-size:1.9rem; margin:0 0 10px; font-weight:600; line-height:1.35; }
+      h1 { font-size:1.75rem; margin:0 0 10px; font-weight:700; line-height:1.35; }
       .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
       .summary {
-        color:var(--gold); background:rgba(200,162,75,.06); border:1px solid var(--line);
-        padding:12px 16px; border-radius:4px; font-size:.95rem; font-style:italic;
-        display:inline-block; max-width:600px;
+        color:var(--deep); background:var(--paper-3); border:1px solid var(--line);
+        padding:12px 18px; border-radius:9999px; font-size:.93rem;
+        display:inline-block; max-width:620px;
       }
       article {
-        max-width:760px; margin:0 auto; padding:34px 24px 60px; font-size:1.02rem;
+        max-width:760px; margin:0 auto; padding:32px 24px 60px; font-size:1.0rem;
       }
-      article :is(h1,h2,h3) { line-height:1.4; margin-top:1.9em; color:#fff; font-weight:600; }
-      article h2 { border-bottom:1px solid var(--line); padding-bottom:8px; color:var(--accent); }
-      article h3 { color:var(--ink); }
+      article :is(h1,h2,h3) { line-height:1.4; margin-top:1.9em; color:var(--ink); font-weight:700; }
+      article h2 { border-bottom:2px solid var(--paper-2); padding-bottom:8px; color:var(--deep); }
       article p { margin:0.8em 0; }
-      article strong { color:#fff; }
-      article a { color:var(--gold); }
+      article strong { color:var(--deep); }
+      article a { color:var(--deep); }
       article ul, article ol { padding-left:1.4em; }
       article li { margin:0.35em 0; }
-      article table { border-collapse:collapse; width:100%; margin:18px 0; font-size:.92rem; }
+      article table { border-collapse:collapse; width:100%; margin:18px 0; font-size:.92rem; display:block; overflow-x:auto; }
       article th, article td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-      article th { background:var(--bg-2); color:var(--accent); font-weight:600; }
+      article th { background:var(--paper-2); color:var(--deep); font-weight:600; }
       article blockquote {
-        border-left:3px solid var(--gold-dim); margin:16px 0; padding:8px 18px;
-        color:var(--muted); background:rgba(200,162,75,.04); font-style:italic;
+        border-left:3px solid var(--accent); margin:16px 0; padding:8px 18px;
+        color:var(--ink-2); background:var(--paper-3); border-radius:0 8px 8px 0;
       }
       article code {
-        background:var(--bg-2); color:var(--accent); padding:2px 6px;
-        border-radius:3px; font-size:.9em;
+        background:var(--paper-2); color:var(--deep); padding:2px 6px;
+        border-radius:6px; font-size:.9em;
       }
       article hr { border:none; border-top:1px solid var(--line); margin:26px 0; }
-      article img { max-width:100%; border-radius:4px; border:1px solid var(--line); }
+      article img { max-width:100%; border-radius:8px; border:1px solid var(--line); }
       footer {
-        border-top:1px solid var(--line); padding:26px; text-align:center;
-        color:#5b6170; font-size:.82rem;
+        border-top:1px solid var(--line); background:var(--paper-2);
+        padding:26px 24px; text-align:center; color:var(--muted); font-size:.82rem;
       }
-      footer b { color:var(--gold-dim); font-weight:500; }
+      footer b { color:var(--deep); font-weight:600; }
+      /* 语音播放器：音色选择 + 播放控制 */
+      .reader {
+        display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+        background:#fff; border:1px solid var(--line); border-radius:12px;
+        padding:14px 16px; margin-bottom:24px;
+      }
+      .rd-voices { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .rd-label { color:var(--muted); font-size:.82rem; letter-spacing:.15em; margin-right:2px; }
+      .rd-voice {
+        border:1px solid var(--line); background:var(--paper-3); color:var(--ink-2);
+        padding:7px 14px; border-radius:9999px; cursor:pointer; font-size:.88rem;
+        font-family:inherit; transition:all .15s ease;
+      }
+      .rd-voice:hover { border-color:var(--accent); color:var(--deep); }
+      .rd-voice.rd-active {
+        background:var(--ink); color:var(--paper-2); border-color:var(--ink); font-weight:600;
+      }
+      .rd-btn {
+        border:1px solid var(--line); background:var(--paper-3); color:var(--ink-2);
+        padding:8px 16px; border-radius:9999px; cursor:pointer; font-size:.88rem;
+        font-family:inherit; transition:all .15s ease;
+      }
+      .rd-btn:hover:not(:disabled) { border-color:var(--accent); color:var(--deep); }
+      .rd-btn:disabled { opacity:.4; cursor:not-allowed; }
+      .rd-btn.rd-primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+      .rd-btn.rd-primary:hover:not(:disabled) { background:var(--deep); border-color:var(--deep); }
+      .rd-status { flex-basis:100%; color:var(--muted); font-size:.82rem; margin-top:2px; }
+      /* 手机适配 */
+      @media (max-width:640px) {
+        header { padding:28px 16px 26px; }
+        .wrap { padding:0 16px; }
+        h1 { font-size:1.4rem; }
+        .summary { border-radius:16px; font-size:.88rem; }
+        article { padding:24px 16px 48px; font-size:.98rem; }
+        .cover { max-width:100%; }
+        .reader { gap:8px; padding:12px; }
+        .rd-voice, .rd-btn { padding:7px 12px; font-size:.84rem; }
+      }
     </style>
   </head>
   <body>
+    <script define:vars={{ slug, plainText }} is:inline>
+      // ===== 语音朗读（云端音色 mp3 + audio 播放）=====
+      // 脚本位于 <body> 顶部，.reader 元素尚未解析，须等 DOM ready 后才初始化，否则事件绑定失败
+      const PLAIN = plainText || '';
+      function initReader() {
+        const reader = document.querySelector('.reader');
+        if (!reader) { /* 该书无音色文件，不初始化 */ return; }
+        const STATUS = document.getElementById('rd-status');
+        const btnPlay = document.getElementById('rd-play');
+        const btnStop = document.getElementById('rd-stop');
+        const voiceBtns = Array.from(document.querySelectorAll('.rd-voice'));
+        const STORAGE = 'chaishu-tts-voice-' + slug;
+        const VOICE_MAP = { xiaoxiao: '晓晓·自然女声', yunxi: '云希·清朗男声', xiaoyi: '晓伊·明亮女声' };
+
+        // 记住上次选中的音色
+        let currentVoice = (() => {
+          try { const s = localStorage.getItem(STORAGE); return s || null; } catch { return null; }
+        })();
+        if (currentVoice && !voiceBtns.find(b => b.dataset.voice === currentVoice)) currentVoice = null;
+        if (!currentVoice && voiceBtns[0]) currentVoice = voiceBtns[0].dataset.voice;
+
+        const audio = new Audio();
+        audio.preload = 'auto';
+
+        function setActive(v) {
+          voiceBtns.forEach(b => b.classList.toggle('rd-active', b.dataset.voice === v));
+        }
+        function status(t) { if (STATUS) STATUS.textContent = t; }
+
+        // 播放指定音色
+        function playVoice(v) {
+          currentVoice = v;
+          try { localStorage.setItem(STORAGE, v); } catch {}
+          setActive(v);
+          audio.src = '/tts/' + slug + '/' + v + '.mp3';
+          status('正在播放 · ' + (VOICE_MAP[v] || v));
+          audio.play().catch(() => status('播放失败，请重试'));
+        }
+
+        voiceBtns.forEach(b => {
+          b.addEventListener('click', () => playVoice(b.dataset.voice));
+        });
+
+        btnPlay.addEventListener('click', () => {
+          if (!currentVoice) { currentVoice = (voiceBtns[0]||{}).dataset.voice; }
+          if (!currentVoice) { status('无可用音色'); return; }
+          if (!audio.src) { playVoice(currentVoice); return; }
+          if (audio.paused) {
+            audio.play().then(() => status('继续播放 · ' + (VOICE_MAP[currentVoice]||currentVoice))).catch(()=>{});
+          } else {
+            audio.pause();
+          }
+          });
+
+        btnStop.addEventListener('click', () => {
+          audio.pause();
+          audio.currentTime = 0;
+          status('已停止');
+        });
+
+        audio.addEventListener('ended', () => status('播放完成'));
+        audio.addEventListener('error', () => status('音频加载失败'));
+
+        // 初始态：标记记忆中的音色（不自动播放，避免打扰）
+        setActive(currentVoice);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initReader);
+      } else {
+        initReader();
+      }
+    </script>
     <header>
       <div class="wrap">
         <a class="back" href="/">&larr; 返回认知策展</a>
@@ -185,7 +309,24 @@ if (mdFile) {
       </div>
     </header>
 
-    <article class="wrap" set:html={html}>
+    <article class="wrap">
+      {/* 语音朗读播放器：3个云端音色可选 */}
+      {hasTTS ? (
+        <div class="reader" data-book={slug}>
+          <div class="rd-voices">
+            <span class="rd-label">播音</span>
+            {voicesReady.map(v => (
+              <button type="button" class="rd-voice" data-voice={v.id} data-tag={v.tag} title={v.desc}>
+                {v.name}
+              </button>
+            ))}
+          </div>
+          <button id="rd-play" class="rd-btn rd-primary" type="button">▶ 播放</button>
+          <button id="rd-stop" class="rd-btn" type="button" disabled>⏹ 停止</button>
+          <div id="rd-status" class="rd-status">选择音色开始播放</div>
+        </div>
+      ) : null}
+      <div set:html={html}></div>
     </article>
 
     <footer>

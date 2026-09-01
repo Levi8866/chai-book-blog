@@ -3,14 +3,14 @@ const books = await import('../data/books.js').catch(() => ({ all: [] }));
 const list = Array.isArray(books.all) ? books.all : [];
 const sorted = [...list].sort((a,b) => (b.date||'').localeCompare(a.date||''));
 
-// 每本书稳定封面色卡（基于 slug hash，从暗色/琥珀金系中选）
+// ColaSkill 风格暖色封面色卡（奶油纸底上的暖色块）
 const palettes = [
-  { bg:'#c8a24b', fg:'#11141b' }, // 琥珀金
-  { bg:'#8a7438', fg:'#f5f1e6' }, // 深金
-  { bg:'#343e55', fg:'#e8e6e1' }, // 藏蓝
-  { bg:'#3d3a2e', fg:'#e3c878' }, // 橄榄
-  { bg:'#4a2f2b', fg:'#e8c6a0' }, // 赭红
-  { bg:'#23424a', fg:'#cfe0dc' }, // 黛青
+  { bg:'#ce8a39', fg:'#fff8e6' }, // 琥珀
+  { bg:'#a4481a', fg:'#fffbf5' }, // 陶土橙
+  { bg:'#683159', fg:'#f4eddd' }, // 梅紫
+  { bg:'#442d22', fg:'#efdcc2' }, // 深咖
+  { bg:'#447ac8', fg:'#fffbf5' }, // 靛蓝
+  { bg:'#b4a082', fg:'#201914' }, // 浅褐
 ];
 function shade(slug){
   let h = 0;
@@ -21,6 +21,26 @@ function firstWord(title){
   const m = String(title).match(/《([^》]+)》/);
   return (m ? m[1] : String(title).trim()).slice(0,1);
 }
+// 卡片短标题：去掉「轻拆笔记」「拆书笔记」字样，更接近 ColaSkill 卡片的简洁感
+function shortTitle(t){
+  return String(t).replace(/\s*[·:：-]?\s*(轻拆|拆书)笔记\s*/g, ' ').replace(/\s+/g,' ').trim() || String(t);
+}
+// 关键词自动归类（确定性映射，仅用于前端筛选）
+function catOf(b){
+  const t = (b.title||'') + (b.summary||'') + (b.author||'');
+  const has = (...kws) => kws.some(k => t.includes(k));
+  if (has('钱','财富','投资','战略','竞争','纳瓦尔','商业','创业','增长')) return '财富商业';
+  if (has('习惯','自控','刻意练习','原子')) return '效率习惯';
+  if (has('心理','勇气','心流','情绪','幸福','被讨厌')) return '心理';
+  if (has('思维','思考','认知','黑天鹅','反脆弱','清醒','逻辑','决策','怪诞')) return '认知思维';
+  if (has('哲学','沉思','禅','生命','活出','冥想')) return '哲学人生';
+  if (has('健康','睡眠','衰老','长寿')) return '健康';
+  if (has('历史','人类','简史','文明','科学','纪录片')) return '历史科学';
+  return '通识';
+}
+const cats = [];
+for (const b of sorted) { const c = catOf(b); if (!cats.includes(c)) cats.push(c); }
+const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学人生','历史科学','健康','通识'].filter(c => cats.includes(c));
 ---
 
 <!doctype html>
@@ -28,123 +48,209 @@ function firstWord(title){
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="拆书沉浮 · 利维的认知策展。把一本书嚼碎，再喂给今天的自己。" />
+    <meta name="description" content="拆书沉浮 · 精选真正有用的拆书笔记，让每本书都有更好的读法。" />
     <title>拆书沉浮 · 认知策展</title>
     <style>
       :root {
-        --ink:#e8e6e1; --bg:#11141b; --bg-2:#171b24;
-        --gold:#c8a24b; --gold-dim:#8a7438; --muted:#8a8f9c;
-        --card:#1a1f2c; --line:#2a3040; --accent:#d6b65e;
+        --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
+        --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
+        --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
       }
       * { box-sizing:border-box; }
       body {
-        margin:0; background:var(--bg); color:var(--ink);
-        font-family:Georgia,"Noto Serif SC","Songti SC",serif; line-height:1.8;
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+        line-height:1.7; -webkit-font-smoothing:antialiased;
       }
-      /* 右侧书脊纹理 */
-      body::after {
-        content:""; position:fixed; top:0; right:0; height:100%; width:1px;
-        background:linear-gradient(to bottom,transparent,var(--gold-dim),transparent);
-        opacity:.35;
+      /* 顶部导航 */
+      nav {
+        position:sticky; top:0; z-index:10; background:rgba(255,251,245,.92);
+        backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
       }
-      header {
-        padding:56px 24px 40px; text-align:center;
-        background:radial-gradient(1200px 400px at 50% -50%, #1d2330, var(--bg));
-        border-bottom:1px solid var(--line); position:relative;
+      .nav-in {
+        max-width:1080px; margin:0 auto; padding:14px 24px;
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
       }
-      .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
-      .wordmark {
-        display:inline-block; letter-spacing:.35em; font-size:1.05rem;
-        color:var(--gold); text-transform:uppercase; margin-bottom:14px;
+      .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
+      .brand-mark {
+        width:30px; height:30px; border-radius:8px; background:var(--ink); color:var(--paper-2);
+        display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:15px;
       }
-      h1 {
-        font-size:2.5rem; margin:0 0 14px; font-weight:600;
-        background:linear-gradient(180deg,#fff,var(--ink));
-        -webkit-background-clip:text; background-clip:text; color:transparent;
+      .brand b { font-size:1rem; letter-spacing:.08em; }
+      .nav-tag { color:var(--muted); font-size:.8rem; }
+      /* Hero */
+      .hero { text-align:center; padding:58px 24px 34px; }
+      .hero-pill {
+        display:inline-block; border:1px solid var(--line); background:var(--paper-3);
+        color:var(--deep); border-radius:9999px; padding:5px 14px; font-size:.8rem;
+        letter-spacing:.2em; margin-bottom:18px;
       }
-      .tagline { color:var(--muted); font-size:1.05rem; margin:0 0 6px; font-style:italic; }
-      .quote {
-        display:block; margin:18px auto 0; max-width:520px; color:var(--gold-dim);
-        font-size:.92rem; font-style:italic;
+      .hero h1 { margin:0 0 12px; font-size:2.6rem; letter-spacing:.04em; font-weight:700; }
+      .hero p { margin:0 auto; max-width:560px; color:var(--ink-2); font-size:1.02rem; }
+      /* 搜索框 */
+      .search-wrap { max-width:520px; margin:26px auto 0; position:relative; }
+      .search-wrap svg { position:absolute; left:16px; top:50%; transform:translateY(-50%); opacity:.45; }
+      #q {
+        width:100%; padding:13px 20px 13px 44px; font-size:.95rem; font-family:inherit;
+        color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:9999px;
+        outline:none; transition:border-color .15s, box-shadow .15s;
       }
-      main { padding:40px 24px 60px; }
-      .lede {
-        max-width:760px; margin:0 auto 32px; color:var(--muted);
-        font-size:.95rem; text-align:center;
-        border-top:1px solid var(--line); padding-top:22px;
+      #q:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(206,138,57,.15); }
+      #q::placeholder { color:#b4a082; }
+      /* 分类胶囊 */
+      .cats {
+        max-width:1080px; margin:26px auto 0; padding:0 24px;
+        display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
       }
-      .books { max-width:760px; margin:0 auto; }
-      .book {
-        background:var(--card); border:1px solid var(--line); border-radius:4px;
-        padding:18px 24px; margin-bottom:14px;
-        display:flex; gap:18px; align-items:stretch;
-        text-decoration:none; color:inherit; position:relative;
-        transition:transform .15s ease, border-color .2s, background .2s;
+      .pill {
+        border:1px solid var(--line); background:transparent; color:var(--ink-2);
+        padding:7px 16px; border-radius:9999px; font-size:.86rem; cursor:pointer;
+        font-family:inherit; transition:all .15s ease;
       }
-      .book:hover { transform:translateX(4px); border-color:var(--gold-dim); background:#1c2231; }
-      .book-spine {
-        flex:0 0 54px; border-radius:3px; display:flex; align-items:center; justify-content:center;
-        font-family:Georgia,"Noto Serif SC",serif; font-size:1.5rem; font-weight:700;
-        box-shadow:inset -3px 0 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
+      .pill:hover { border-color:var(--accent); color:var(--deep); }
+      .pill.on { background:var(--ink); color:var(--paper-2); border-color:var(--ink); font-weight:600; }
+      .lede { text-align:center; color:var(--muted); font-size:.85rem; margin-top:18px; }
+      .lede b { color:var(--deep); }
+      /* 卡片网格 */
+      main { max-width:1080px; margin:0 auto; padding:26px 24px 70px; }
+      .grid {
+        display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:16px;
       }
-      .book-body { flex:1; min-width:0; }
-      .book-num {
-        color:var(--gold-dim); font-size:.78rem; letter-spacing:.2em;
-        margin-bottom:4px; display:block;
+      .bk-card {
+        display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit;
+        background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px;
+        transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
       }
-      .book h2 { margin:0 0 6px; font-size:1.18rem; font-weight:600; color:var(--ink); }
-      .book .src { color:var(--gold); font-size:.85rem; margin-bottom:8px; }
-      .book p { margin:0; color:var(--muted); font-size:.92rem; }
-      .book .date { margin-top:10px; color:#5b6170; font-size:.78rem; display:block; }
-      .empty { color:var(--muted); text-align:center; padding:60px 0; }
+      .bk-card:hover {
+        transform:translateY(-3px); border-color:#d9c9a8;
+        box-shadow:0 10px 28px rgba(68,45,34,.1);
+      }
+      .bk-top { display:flex; align-items:center; gap:12px; }
+      .bk-tile {
+        flex:0 0 44px; height:44px; border-radius:10px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.25rem; font-weight:700;
+      }
+      .bk-cat {
+        font-size:.72rem; color:var(--deep); background:var(--paper-3);
+        border:1px solid var(--line); padding:3px 10px; border-radius:9999px;
+      }
+      .bk-card h2 {
+        margin:0; font-size:1.04rem; font-weight:650; line-height:1.45; color:var(--ink);
+        display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;
+      }
+      .bk-card p {
+        margin:0; font-size:.88rem; color:var(--ink-2); line-height:1.65;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+      }
+      .bk-meta {
+        margin-top:auto; padding-top:10px; border-top:1px dashed var(--line);
+        color:var(--muted); font-size:.78rem; display:flex; gap:6px; align-items:center;
+        flex-wrap:wrap;
+      }
+      .no-result { display:none; text-align:center; color:var(--muted); padding:60px 0; }
       footer {
-        border-top:1px solid var(--line); padding:28px; text-align:center;
-        color:#5b6170; font-size:.82rem;
+        border-top:1px solid var(--line); background:var(--paper-2);
+        padding:26px 24px; text-align:center; color:var(--muted); font-size:.82rem;
       }
-      footer b { color:var(--gold-dim); font-weight:500; }
+      footer b { color:var(--deep); font-weight:600; }
+      /* 手机适配 */
+      @media (max-width:640px) {
+        .nav-in { padding:12px 16px; }
+        .nav-tag { display:none; }
+        .hero { padding:40px 16px 26px; }
+        .hero h1 { font-size:1.9rem; }
+        .hero p { font-size:.94rem; }
+        .cats { padding:0 16px; }
+        main { padding:20px 16px 56px; }
+        .grid { grid-template-columns:1fr; gap:12px; }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <span class="wordmark">认知策展 · 思想沉浮录</span>
-        <h1>拆书沉浮</h1>
-        <p class="tagline">把一本书嚼碎，再喂给今天的自己。</p>
-        <span class="quote">—— 书的沉浮，就是读它的人的沉浮。</span>
+    <nav>
+      <div class="nav-in">
+        <a class="brand" href="/">
+          <span class="brand-mark">拆</span>
+          <b>拆书沉浮</b>
+        </a>
+        <span class="nav-tag">利维的认知策展</span>
       </div>
+    </nav>
+
+    <header class="hero">
+      <span class="hero-pill">认知策展 · 思想沉浮录</span>
+      <h1>拆书沉浮</h1>
+      <p>精选真正有用的拆书笔记，让每本书都有更好的读法。</p>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#201914" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="搜索书名 / 作者 / 关键词…" autocomplete="off" />
+      </div>
+      <div class="cats" id="cats">
+        <button type="button" class="pill on" data-cat="全部">全部</button>
+        {catOrder.map(c => <button type="button" class="pill" data-cat={c}>{c}</button>)}
+      </div>
+      <div class="lede">已策展 <b>{list.length}</b> 本 · 每篇不是书评，是把一本书榨成能带走的东西</div>
     </header>
 
     <main>
-      <div class="lede">
-        已策展 <b style="color:var(--gold)">{list.length}</b> 本书。每篇不是书评，是把一本书榨成能带走的东西——骨架、原则、盲点、可动手的实验。
+      <div class="grid" id="grid">
+        {sorted.map((b) => {
+          const s = shade(b.slug);
+          const fw = firstWord(b.title);
+          const cat = catOf(b);
+          const searchStr = ((b.title||'')+' '+(b.author||'')+' '+(b.summary||'')+' '+cat).toLowerCase();
+          return (
+          <a class="bk-card" href={'/books/' + b.slug + '/'} data-cat={cat} data-search={searchStr}>
+            <div class="bk-top">
+              <div class="bk-tile" style={`background:${s.bg};color:${s.fg}`}>{fw||'书'}</div>
+              <span class="bk-cat">{cat}</span>
+            </div>
+            <h2>{shortTitle(b.title)}</h2>
+            {b.summary && <p>{b.summary}</p>}
+            <div class="bk-meta">
+              {b.author && <span>{b.author}</span>}
+              <span>{b.author ? '·' : ''} 策展于 {b.date}</span>
+            </div>
+          </a>
+          );
+        })}
       </div>
-
-      {sorted.length ? (
-        <div class="books">
-          {sorted.map((b,i) => {
-            const s = shade(b.slug);
-            const fw = firstWord(b.title);
-            return (
-            <a class="book" href={'/books/' + b.slug + '/'}>
-              <div class="book-spine" style={`background:${s.bg};color:${s.fg}`}>{fw||'书'}</div>
-              <div class="book-body">
-                <span class="book-num">No.{String(i+1).padStart(2,'0')}</span>
-                <h2>{b.title}</h2>
-                {b.author && <div class="src">{b.author}</div>}
-                {b.summary && <p>{b.summary}</p>}
-                <span class="date">策展于 {b.date} · 沉浮之间</span>
-              </div>
-            </a>
-            );
-          })}
-        </div>
-      ) : (
-        <div class="empty">暂无拆书，等待第一卷。</div>
-      )}
+      <div class="no-result" id="no-result">没有匹配的策展，换个关键词试试。</div>
     </main>
 
     <footer>
       <b>拆书沉浮</b> · 利维的认知策展 · 由 Cloudflare Pages 承载
     </footer>
+
+    <script is:inline>
+      (function(){
+        var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
+        var input = document.getElementById('q');
+        var empty = document.getElementById('no-result');
+        var cat = '全部';
+        function apply(){
+          var q = (input.value||'').trim().toLowerCase(), shown = 0;
+          cards.forEach(function(c){
+            var ok = (cat==='全部' || c.getAttribute('data-cat')===cat)
+                  && (!q || (c.getAttribute('data-search')||'').indexOf(q) > -1);
+            c.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          });
+          empty.style.display = shown ? 'none' : 'block';
+        }
+        pills.forEach(function(p){
+          p.addEventListener('click', function(){
+            pills.forEach(function(x){ x.classList.remove('on'); });
+            p.classList.add('on');
+            cat = p.getAttribute('data-cat');
+            apply();
+          });
+        });
+        input.addEventListener('input', apply);
+      })();
+    </script>
   </body>
 </html>
