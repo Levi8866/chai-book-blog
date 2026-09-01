@@ -3,7 +3,7 @@
 // 依赖: python3 -m pip install --user --break-system-packages edge-tts
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 
 const BOOKS_DIR = path.join(process.env.HOME, '.openclaw/workspace/books');
 const OUT_DIR = path.join(process.cwd(), 'public/tts');
@@ -63,6 +63,7 @@ const VOICES = [
   { id: 'xiaoxiao', name: '晓晓', tag: 'zh-CN-XiaoxiaoNeural', desc: '温暖女声 · 自然' },
   { id: 'yunxi', name: '云希', tag: 'zh-CN-YunxiNeural', desc: '清爽男声 · 清晰' },
   { id: 'xiaoyi', name: '晓伊', tag: 'zh-CN-XiaoyiNeural', desc: '明亮女声 · 亲和' },
+  { id: 'wennuan', name: '温柔', tag: 'zh-CN-XiaoxiaoNeural', desc: '温柔女声 · 治愈', rate: '-12%', pitch: '-6Hz' },
 ];
 
 function pickMdFile(slug) {
@@ -74,27 +75,36 @@ function pickMdFile(slug) {
   return chosen ? path.join(dir, chosen) : null;
 }
 
-async function synthEdge(text, voiceTag, outFile) {
-  return new Promise((resolve) => {
-    const py = `import edge_tts,asyncio,sys
+async function synthEdge(text, voice, outFile) {
+  // voice 支持可选 rate/pitch（如温柔音色的慢速低沉处理）
+  const kwParts = [];
+  if (voice.rate) kwParts.push(`rate='${voice.rate}'`);
+  if (voice.pitch) kwParts.push(`pitch='${voice.pitch}'`);
+  const kw = kwParts.length ? ', ' + kwParts.join(', ') : '';
+  const py = `import edge_tts,asyncio,sys
 async def t():
-    c=edge_tts.Communicate(sys.stdin.read(),'${voiceTag}')
+    c=edge_tts.Communicate(sys.stdin.read(),'${voice.tag}'${kw})
     await c.save('${outFile.replace(/'/g, '')}')
 asyncio.run(t())`;
+  return new Promise((resolve) => {
     const p = spawn('python3', ['-c', py], { stdio: ['pipe', 'ignore', 'pipe'] });
     p.stdin.write(text);
     p.stdin.end();
-    let err = '';
-    p.stderr.on('data', d => err += d);
     p.on('close', code => resolve(code === 0));
   });
 }
 
 // 带重试的合成（edge-tts 偶发限流/无音频，自动重试最多3次）
-async function synthEdgeWithRetry(text, voiceTag, outFile, maxRetry = 3) {
+async function synthEdgeWithRetry(text, voice, outFile, maxRetry = 3) {
   for (let attempt = 1; attempt <= maxRetry; attempt++) {
-    const ok = await synthEdge(text, voiceTag, outFile);
+    const ok = await synthEdge(text, voice, outFile);
     if (ok && fs.existsSync(outFile) && fs.statSync(outFile).size > 4000) {
+      // 压缩到 16kHz mono，控制仓库/部署体积（与既有音色文件规格一致）
+      try {
+        const tmp = outFile + '.tmp.mp3';
+        execFileSync('ffmpeg', ['-y', '-i', outFile, '-ar', '16000', '-ac', '1', '-b:a', '24k', tmp], { stdio: 'ignore' });
+        fs.renameSync(tmp, outFile);
+      } catch {}
       return true;
     }
     if (attempt < maxRetry) {
@@ -130,7 +140,7 @@ async function main() {
       const chars = text.length;
       const minutes = Math.max(1, Math.round(chars / 80));
       process.stdout.write(`  [${slug}] ${v.name} (${v.tag}) ~${chars}字/${minutes}分钟... `);
-      const ok = await synthEdgeWithRetry(text, v.tag, file);
+      const ok = await synthEdgeWithRetry(text, v, file);
       if (ok) { generated++; console.log(`OK ${(fs.statSync(file).size/1024).toFixed(0)}KB`); }
       else { console.log('FAIL'); }
       await new Promise(r => setTimeout(r, 1200)); // 串行 + 间隔，规避限流
