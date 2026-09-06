@@ -1,4 +1,6 @@
 ---
+import knowledge from '../data/knowledge.json';
+const kbBooks = (knowledge && knowledge.books) || {};
 const books = await import('../data/books.js').catch(() => ({ all: [] }));
 const list = Array.isArray(books.all) ? books.all : [];
 const sorted = [...list].sort((a,b) => (b.date||'').localeCompare(a.date||''));
@@ -49,12 +51,50 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="拆书沉浮 · 精选真正有用的拆书笔记，让每本书都有更好的读法。" />
+    <meta property="og:title" content="拆书沉浮 · 认知策展" />
+    <meta property="og:description" content="把一本书嚼碎，再喂给自己 — 拆成能带走、能复用的思维模型。" />
+    <meta property="og:type" content="website" />
     <title>拆书沉浮 · 认知策展</title>
+    <script is:inline>
+      // 防闪：在绘制前恢复主题偏好（默认暗色，可选 light）
+      (function(){
+        try {
+          var t = localStorage.getItem('chaishu-theme');
+          if (t === 'light') document.documentElement.setAttribute('data-theme','light');
+          else if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+        } catch(e){}
+      })();
+    </script>
     <style>
+      /* ===== 双主题 CSS 变量：默认暗色（暗色学术+琥珀金），亮色为奶油纸配色 ===== */
       :root {
+        --paper:#171310; --paper-2:#211b16; --paper-3:#2a221b;
+        --ink:#f0e7d8; --ink-2:#c9bda9; --muted:#8f8271;
+        --line:#3a3128; --accent:#ce8a39; --deep:#e0a45c; --orange:#f1752d;
+        --card:#1d1813; --card-line:#3a3128; --search-bg:#1d1813; --ph:#6b5f4e;
+        --nav-bg:rgba(23,19,16,.92);
+        --shadow:0 10px 28px rgba(0,0,0,.45);
+        --shadow-hover:0 14px 34px rgba(0,0,0,.55);
+      }
+      html[data-theme="light"] {
         --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
         --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
         --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
+        --card:#fff; --card-line:#e9e0cd; --search-bg:#fff; --ph:#b4a082;
+        --nav-bg:rgba(255,251,245,.92);
+        --shadow:0 10px 28px rgba(68,45,34,.1);
+        --shadow-hover:0 14px 34px rgba(68,45,34,.16);
+      }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]) {
+          --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
+          --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
+          --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
+          --card:#fff; --card-line:#e9e0cd; --search-bg:#fff; --ph:#b4a082;
+          --nav-bg:rgba(255,251,245,.92);
+          --shadow:0 10px 28px rgba(68,45,34,.1);
+          --shadow-hover:0 14px 34px rgba(68,45,34,.16);
+        }
       }
       * { box-sizing:border-box; }
       body {
@@ -64,7 +104,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
       }
       /* 顶部导航 */
       nav {
-        position:sticky; top:0; z-index:10; background:rgba(255,251,245,.92);
+        position:sticky; top:0; z-index:10; background:var(--nav-bg);
         backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
       }
       .nav-in {
@@ -73,7 +113,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
       }
       .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
       .brand-mark {
-        width:30px; height:30px; border-radius:8px; background:var(--ink); color:var(--paper-2);
+        width:30px; height:30px; border-radius:8px; background:var(--accent); color:#171310;
         display:flex; align-items:center; justify-content:center;
         font-weight:700; font-size:15px;
       }
@@ -86,18 +126,18 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
         color:var(--deep); border-radius:9999px; padding:5px 14px; font-size:.8rem;
         letter-spacing:.2em; margin-bottom:18px;
       }
-      .hero h1 { margin:0 0 12px; font-size:2.6rem; letter-spacing:.04em; font-weight:700; }
+      .hero h1 { margin:0 0 12px; font-size:clamp(1.9rem,4.5vw,2.6rem); letter-spacing:.04em; font-weight:700; }
       .hero p { margin:0 auto; max-width:560px; color:var(--ink-2); font-size:1.02rem; }
       /* 搜索框 */
       .search-wrap { max-width:520px; margin:26px auto 0; position:relative; }
       .search-wrap svg { position:absolute; left:16px; top:50%; transform:translateY(-50%); opacity:.45; }
       #q {
         width:100%; padding:13px 20px 13px 44px; font-size:.95rem; font-family:inherit;
-        color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:9999px;
+        color:var(--ink); background:var(--search-bg); border:1px solid var(--line); border-radius:9999px;
         outline:none; transition:border-color .15s, box-shadow .15s;
       }
       #q:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(206,138,57,.15); }
-      #q::placeholder { color:#b4a082; }
+      #q::placeholder { color:var(--ph); }
       /* 分类胶囊 */
       .cats {
         max-width:1080px; margin:26px auto 0; padding:0 24px;
@@ -109,7 +149,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
         font-family:inherit; transition:all .15s ease;
       }
       .pill:hover { border-color:var(--accent); color:var(--deep); }
-      .pill.on { background:var(--ink); color:var(--paper-2); border-color:var(--ink); font-weight:600; }
+      .pill.on { background:var(--accent); color:#171310; border-color:var(--accent); font-weight:600; }
       .lede { text-align:center; color:var(--muted); font-size:.85rem; margin-top:18px; }
       .lede b { color:var(--deep); }
       /* 卡片网格 */
@@ -119,13 +159,31 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
       }
       .bk-card {
         display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit;
-        background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px;
-        transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+        background:var(--card); border:1px solid var(--card-line); border-radius:12px; padding:20px;
+        transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
       }
       .bk-card:hover {
-        transform:translateY(-3px); border-color:#d9c9a8;
-        box-shadow:0 10px 28px rgba(68,45,34,.1);
+        transform:translateY(-4px); border-color:var(--accent);
+        box-shadow:var(--shadow-hover);
       }
+      /* 卡片入场渐显 + stagger（仅前 12 张） */
+      @keyframes fadeUp {
+        from { opacity:0; transform:translateY(14px); }
+        to { opacity:1; transform:translateY(0); }
+      }
+      .bk-card { animation:fadeUp .45s ease backwards; }
+      .bk-card:nth-child(1) { animation-delay:.03s; }
+      .bk-card:nth-child(2) { animation-delay:.06s; }
+      .bk-card:nth-child(3) { animation-delay:.09s; }
+      .bk-card:nth-child(4) { animation-delay:.12s; }
+      .bk-card:nth-child(5) { animation-delay:.15s; }
+      .bk-card:nth-child(6) { animation-delay:.18s; }
+      .bk-card:nth-child(7) { animation-delay:.21s; }
+      .bk-card:nth-child(8) { animation-delay:.24s; }
+      .bk-card:nth-child(9) { animation-delay:.27s; }
+      .bk-card:nth-child(10) { animation-delay:.30s; }
+      .bk-card:nth-child(11) { animation-delay:.33s; }
+      .bk-card:nth-child(12) { animation-delay:.36s; }
       .bk-top { display:flex; align-items:center; gap:12px; }
       .bk-tile {
         flex:0 0 44px; height:44px; border-radius:10px;
@@ -136,6 +194,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
         font-size:.72rem; color:var(--deep); background:var(--paper-3);
         border:1px solid var(--line); padding:3px 10px; border-radius:9999px;
       }
+      .kb-chip { border-color:var(--accent); color:var(--deep); font-weight:600; letter-spacing:.02em; }
       .bk-card h2 {
         margin:0; font-size:1.04rem; font-weight:650; line-height:1.45; color:var(--ink);
         display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;
@@ -155,16 +214,36 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
         padding:26px 24px; text-align:center; color:var(--muted); font-size:.82rem;
       }
       footer b { color:var(--deep); font-weight:600; }
-      /* 手机适配 */
-      @media (max-width:640px) {
+      /* 主题切换按钮（右下角固定，与品牌一致的琥珀金描边） */
+      .theme-toggle {
+        position:fixed; right:18px; bottom:18px; z-index:50;
+        width:44px; height:44px; border-radius:50%; cursor:pointer;
+        background:var(--card); color:var(--ink); border:1px solid var(--line);
+        box-shadow:var(--shadow); font-size:1.15rem; line-height:1;
+        display:flex; align-items:center; justify-content:center;
+        transition:border-color .2s, transform .2s, box-shadow .2s;
+      }
+      .theme-toggle:hover { border-color:var(--accent); transform:translateY(-2px); }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+      }
+      /* 响应式断点：768 / 480 */
+      @media (max-width:768px) {
+        .hero { padding:44px 20px 28px; }
+        .hero p { font-size:.98rem; }
+        main { padding:22px 20px 60px; }
+      }
+      @media (max-width:480px) {
         .nav-in { padding:12px 16px; }
         .nav-tag { display:none; }
-        .hero { padding:40px 16px 26px; }
-        .hero h1 { font-size:1.9rem; }
+        .hero { padding:36px 16px 24px; }
+        .hero h1 { font-size:1.75rem; }
         .hero p { font-size:.94rem; }
         .cats { padding:0 16px; }
-        main { padding:20px 16px 56px; }
+        .pill { padding:6px 13px; font-size:.82rem; }
+        main { padding:18px 16px 56px; }
         .grid { grid-template-columns:1fr; gap:12px; }
+        .theme-toggle { right:14px; bottom:14px; width:40px; height:40px; }
       }
     </style>
   </head>
@@ -184,14 +263,14 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
       <h1>拆书沉浮</h1>
       <p>精选真正有用的拆书笔记，让每本书都有更好的读法。</p>
       <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#201914" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="q" type="search" placeholder="搜索书名 / 作者 / 关键词…" autocomplete="off" />
       </div>
       <div class="cats" id="cats">
         <button type="button" class="pill on" data-cat="全部">全部</button>
         {catOrder.map(c => <button type="button" class="pill" data-cat={c}>{c}</button>)}
       </div>
-      <div class="lede">已策展 <b>{list.length}</b> 本 · 每篇不是书评，是把一本书榨成能带走的东西</div>
+      <div class="lede">已策展 <b>{list.length}</b> 本 · 沉淀 <b>{Object.values(kbBooks).reduce((s, x) => s + (x.count || 0), 0)}</b> 个可复用思维模型 · 每篇不是书评，是把一本书榨成能带走的东西</div>
     </header>
 
     <main>
@@ -206,6 +285,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
             <div class="bk-top">
               <div class="bk-tile" style={`background:${s.bg};color:${s.fg}`}>{fw||'书'}</div>
               <span class="bk-cat">{cat}</span>
+              {kbBooks[b.slug] && kbBooks[b.slug].count > 0 && <span class="bk-cat kb-chip" title="可复用的思维模型">♻ {kbBooks[b.slug].count}</span>}
             </div>
             <h2>{shortTitle(b.title)}</h2>
             {b.summary && <p>{b.summary}</p>}
@@ -223,6 +303,8 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
     <footer>
       <b>拆书沉浮</b> · 利维的认知策展 · 由 Cloudflare Pages 承载
     </footer>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" title="切换明暗主题" aria-label="切换明暗主题">🌙</button>
 
     <script is:inline>
       (function(){
@@ -250,6 +332,27 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
           });
         });
         input.addEventListener('input', apply);
+
+        // 主题切换：暗色为默认；手动选择覆盖系统偏好并存 localStorage
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        function sysPrefersLight(){
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        }
+        function render(){
+          var t = root.getAttribute('data-theme');
+          var light = t === 'light' || (!t && sysPrefersLight());
+          btn.textContent = light ? '☀️' : '🌙';
+        }
+        btn.addEventListener('click', function(){
+          var t = root.getAttribute('data-theme');
+          var light = t === 'light' || (!t && sysPrefersLight());
+          var next = light ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('chaishu-theme', next); } catch(e){}
+          render();
+        });
+        render();
       })();
     </script>
   </body>

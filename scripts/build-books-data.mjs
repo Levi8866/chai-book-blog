@@ -50,6 +50,11 @@ function extractMeta(md) {
     const firstPara = md.split(/\n{2,}/).find(p => p.trim() && !p.trim().startsWith('#') && !p.trim().startsWith('-') && !p.trim().startsWith('>') && !/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:]/.test(p.trim()));
     if (firstPara) summary = firstPara.replace(/[#>*`]/g, '').trim().slice(0, 60);
   }
+  // 兜底：若摘要仍是裸小节标签/过短，取「一句话核心」后首条引用或正文行
+  if (!summary || summary.length < 8 || /^(一句话核心|元信息|核心框架|简介|概要|总结)[：:]?$/.test(summary)) {
+    const qm = md.match(/一句话核心[\s\S]{0,20}?\n\s*(?:>\s*)?["“]?([^\n">]+)/);
+    if (qm && qm[1].trim().length > 8) summary = qm[1].trim().slice(0, 90);
+  }
   return { title, author, summary };
 }
 

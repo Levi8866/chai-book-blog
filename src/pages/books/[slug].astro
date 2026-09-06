@@ -36,9 +36,6 @@ let mdFile = files.find(f => f === 'LIGHT_notes.md')
   || files.find(f => f.endsWith('.md') && f !== 'models.md');
 
 // 清理拆书笔记正文的元信息行，只保留可读正文
-// 目标：去掉「- 作者/书名/出版/主题/日期/方式/类型」元信息列表、顶部多余 YAML/分隔线、
-// 以及以元信息关键词开头的引用行（如 > 作者、> 拆解方式、> 出版），
-// 但保留真正有信息量的引言（不匹配元信息关键词的行）。
 function cleanMeta(md) {
   const metaKw = /^(书名|作者|出版|主题|日期|方式|类型|体例|来源|拆解|整理|分类|标签|ISBN|定位)/;
   let lines = md.split('\n');
@@ -47,9 +44,7 @@ function cleanMeta(md) {
   const out = [];
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
-    // 跳过文件开头的 frontmatter：第一个非空行是 --- 且后面还有 ---
     if (!started && i === 0 && l.trim() === '---') {
-      // 找到闭合的 ---
       let end = -1;
       for (let j = i + 1; j < lines.length; j++) {
         if (lines[j].trim() === '---') { end = j; break; }
@@ -59,21 +54,16 @@ function cleanMeta(md) {
     started = true;
     out.push(l);
   }
-  // 过滤元信息行
   const filtered = out.filter(l => {
     const t = l.trim();
     if (!t) return true;
-    // 列表元信息：- **作者** / - 作者 / - 书名: 等
     if (/^[-*]\s+(?:\*{1,2})?(?:书名|作者|出版|主题|日期|方式|类型|体例|来源|拆解|整理|分类|标签|ISBN|定位)\s*[：:]/.test(t)) return false;
-    // 引用行仅剔除含元信息关键词的（保留引言/一句话核心）
     if (/^>\s+/.test(t)) {
       return !metaKw.test(t.replace(/^>\s+/, '').replace(/^\*{1,2}/, ''));
     }
-    // 纯文本行：仅剔除以元信息关键词开头的（如「作者：xxx」「出版年：2018」
     if (/^(?:书名|作者|出版|主题|日期|体例|来源|拆解类型|整理方式)\s*[：:]/.test(t)) return false;
     return true;
   });
-  // 去掉标题后连续的空行和多余分隔线
   return filtered.join('\n').replace(/^\s*---\s*\n+/, '').trim();
 }
 
@@ -87,7 +77,6 @@ const VOICES = [
   { id: 'wennuan', name: '温柔', tag: 'zh-CN-XiaoxiaoNeural', desc: '温柔女声 · 治愈慢速' },
   { id: 'ad', name: 'AD姐', tag: 'clone', desc: '定制音声 · 克隆' },
 ];
-// 检查 public/tts/<slug>/ 下已生成的音色
 const ttsDir = path.join(process.cwd(), 'public', 'tts', slug);
 const voicesReady = fs.existsSync(ttsDir)
   ? VOICES.filter(v => fs.existsSync(path.join(ttsDir, v.id + '.mp3')))
@@ -98,9 +87,11 @@ if (mdFile) {
   const md = cleanMeta(raw);
   const processor = await createMarkdownProcessor();
   html = (await processor.render(md)).code;
-  // 同时保留清理后的 markdown，前端用轻量 md→text 转换供朗读
+  // 包一层横向滚动容器，避免 table 直接 display:block 破坏布局
+  html = html.replace(/<table>([\s\S]*?<\/table>)/g, '<div class="table-wrap">$1</div>');
   plainText = md;
 }
+const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g, '').length / 400)) : 0;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -108,18 +99,59 @@ if (mdFile) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={summary || title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={summary || title} />
+    <meta property="og:type" content="article" />
     <title>{title} · 拆书沉浮</title>
+    <script is:inline>
+      // 防闪：在绘制前恢复主题偏好（默认暗色，可选 light）
+      (function(){
+        try {
+          var t = localStorage.getItem('chaishu-theme');
+          if (t === 'light') document.documentElement.setAttribute('data-theme','light');
+          else if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+        } catch(e){}
+      })();
+    </script>
     <style>
+      /* ===== 双主题 CSS 变量：默认暗色（暗色学术+琥珀金），亮色为奶油纸配色 ===== */
       :root {
+        --paper:#171310; --paper-2:#211b16; --paper-3:#2a221b;
+        --ink:#f0e7d8; --ink-2:#c9bda9; --muted:#8f8271;
+        --line:#3a3128; --accent:#ce8a39; --deep:#e0a45c; --orange:#f1752d;
+        --card:#1d1813; --search-bg:#1d1813; --nav-bg:rgba(23,19,16,.92);
+        --shadow:0 10px 26px rgba(0,0,0,.45);
+        --th-bg:#2a221b; --zebra:rgba(255,248,230,.03); --row-hover:rgba(206,138,57,.08);
+      }
+      html[data-theme="light"] {
         --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
         --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
         --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
+        --card:#fff; --search-bg:#fff; --nav-bg:rgba(255,251,245,.92);
+        --shadow:0 10px 26px rgba(68,45,34,.16);
+        --th-bg:#f0e6d2; --zebra:rgba(68,45,34,.03); --row-hover:rgba(206,138,57,.07);
+      }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]) {
+          --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
+          --ink:#201914; --ink-2:#57534e; --muted:#8a7a6a;
+          --line:#e9e0cd; --accent:#ce8a39; --deep:#a4481a; --orange:#f1752d;
+          --card:#fff; --search-bg:#fff; --nav-bg:rgba(255,251,245,.92);
+          --shadow:0 10px 26px rgba(68,45,34,.16);
+          --th-bg:#f0e6d2; --zebra:rgba(68,45,34,.03); --row-hover:rgba(206,138,57,.07);
+        }
       }
       * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
       body {
         margin:0; background:var(--paper); color:var(--ink);
         font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-        line-height:1.8; -webkit-font-smoothing:antialiased;
+        line-height:1.85; -webkit-font-smoothing:antialiased;
+      }
+      /* 顶部阅读进度条（琥珀金） */
+      .read-progress {
+        position:fixed; top:0; left:0; height:3px; width:0;
+        background:var(--accent); z-index:100; transition:width .08s linear;
       }
       header {
         padding:38px 24px 34px; text-align:center;
@@ -139,7 +171,7 @@ if (mdFile) {
       .cover {
         display:flex; align-items:center; gap:16px; margin:0 auto 18px;
         max-width:380px; border-radius:12px; overflow:hidden;
-        box-shadow:0 10px 26px rgba(68,45,34,.16);
+        box-shadow:var(--shadow);
       }
       .cover-letter {
         flex:0 0 74px; align-self:stretch; min-height:96px;
@@ -149,7 +181,7 @@ if (mdFile) {
       .cover-meta { flex:1; text-align:left; }
       .cover-meta b { display:block; font-size:.96rem; font-weight:650; line-height:1.4; margin:0 0 6px; }
       .cover-meta span { display:block; font-size:.75rem; opacity:.85; letter-spacing:.08em; }
-      h1 { font-size:1.75rem; margin:0 0 10px; font-weight:700; line-height:1.35; }
+      h1 { font-size:clamp(1.4rem,3.5vw,1.75rem); margin:0 0 10px; font-weight:700; line-height:1.35; }
       .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
       .summary {
         color:var(--deep); background:var(--paper-3); border:1px solid var(--line);
@@ -160,15 +192,24 @@ if (mdFile) {
         max-width:760px; margin:0 auto; padding:32px 24px 60px; font-size:1.0rem;
       }
       article :is(h1,h2,h3) { line-height:1.4; margin-top:1.9em; color:var(--ink); font-weight:700; }
-      article h2 { border-bottom:2px solid var(--paper-2); padding-bottom:8px; color:var(--deep); }
-      article p { margin:0.8em 0; }
+      /* h2：琥珀金左边框强调 + 可锚定偏移 */
+      article h2 {
+        border-left:4px solid var(--accent); padding:2px 0 6px 14px; color:var(--deep);
+        scroll-margin-top:24px;
+      }
+      article h3 { scroll-margin-top:24px; }
+      article p { margin:0.8em 0; letter-spacing:0.02em; }
       article strong { color:var(--deep); }
       article a { color:var(--deep); }
-      article ul, article ol { padding-left:1.4em; }
+      article ul, article ol { padding-left:1.4em; letter-spacing:0.02em; }
       article li { margin:0.35em 0; }
-      article table { border-collapse:collapse; width:100%; margin:18px 0; font-size:.92rem; display:block; overflow-x:auto; }
-      article th, article td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-      article th { background:var(--paper-2); color:var(--deep); font-weight:600; }
+      /* 表格：.table-wrap 横向滚动结构不动，只做视觉美化 */
+      article .table-wrap { overflow-x:auto; margin:18px 0; border-radius:8px; border:1px solid var(--line); }
+      article table { border-collapse:collapse; width:100%; margin:0; font-size:.92rem; }
+      article th, article td { border:none; border-bottom:1px solid var(--line); padding:10px 14px; text-align:left; }
+      article thead th { background:var(--th-bg); color:var(--deep); font-weight:600; border-bottom:2px solid var(--accent); }
+      article tbody tr:nth-child(odd) { background:var(--zebra); }
+      article tbody tr:hover { background:var(--row-hover); }
       article blockquote {
         border-left:3px solid var(--accent); margin:16px 0; padding:8px 18px;
         color:var(--ink-2); background:var(--paper-3); border-radius:0 8px 8px 0;
@@ -187,7 +228,7 @@ if (mdFile) {
       /* 语音播放器：音色选择 + 播放控制 */
       .reader {
         display:flex; flex-wrap:wrap; align-items:center; gap:10px;
-        background:#fff; border:1px solid var(--line); border-radius:12px;
+        background:var(--card); border:1px solid var(--line); border-radius:12px;
         padding:14px 16px; margin-bottom:24px;
       }
       .rd-voices { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -199,7 +240,7 @@ if (mdFile) {
       }
       .rd-voice:hover { border-color:var(--accent); color:var(--deep); }
       .rd-voice.rd-active {
-        background:var(--ink); color:var(--paper-2); border-color:var(--ink); font-weight:600;
+        background:var(--accent); color:#171310; border-color:var(--accent); font-weight:600;
       }
       .rd-btn {
         border:1px solid var(--line); background:var(--paper-3); color:var(--ink-2);
@@ -215,11 +256,11 @@ if (mdFile) {
       .kb { max-width:760px; margin:0 auto; padding:0 24px 56px; }
       .kb-title {
         font-size:1.12rem; color:var(--deep); margin:0 0 14px;
-        border-bottom:2px solid var(--paper-2); padding-bottom:8px; font-weight:700;
+        border-bottom:2px solid var(--line); padding-bottom:8px; font-weight:700;
       }
       .kb-grid { display:grid; grid-template-columns:1fr; gap:12px; }
       .kb-card {
-        display:flex; gap:12px; background:#fff; border:1px solid var(--line);
+        display:flex; gap:12px; background:var(--card); border:1px solid var(--line);
         border-radius:12px; padding:16px;
       }
       .kb-n {
@@ -231,28 +272,73 @@ if (mdFile) {
       .kb-body > b { display:block; margin-bottom:6px; font-size:.98rem; line-height:1.45; }
       .kb-body ul { margin:0; padding-left:1.1em; color:var(--ink-2); font-size:.88rem; line-height:1.65; }
       .kb-body li { margin:3px 0; }
-      /* 手机适配 */
-      @media (max-width:640px) {
-        header { padding:28px 16px 26px; }
-        .wrap { padding:0 16px; }
-        h1 { font-size:1.4rem; }
-        .summary { border-radius:16px; font-size:.88rem; }
-        article { padding:24px 16px 48px; font-size:.98rem; }
-        .cover { max-width:100%; }
+      /* 右下固定按钮组：主题切换(上) + 返回顶部(下) */
+      .fab-stack {
+        position:fixed; right:18px; bottom:18px; z-index:50;
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .fab {
+        width:44px; height:44px; border-radius:50%; cursor:pointer;
+        background:var(--card); color:var(--ink); border:1px solid var(--line);
+        box-shadow:var(--shadow); font-size:1.15rem; line-height:1;
+        display:flex; align-items:center; justify-content:center;
+        transition:border-color .2s, transform .2s, opacity .2s;
+      }
+      .fab:hover { border-color:var(--accent); transform:translateY(-2px); }
+      .fab-backtop { opacity:0; pointer-events:none; }
+      .fab-backtop.show { opacity:1; pointer-events:auto; }
+      /* TOC 右侧浮动目录（宽屏显示，<1100px 隐藏） */
+      .toc {
+        display:none; position:fixed; top:120px; right:calc(50% - 620px);
+        width:220px; max-height:70vh; overflow-y:auto; z-index:20;
+        font-size:.82rem;
+      }
+      @media (min-width:1280px) { .toc { display:block; } }
+      .toc-title {
+        color:var(--muted); letter-spacing:.2em; font-size:.72rem; margin-bottom:8px;
+      }
+      .toc a {
+        display:block; color:var(--ink-2); text-decoration:none;
+        padding:4px 0 4px 10px; border-left:2px solid var(--line); line-height:1.5;
+        transition:color .15s, border-color .15s;
+      }
+      .toc a.toc-h3 { padding-left:24px; }
+      .toc a:hover { color:var(--deep); }
+      .toc a.toc-active { color:var(--accent); border-left-color:var(--accent); font-weight:600; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+        html { scroll-behavior:auto; }
+      }
+      /* 响应式断点：1100 / 768 / 480 */
+      @media (max-width:1100px) {
+        header { padding:32px 20px 30px; }
+        .wrap, article, .kb { padding-left:20px; padding-right:20px; }
+      }
+      @media (max-width:768px) {
+        .summary { border-radius:16px; font-size:.9rem; }
+        article { font-size:.98rem; padding:26px 20px 48px; }
+      }
+      @media (max-width:480px) {
+        header { padding:26px 16px 24px; }
+        .wrap, article, .kb { padding-left:16px; padding-right:16px; }
+        .meta { font-size:.82rem; }
+        .summary { font-size:.86rem; }
         .reader { gap:8px; padding:12px; }
         .rd-voice, .rd-btn { padding:7px 12px; font-size:.84rem; }
-        .kb { padding:0 16px 44px; }
+        .fab-stack { right:14px; bottom:14px; }
+        .fab { width:40px; height:40px; }
+        footer { padding:22px 16px; }
       }
     </style>
   </head>
   <body>
+    <div class="read-progress" id="read-progress"></div>
     <script define:vars={{ slug, plainText }} is:inline>
       // ===== 语音朗读（云端音色 mp3 + audio 播放）=====
-      // 脚本位于 <body> 顶部，.reader 元素尚未解析，须等 DOM ready 后才初始化，否则事件绑定失败
       const PLAIN = plainText || '';
       function initReader() {
         const reader = document.querySelector('.reader');
-        if (!reader) { /* 该书无音色文件，不初始化 */ return; }
+        if (!reader) { return; }
         const STATUS = document.getElementById('rd-status');
         const btnPlay = document.getElementById('rd-play');
         const btnStop = document.getElementById('rd-stop');
@@ -260,7 +346,6 @@ if (mdFile) {
         const STORAGE = 'chaishu-tts-voice-' + slug;
         const VOICE_MAP = { xiaoxiao: '晓晓·自然女声', yunxi: '云希·清朗男声', xiaoyi: '晓伊·明亮女声', wennuan: '温柔·治愈慢速' };
 
-        // 记住上次选中的音色
         let currentVoice = (() => {
           try { const s = localStorage.getItem(STORAGE); return s || null; } catch { return null; }
         })();
@@ -275,7 +360,6 @@ if (mdFile) {
         }
         function status(t) { if (STATUS) STATUS.textContent = t; }
 
-        // 播放指定音色
         function playVoice(v) {
           currentVoice = v;
           try { localStorage.setItem(STORAGE, v); } catch {}
@@ -309,13 +393,71 @@ if (mdFile) {
         audio.addEventListener('ended', () => status('播放完成'));
         audio.addEventListener('error', () => status('音频加载失败'));
 
-        // 初始态：标记记忆中的音色（不自动播放，避免打扰）
         setActive(currentVoice);
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initReader);
       } else {
         initReader();
+      }
+
+      // ===== 阅读进度条 + 返回顶部按钮显隐 =====
+      function initProgress() {
+        const bar = document.getElementById('read-progress');
+        const backTop = document.getElementById('fab-backtop');
+        function onScroll() {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+          bar.style.width = pct + '%';
+          if (backTop) backTop.classList.toggle('show', window.scrollY > 600);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // ===== TOC：从渲染后 HTML 提取 h2/h3，IntersectionObserver 高亮当前章节 =====
+      function initToc() {
+        const toc = document.querySelector('.toc');
+        if (!toc) return;
+        const heads = Array.from(document.querySelectorAll('article h2, article h3'));
+        if (heads.length < 2) { toc.style.display = 'none'; return; }
+        const list = document.createElement('div');
+        heads.forEach((h, i) => {
+          if (!h.id) h.id = 'sec-' + i;
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent.trim().slice(0, 24);
+          if (h.tagName === 'H3') a.className = 'toc-h3';
+          list.appendChild(a);
+        });
+        const nav = toc.querySelector('.toc-list');
+        if (nav) {
+          nav.innerHTML = '';
+          heads.forEach((h, i) => {
+            if (!h.id) h.id = 'sec-' + i;
+            const a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = h.textContent.trim().slice(0, 24);
+            if (h.tagName === 'H3') a.className = 'toc-h3';
+            nav.appendChild(a);
+          });
+        }
+        const links = Array.from(nav ? nav.children : list.children);
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              const idx = heads.indexOf(e.target);
+              links.forEach((l, i) => l.classList.toggle('toc-active', i === idx));
+            }
+          });
+        }, { rootMargin: '-10% 0px -80% 0px' });
+        heads.forEach(h => io.observe(h));
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function(){ initProgress(); initToc(); });
+      } else {
+        initProgress(); initToc();
       }
     </script>
     <header>
@@ -330,13 +472,12 @@ if (mdFile) {
           </div>
         </div>
         <h1 style="margin-top:6px">{title}</h1>
-        <div class="meta">{author ? author + ' · ' : ''}策展于{date || '沉浮之间'}</div>
+        <div class="meta">{author ? author + ' · ' : ''}策展于{date || '沉浮之间'}{readMinutes ? ` · 全文约 ${readMinutes} 分钟` : ''}</div>
         {summary && <div class="summary">{summary}</div>}
       </div>
     </header>
 
     <article class="wrap">
-      {/* 语音朗读播放器：3个云端音色可选 */}
       {hasTTS ? (
         <div class="reader" data-book={slug}>
           <div class="rd-voices">
@@ -379,5 +520,46 @@ if (mdFile) {
     <footer>
       <b>拆书沉浮</b> · 利维的认知策展 · 是把一本书嚼碎，再喂给自己
     </footer>
+
+    <div class="fab-stack">
+      <button type="button" class="fab" id="theme-toggle" title="切换明暗主题" aria-label="切换明暗主题">🌙</button>
+      <button type="button" class="fab fab-backtop" id="fab-backtop" title="返回顶部" aria-label="返回顶部">↑</button>
+    </div>
+
+    <nav class="toc" aria-label="目录">
+      <div class="toc-title">目 录</div>
+      <div class="toc-list"></div>
+    </nav>
+
+    <script is:inline>
+      (function(){
+        // 主题切换：暗色为默认；手动选择覆盖系统偏好并存 localStorage
+        var btn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+        function sysPrefersLight(){
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        }
+        function render(){
+          var t = root.getAttribute('data-theme');
+          var light = t === 'light' || (!t && sysPrefersLight());
+          btn.textContent = light ? '☀️' : '🌙';
+        }
+        btn.addEventListener('click', function(){
+          var t = root.getAttribute('data-theme');
+          var light = t === 'light' || (!t && sysPrefersLight());
+          var next = light ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('chaishu-theme', next); } catch(e){}
+          render();
+        });
+        render();
+
+        // 返回顶部
+        var bt = document.getElementById('fab-backtop');
+        bt.addEventListener('click', function(){
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -52,7 +52,11 @@ run node scripts/extract-knowledge.mjs
 # ② 生成发布草稿（若需要）
 if [ "$NEED_DRAFT" = "yes" ]; then
   case "$MODE" in
-    single) run ./publish.sh "$SLUG" ;;
+    single)
+      run ./publish.sh "$SLUG"
+      # ③ 为该书补齐 TTS 语音（四音色，幂等：已存在的音色文件会重新生成覆盖）
+      run node scripts/tts-generate.mjs --book="$SLUG"
+      ;;
     --recent) run ./publish.sh --recent ;;
     --all) run ./publish.sh --all ;;
   esac
