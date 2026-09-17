@@ -116,12 +116,18 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     <style>
       /* ===== 双主题 CSS 变量：默认暗色（暗色学术+琥珀金），亮色为奶油纸配色 ===== */
       :root {
-        --paper:#171310; --paper-2:#211b16; --paper-3:#2a221b;
-        --ink:#f0e7d8; --ink-2:#c9bda9; --muted:#8f8271;
-        --line:#3a3128; --accent:#ce8a39; --deep:#e0a45c; --orange:#f1752d;
-        --card:#1d1813; --search-bg:#1d1813; --nav-bg:rgba(23,19,16,.92);
-        --shadow:0 10px 26px rgba(0,0,0,.45);
-        --th-bg:#2a221b; --zebra:rgba(255,248,230,.03); --row-hover:rgba(206,138,57,.08);
+        /* 深夜书房·暖黑三档背景（表面提亮非阴影） */
+        --paper:#141210; --paper-2:#1c1915; --paper-3:#26221b; --paper-deep:#0e0d0b;
+        /* 文字四级梯度（暖白起，AAA） */
+        --ink:#e8e2d5; --ink-2:#c5bba7; --muted:#8f8574;
+        /* 琥珀金体系 */
+        --line:#383126; --accent:#d9a441; --accent-bright:#f0be62; --accent-dim:#8a6a2e;
+        --deep:#e0a45c; --orange:#f1752d;
+        --card:#1c1915; --search-bg:#1c1915; --nav-bg:rgba(20,18,16,.92);
+        --radius-s:6px; --radius-m:10px; --radius-l:16px;
+        --t-fast:150ms; --t-mid:250ms; --t-slow:400ms;
+        --shadow:0 10px 26px rgba(0,0,0,.4);
+        --th-bg:#26221b; --zebra:rgba(232,226,213,.03); --row-hover:rgba(217,164,65,.07);
       }
       html[data-theme="light"] {
         --paper:#fffbf5; --paper-2:#f4eddd; --paper-3:#fff8e6;
@@ -189,37 +195,49 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         display:inline-block; max-width:620px;
       }
       article {
-        max-width:760px; margin:0 auto; padding:32px 24px 60px; font-size:1.0rem;
+        max-width:672px; margin:0 auto; padding:32px 24px 60px;
+        font-size:17px; line-height:1.85; letter-spacing:0.01em;
       }
       article :is(h1,h2,h3) { line-height:1.4; margin-top:1.9em; color:var(--ink); font-weight:700; }
       /* h2：琥珀金左边框强调 + 可锚定偏移 */
       article h2 {
         border-left:4px solid var(--accent); padding:2px 0 6px 14px; color:var(--deep);
-        scroll-margin-top:24px;
+        font-size:1.45em; scroll-margin-top:24px;
       }
-      article h3 { scroll-margin-top:24px; }
-      article p { margin:0.8em 0; letter-spacing:0.02em; }
-      article strong { color:var(--deep); }
-      article a { color:var(--deep); }
-      article ul, article ol { padding-left:1.4em; letter-spacing:0.02em; }
-      article li { margin:0.35em 0; }
+      article h3 { scroll-margin-top:24px; font-size:1.2em; }
+      article p { margin:0.9em 0; }
+      article strong { color:var(--deep); font-weight:650; }
+      article a { color:var(--accent); text-underline-offset:3px; transition:color var(--t-fast); }
+      article a:hover { color:var(--accent-bright); }
+      article ul, article ol { padding-left:1.4em; }
+      article li { margin:0.4em 0; }
       /* 表格：.table-wrap 横向滚动结构不动，只做视觉美化 */
-      article .table-wrap { overflow-x:auto; margin:18px 0; border-radius:8px; border:1px solid var(--line); }
+      article .table-wrap { overflow-x:auto; margin:18px 0; border-radius:var(--radius-m); border:1px solid var(--line); }
       article table { border-collapse:collapse; width:100%; margin:0; font-size:.92rem; }
       article th, article td { border:none; border-bottom:1px solid var(--line); padding:10px 14px; text-align:left; }
-      article thead th { background:var(--th-bg); color:var(--deep); font-weight:600; border-bottom:2px solid var(--accent); }
+      article thead th { background:var(--th-bg); color:var(--accent); font-weight:600; border-bottom:2px solid var(--accent); }
       article tbody tr:nth-child(odd) { background:var(--zebra); }
       article tbody tr:hover { background:var(--row-hover); }
       article blockquote {
-        border-left:3px solid var(--accent); margin:16px 0; padding:8px 18px;
-        color:var(--ink-2); background:var(--paper-3); border-radius:0 8px 8px 0;
+        border-left:3px solid var(--accent-dim); margin:1.4em 0; padding:0.8em 1.2em;
+        color:var(--ink-2); background:var(--paper-3); border-radius:0 var(--radius-m) var(--radius-m) 0;
       }
       article code {
-        background:var(--paper-2); color:var(--deep); padding:2px 6px;
-        border-radius:6px; font-size:.9em;
+        background:var(--paper-2); color:var(--accent-bright); padding:2px 6px;
+        border-radius:var(--radius-s); font-size:.9em;
       }
-      article hr { border:none; border-top:1px solid var(--line); margin:26px 0; }
-      article img { max-width:100%; border-radius:8px; border:1px solid var(--line); }
+      /* 编辑部夜班：章节分隔符装饰 */
+      article hr {
+        border:none; margin:2.2em auto; width:120px; height:14px;
+        background:radial-gradient(circle, var(--accent-dim) 1.5px, transparent 2px);
+        background-size:14px 14px; background-position:center; background-repeat:no-repeat;
+        position:relative;
+      }
+      article hr::after {
+        content:'❖'; position:absolute; left:50%; top:50%; transform:translate(-50%,-52%);
+        color:var(--accent-dim); font-size:11px; background:var(--paper); padding:0 10px;
+      }
+      article img { max-width:100%; border-radius:var(--radius-m); border:1px solid var(--line); filter:brightness(.94); }
       footer {
         border-top:1px solid var(--line); background:var(--paper-2);
         padding:26px 24px; text-align:center; color:var(--muted); font-size:.82rem;
