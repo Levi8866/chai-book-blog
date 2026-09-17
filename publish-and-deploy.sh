@@ -37,6 +37,8 @@ MONITOR="/root/.openclaw/scripts/blog-publish-monitor.py"
 case "$MODE" in
   */*) SLUG="$MODE"; MODE="single" ;;
 esac
+# 统一使用裸 slug（去掉可能带的 books/ 前缀），供 publish/tts/COVER 复用
+SLUG="${SLUG#books/}"
 
 # 只有拿到有效 slug 或 --recent/--all 时才生成草稿；否则仅部署
 NEED_DRAFT="no"
@@ -49,13 +51,19 @@ esac
 run node scripts/build-books-data.mjs
 run node scripts/extract-knowledge.mjs
 
-# ② 生成发布草稿（若需要）
+# ② TTS 语音合成——必须在 build 之前，页面构建时检测 public/tts/<slug>/ 决定是否渲染播放器
+if [ -n "$SLUG" ]; then
+  run node scripts/tts-generate.mjs --book="$SLUG"
+fi
+
+# ③ Astro 构建（build 会清空 dist/，故草稿必须放在 build 之后生成）
+run npm run build
+
+# ②b 生成发布草稿（若需要）——必须在 build 后，否则 dist/publish 被清掉
 if [ "$NEED_DRAFT" = "yes" ]; then
   case "$MODE" in
     single)
       run ./publish.sh "$SLUG"
-      # ③ 为该书补齐 TTS 语音（四音色，幂等：已存在的音色文件会重新生成覆盖）
-      run node scripts/tts-generate.mjs --book="$SLUG"
       ;;
     --recent) run ./publish.sh --recent ;;
     --all) run ./publish.sh --all ;;
@@ -63,9 +71,6 @@ if [ "$NEED_DRAFT" = "yes" ]; then
 else
   echo "[$(ts)] 跳过草稿生成（--deploy-only）" >&2
 fi
-
-# ③ Astro 构建
-run npm run build
 
 # ④ 部署到 Cloudflare Pages（token 来自 .cf-token）
 export CLOUDFLARE_API_TOKEN="$(cat .cf-token)"

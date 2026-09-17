@@ -1,0 +1,18 @@
+/* Notion 风格 - 智能生成 */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F7F5;
+  --text-primary: #37352F;
+  --text-secondary: #9B9A97;
+  --link-color: #0066E0;
+  --border-color: #E1E1E0;
+  --primary: #0066E0;
+  --radius: 4px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+body { background-color: var(--bg-primary) !important; color: var(--text-primary) !important; font-family: var(--font-body) !important; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading) !important; color: var(--text-primary) !important; }
+a { color: var(--link-color) !important; }
+button, .btn { border-radius: var(--radius) !important; background: var(--primary) !important; color: #fff !important; }
+.card { background: var(--bg-secondary) !important; border: 1px solid var(--border-color) !important; border-radius: var(--radius) !important; }

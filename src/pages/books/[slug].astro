@@ -288,24 +288,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .fab-backtop { opacity:0; pointer-events:none; }
       .fab-backtop.show { opacity:1; pointer-events:auto; }
       /* TOC 右侧浮动目录（宽屏显示，<1100px 隐藏） */
-      .toc {
-        display:none; position:fixed; top:120px; right:calc(50% - 620px);
-        width:220px; max-height:70vh; overflow-y:auto; z-index:20;
-        font-size:.82rem;
-      }
-      @media (min-width:1280px) { .toc { display:block; } }
-      .toc-title {
-        color:var(--muted); letter-spacing:.2em; font-size:.72rem; margin-bottom:8px;
-      }
-      .toc a {
-        display:block; color:var(--ink-2); text-decoration:none;
-        padding:4px 0 4px 10px; border-left:2px solid var(--line); line-height:1.5;
-        transition:color .15s, border-color .15s;
-      }
-      .toc a.toc-h3 { padding-left:24px; }
-      .toc a:hover { color:var(--deep); }
-      .toc a.toc-active { color:var(--accent); border-left-color:var(--accent); font-weight:600; }
-      @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
         html { scroll-behavior:auto; }
       }
@@ -438,8 +421,9 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
             if (!h.id) h.id = 'sec-' + i;
             const a = document.createElement('a');
             a.href = '#' + h.id;
-            a.textContent = h.textContent.trim().slice(0, 24);
-            if (h.tagName === 'H3') a.className = 'toc-h3';
+            a.textContent = h.textContent.trim().replace(/^(第[一二三四五六七八九十]+章|\d+(\.\d+)*)[\s.、：:]*/, '');
+            a.title = a.textContent;
+            a.className = h.tagName === 'H3' ? 'toc-h3' : 'toc-h2';
             nav.appendChild(a);
           });
         }
@@ -561,5 +545,35 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         });
       })();
     </script>
-  </body>
+  
+    <style is:global>
+      /* TOC 目录（JS 动态创建节点，必须全局作用域） */
+      .toc {
+        display:none; position:fixed; top:110px; right:calc(50% - 640px);
+        width:248px; max-height:72vh; overflow-y:auto; z-index:20;
+        font-size:.82rem; padding:16px 14px 12px;
+        background:var(--card); border:1px solid var(--line); border-radius:14px;
+        box-shadow:var(--shadow); scrollbar-width:thin;
+      }
+      @media (min-width:1280px) { .toc { display:block; } }
+      @media (min-width:1280px) and (max-width:1439px) {
+        .toc { top:100px; right:12px; width:200px; font-size:.78rem; padding:12px 10px; opacity:.92; }
+        .toc a.toc-h3 { padding-left:18px; }
+      }
+      .toc-title {
+        color:var(--muted); letter-spacing:.25em; font-size:.7rem; font-weight:700;
+        margin:0 0 10px 6px; padding-bottom:8px; border-bottom:1px solid var(--line);
+      }
+      .toc a {
+        display:block; color:var(--ink-2); text-decoration:none;
+        padding:6px 10px; margin:1px 0; border-radius:8px; border-left:none;
+        line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        transition:background .15s, color .15s;
+      }
+      .toc a.toc-h2 { font-weight:600; color:var(--ink); }
+      .toc a.toc-h3 { padding-left:24px; font-size:.78rem; }
+      .toc a:hover { background:var(--paper-2); color:var(--deep); }
+      .toc a.toc-active { background:var(--paper-2); color:var(--accent); font-weight:600; }
+          </style>
+</body>
 </html>
