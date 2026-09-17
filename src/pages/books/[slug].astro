@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { renderChartBlocks } from '../../../scripts/chart-svg.mjs';
 import { all } from '../../data/books.js';
 import knowledge from '../../data/knowledge.json';
 
@@ -89,6 +90,8 @@ if (mdFile) {
   html = (await processor.render(md)).code;
   // 包一层横向滚动容器，避免 table 直接 display:block 破坏布局
   html = html.replace(/<table>([\s\S]*?<\/table>)/g, '<div class="table-wrap">$1</div>');
+  // 构建时渲染 ```chart 代码块为品牌风格内联 SVG（零运行时JS）
+  html = renderChartBlocks(html);
   plainText = md;
 }
 const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g, '').length / 400)) : 0;
@@ -238,6 +241,9 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         color:var(--accent-dim); font-size:11px; background:var(--paper); padding:0 10px;
       }
       article img { max-width:100%; border-radius:var(--radius-m); border:1px solid var(--line); filter:brightness(.94); }
+      /* 图表（构建时内联 SVG） */
+      article .chart-fig { margin:1.6em 0; }
+      article .chart-fig svg { display:block; width:100%; height:auto; }
       footer {
         border-top:1px solid var(--line); background:var(--paper-2);
         padding:26px 24px; text-align:center; color:var(--muted); font-size:.82rem;
