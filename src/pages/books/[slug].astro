@@ -472,6 +472,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       <div class="wrap">
         <a class="back" href="/">&larr; 返回认知策展</a>
         <span class="wordmark">拆书沉浮</span>
+        <a class="back" href="https://kline-atlas.pages.dev/" style="float:right" target="_blank" rel="noopener">K线形态图鉴 &rarr;</a>
         <div class="cover" style={`background:${pal.bg}`}>
           <div class="cover-letter" style={`background:${pal.bg};color:${pal.fg}`}>{firstWord(title)||'书'}</div>
           <div class="cover-meta" style={`color:${pal.fg}`}>
@@ -599,5 +600,19 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .toc a:hover { background:var(--paper-2); color:var(--deep); }
       .toc a.toc-active { background:var(--paper-2); color:var(--accent); font-weight:600; }
           </style>
+{slug === 'tu-jie-k-xian-tu' && <script is:inline define:vars={{atlasBase: 'https://kline-atlas.pages.dev'}}>
+  // 形态图与图鉴站联动：点击形态图打开图鉴对应弹窗
+  (function(){
+    var map = {"蜡烛线的解剖":"anatomy","阳线与阴线":"bullbear","锤子线（底部反转）":"hammer","上吊线（顶部反转）":"hangingman","流星形态（顶部反转）":"shootingstar","看涨吞没形态":"bullengulf","看跌吞没形态":"bearengulf","刺透形态（底部反转）":"piercing","启明星形态（底部反转）":"morningstar","黄昏星形态（顶部反转）":"eveningstar","孕线形态":"harami","平头顶部 / 平头底部":"tweezer","捉腰带线":"beltline","三只乌鸦（顶部反转）":"threecrows","白色三兵挺进形态":"threewhitesoldiers","窗口（跳空）":"window-up","上升三法（持续形态）":"risethree","分手线形态（持续）":"separating","十字线家族":"longlegged","三星形态（罕见反转）":"tristar"};
+    document.querySelectorAll('figure.kline-fig').forEach(function(fig){
+      var id = (fig.id||'').replace(/^k-/, '');
+      var target = map[id];
+      if (!target) return;
+      fig.style.cursor = 'pointer';
+      fig.title = '点击查看图鉴大图';
+      fig.addEventListener('click', function(){ window.open(atlasBase + '/#' + target, '_blank'); });
+    });
+  })();
+</script>}
 </body>
 </html>

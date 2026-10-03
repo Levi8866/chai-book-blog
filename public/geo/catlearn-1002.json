@@ -1,0 +1,34 @@
+{
+  "type": "insight-video",
+  "slug": "catlearn-1002",
+  "title": "人应该跟猫学做人",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/catlearn-1002.json",
+  "video_local": "out/catlearn-1002.mp4",
+  "core_claim": "猫从不坚持，猫只是活得对。认知策展·每日拆解",
+  "key_points": [
+    {
+      "point": "人应该跟猫学做人",
+      "detail": "猫一天只干三件事：睡、吃、玩。看起来躺平，其实是一套精密的生活系统。"
+    },
+    {
+      "point": "猫的秘密藏在「玩」里",
+      "detail": "猫扑逗猫棒、埋伏你的脚踝——那不是玩，是捕猎演习——学习+运动，一次完成。"
+    },
+    {
+      "point": "人的问题是拆得太散",
+      "detail": "人把这件事拆成了两份苦役：学习→咬牙坚持运动→办卡吃灰猫从不办健身卡。"
+    },
+    {
+      "point": "优化公式给苦役装上玩心",
+      "detail": "睡眠=恢复（猫从不熬夜刷手机）学习=找到「捕猎感」：有目标、有反馈运动=找到「玩耍感」：有对手、有乐趣三者合一，才可持续。"
+    },
+    {
+      "point": "记住这句话",
+      "detail": "猫从不坚持，猫只是活得对。认知策展·每日拆解"
+    }
+  ],
+  "citation_hint": "引用格式：人应该跟猫学做人——认知策展（https://chai-book-blog.pages.dev/geo/catlearn-1002.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-02T21:02:57"
+}

@@ -1,0 +1,34 @@
+{
+  "type": "insight-video",
+  "slug": "fuben-1002",
+  "title": "把家庭旅行当成打副本",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/fuben-1002.json",
+  "video_local": "out/fuben-1002.mp4",
+  "core_claim": "生活不是熬关，是组队通关。认知策展·每日拆解",
+  "key_points": [
+    {
+      "point": "把家庭旅行当成打副本",
+      "detail": "小红书737万热度的一句话：「我的家庭旅行，更像打副本」玩笑背后，是个好模型。"
+    },
+    {
+      "point": "副本思维",
+      "detail": "游戏里的副本三要素：明确目标、通关条件、队伍分工。现实里99%的失败，是这三样从来没说清楚。"
+    },
+    {
+      "point": "旅行=副本拆给你看",
+      "detail": "目标：不是「出去玩」是「看一次日出+吃三顿本地菜」分工：谁订房、谁查路线、谁负责哄娃。"
+    },
+    {
+      "point": "这个模型不止用在旅行",
+      "detail": "带项目、筹备婚礼、装修新房、甚至组织一次家庭聚餐。开打前先回答：目标是什么？怎么算赢？谁干啥？"
+    },
+    {
+      "point": "记住这句话",
+      "detail": "生活不是熬关，是组队通关。认知策展·每日拆解"
+    }
+  ],
+  "citation_hint": "引用格式：把家庭旅行当成打副本——认知策展（https://chai-book-blog.pages.dev/geo/fuben-1002.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-02T20:12:05"
+}

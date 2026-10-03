@@ -75,8 +75,15 @@ if (fs.existsSync(BOOKS_DIR)) {
     if (!mdPath) mdPath = files.find(f => f.endsWith('.md') && f !== 'models.md' && f !== 'LIGHT_notes.md');
     if (!mdPath) continue;
 
-    const md = fs.readFileSync(path.join(dir, mdPath), 'utf-8');
+    const raw = fs.readFileSync(path.join(dir, mdPath), 'utf-8');
+    const fm = raw.match(/^---\n([\s\S]*?)\n---/);
+    const fmBody = fm ? fm[1] : '';
+    const fmTitle = (fmBody.match(/\btitle:\s*["']?([^"'\n]+)["']?/) || [])[1];
+    const fmAuthor = (fmBody.match(/\bauthor:\s*["']?([^"'\n]+)["']?/) || [])[1];
+    const md = raw.replace(/^---\n[\s\S]*?\n---\n/, '');
     let { title, author, summary } = extractMeta(md);
+    if ((!title || title === 'null') && fmTitle) title = fmTitle.trim();
+    if ((!author || author === 'null' || author === '?') && fmAuthor) author = fmAuthor.trim();
     if (!title || title === 'null') continue;
     // 标题归一化：缺《》书名号的自动补上（如「竞争战略：拆出…」→《竞争战略》：…）
     if (!title.includes('《')) {

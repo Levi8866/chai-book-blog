@@ -15,6 +15,16 @@ LOG=/root/.openclaw/logs/publish-deploy.log
 mkdir -p "$(dirname "$LOG")"
 ts() { date '+%Y-%m-%d %H:%M:%S'; }
 
+# 并发保护：多本书同时发布时会互相覆盖 dist/ 输出目录（2026-09-27 实测《资本论》与《国富论》互踩）
+# 用 flock 串行化构建+部署段，后到者等待，避免交叉污染
+LOCK=/tmp/chai-book-blog-deploy.lock
+exec 9>"$LOCK"
+if ! flock -w 900 9; then
+  echo "[$(ts)] ❌ 等待部署锁超时(900s)，另有发布任务长时间占用" >&2
+  exit 1
+fi
+echo "[$(ts)] 🔒 已获得部署锁" >&2
+
 echo "[$(ts)] ===== publish-and-deploy.sh 启动: $1 =====" >&2
 
 run() {
