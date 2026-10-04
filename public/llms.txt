@@ -7,3 +7,6 @@
 - [灵感不靠熬夜也不靠酒](https://chai-book-blog.pages.dev/geo/inspiration-1002.json): 灵感不奖励透支的人，只奖励清醒的人。认知策展·每日拆解
 - [身体垮掉的人讲的全是残次品](https://chai-book-blog.pages.dev/geo/inspiration-1002v2.json): 身体是智慧的运载工具，先修车，再上路。认知策展·每日拆解
 - [最顶级的赚钱思维是四种「差」](https://chai-book-blog.pages.dev/geo/sizhocha-v2.json): AI拉平了知识，稀缺的是提问力和思维框架。财富的本质：价值的创造与传递。
+- [最顶级的文稿创作认知](https://chai-book-blog.pages.dev/geo/yigao.json): 一稿一轮回——重生的不是稿，是你。一言一菩提——开悟的不是读者，先是你。作品是修行的副产品。
+- [最顶级的活法](https://chai-book-blog.pages.dev/geo/mingchao.json): 两百多万字、共七册的《明朝那些事儿》，结局不是皇帝，不是名将。是徐霞客站在黄山之巅。所谓成功，就是用你喜欢的方式，度过一
+- [最顶级的自救](https://chai-book-blog.pages.dev/geo/zidu2.json): 佛渡有缘人，可你先得自己走到河边。万般皆苦，唯有自渡；千般跋涉，做自己的舟。

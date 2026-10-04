@@ -56,6 +56,13 @@ export const all = [
     "date": "2026-09-01"
   },
   {
+    "slug": "cheng-zhang-de-bian-jie",
+    "title": "《成长的边界》轻拆笔记（cangjie 方法论结构化拆解）",
+    "author": "",
+    "summary": "在规则清晰的专业领域，早专精仍有效；但在复杂、多变、不可预测的世界里，赢的是先广度采样、后深度聚焦的通才——他们靠跨域类比与迁移，做出专才看不见的连接。",
+    "date": "2026-10-04"
+  },
+  {
     "slug": "chuangxinzhedejiongjing",
     "title": "《创新者的窘境》拆书笔记",
     "author": "克莱顿·克里斯坦森",
