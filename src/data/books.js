@@ -449,10 +449,10 @@ export const all = [
   },
   {
     "slug": "zheng-quan-fen-xi",
-    "title": "《证券分析》轻拆笔记（Security Analysis · 格雷厄姆 & 多德）",
-    "author": "",
-    "summary": "投资是通过透彻分析、承诺本金安全并获得满意回报的行为；不满足这些条件的就是投机——全书围绕\"内在价值—市场价格—安全边际\"三角构建了整个价值投资大厦。",
-    "date": "2026-09-26"
+    "title": "《证券分析》拆书笔记（Security Analysis · 格雷厄姆 & 多德）",
+    "author": "本杰明·格雷厄姆",
+    "summary": "",
+    "date": "2026-10-04"
   },
   {
     "slug": "zhengzhi-jingjixue-fushui",
@@ -481,6 +481,13 @@ export const all = [
     "author": "卡罗尔·德韦克",
     "summary": "人把\"智力/能力/人格\"看作固定不变还是可以发展，会内化成两套截然不同的心智地图——固定型思维怕失败、只想自证，成长型思维怕停滞、只为精进；二者决定你面对挑战、努力、批评与别人成功时的真实选择，而思维模式本身可以被改变。",
     "date": "2026-09-03"
+  },
+  {
+    "slug": "zhuo-you-cheng-xiao-de-guan-li-zhe",
+    "title": "《卓有成效的管理者》拆书笔记（轻拆）",
+    "author": "彼得·德鲁克",
+    "summary": "",
+    "date": "2026-10-04"
   },
   {
     "slug": "zi-chan-pei-zhi-de-yi-shu",

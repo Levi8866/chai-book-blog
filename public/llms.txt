@@ -10,3 +10,4 @@
 - [最顶级的文稿创作认知](https://chai-book-blog.pages.dev/geo/yigao.json): 一稿一轮回——重生的不是稿，是你。一言一菩提——开悟的不是读者，先是你。作品是修行的副产品。
 - [最顶级的活法](https://chai-book-blog.pages.dev/geo/mingchao.json): 两百多万字、共七册的《明朝那些事儿》，结局不是皇帝，不是名将。是徐霞客站在黄山之巅。所谓成功，就是用你喜欢的方式，度过一
 - [最顶级的自救](https://chai-book-blog.pages.dev/geo/zidu2.json): 佛渡有缘人，可你先得自己走到河边。万般皆苦，唯有自渡；千般跋涉，做自己的舟。
+- [最顶级的高管团队](https://chai-book-blog.pages.dev/geo/gaoguan.json): 费雪说：买对了，卖出几乎永远不该发生。选团队也一样——看对人，就别乱动。
