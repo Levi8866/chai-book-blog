@@ -1,0 +1,38 @@
+{
+  "type": "insight-video",
+  "slug": "guo_zhi_ti",
+  "title": "最顶级的因果观",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/guo_zhi_ti.json",
+  "video_local": "out/guo_zhi_ti.mp4",
+  "core_claim": "观察给你pattern，干预给你因果，想象给你智慧。",
+  "key_points": [
+    {
+      "point": "最顶级的因果观",
+      "detail": "为什么说看见关联远远不够？先说清概念：因果之梯——图灵奖得主朱迪亚·珀尔提出，因果认知分三级。"
+    },
+    {
+      "point": "第一层：关联我看见了什么",
+      "detail": "公鸡叫，天就亮。乌云密布，多半要下雨。只看相关性，分不清谁叫醒谁。"
+    },
+    {
+      "point": "第二层：干预如果我做，会怎样",
+      "detail": "把公鸡关起来，天照样亮。干预，才区分得了因果。「吃这药病会好吗」不是看数据，是做实验。"
+    },
+    {
+      "point": "第三层：反事实如果当初没做呢",
+      "detail": "「幸亏当初学了编程」「要是那天没出门……」在想象中重跑历史，这是人类独有的能力。"
+    },
+    {
+      "point": "一张梯子看你在第几层决策",
+      "detail": "第一层：看别人买啥我买啥第二层：试了才知道第三层：复盘假如当初AI擅长前两层，第三层是人的主场。"
+    },
+    {
+      "point": "记住这句话看数据，更要敢动手和敢假设",
+      "detail": "观察给你pattern，干预给你因果，想象给你智慧。"
+    }
+  ],
+  "citation_hint": "引用格式：最顶级的因果观——认知策展（https://chai-book-blog.pages.dev/geo/guo_zhi_ti.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-06T00:42:35"
+}

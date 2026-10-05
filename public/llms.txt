@@ -13,3 +13,16 @@
 - [最顶级的高管团队](https://chai-book-blog.pages.dev/geo/gaoguan.json): 费雪说：买对了，卖出几乎永远不该发生。选团队也一样——看对人，就别乱动。
 - [最顶级的做事方式：打副本](https://chai-book-blog.pages.dev/geo/fuben_v2.json): 生活不是熬关，是组队通关。认知策展 · 每日拆解
 - [最顶级的驱动力](https://chai-book-blog.pages.dev/geo/qudongli_v2.json): 服从撑过白天，投入才能撑过夜晚。认知策展 · 每日拆解
+- [最顶级的独居](https://chai-book-blog.pages.dev/geo/duju.json): 一个人住，最贵的是租金吗？不。最贵的是：全世界的目光终于退场，你第一次听清自己的声音。
+- [最顶级的消费](https://chai-book-blog.pages.dev/geo/qingxufugou.json): 下单前问自己：我是在买一个东西，还是在买一种心情？答案不分对错，但要知道自己在干嘛。
+- [最顶级的陪伴](https://chai-book-blog.pages.dev/geo/ai_dazi.json): AI是极好的回音壁，但回音壁只会重复你的声音。真正的成长，来自会反驳你的人。
+- [最短的实验](https://chai-book-blog.pages.dev/geo/45s_exp.json): 群体不会替你负责，后果只属于你自己。下次众口一词时，先看一眼那条线。
+- [最顶级的因果观](https://chai-book-blog.pages.dev/geo/guo_zhi_ti.json): 观察给你pattern，干预给你因果，想象给你智慧。
+- [最顶级的情绪管理](https://chai-book-blog.pages.dev/geo/feisitingge.json): 打翻的牛奶只值一杯奶，别赔上一整个早晨。守住反应，就守住了90%的人生。
+- [最顶级的理性](https://chai-book-blog.pages.dev/geo/dikaer.json): 脑没了心，寸步难行；心没了脑，横冲直撞。感受，是思考的地基。
+- [最顶级的预言](https://chai-book-blog.pages.dev/geo/lifeifei.json): 浪潮不淘汰所有人，只淘汰拒绝弄潮的人。成为那把杠杆的主人。
+- [最顶级的正义课](https://chai-book-blog.pages.dev/geo/gongzheng_v2.json): 桑德尔说：被公正问题困扰，正是活得清醒的证明。不假思索的笃定，才最危险。
+- [最顶级的防错术](https://chai-book-blog.pages.dev/geo/qingdan_v2.json): 真正的失败不是做不到，而是明知正确，仍会做错。把「愚蠢却关键」的瞬间，锁进一张纸。
+- [最顶级的思维工具](https://chai-book-blog.pages.dev/geo/sikao_kuangjia.json): 信息越泛滥，判断越值钱。工具箱越满的人，越不怕问题的浪潮。
+- [最顶级的投资思维](https://chai-book-blog.pages.dev/geo/touzi_v2.json): 不是追求伟大成功，而是避免重大错误。最重要的不是牛市跑赢，而是熊市活下来。
+- [最顶级的清醒](https://chai-book-blog.pages.dev/geo/duoba_an.json): 得到之后别急着追下一个，先留三十分钟，尝尝手里的。欲望让你活着，享受让你幸福。
