@@ -26,3 +26,4 @@
 - [最顶级的思维工具](https://chai-book-blog.pages.dev/geo/sikao_kuangjia.json): 信息越泛滥，判断越值钱。工具箱越满的人，越不怕问题的浪潮。
 - [最顶级的投资思维](https://chai-book-blog.pages.dev/geo/touzi_v2.json): 不是追求伟大成功，而是避免重大错误。最重要的不是牛市跑赢，而是熊市活下来。
 - [最顶级的清醒](https://chai-book-blog.pages.dev/geo/duoba_an.json): 得到之后别急着追下一个，先留三十分钟，尝尝手里的。欲望让你活着，享受让你幸福。
+- [有趣本身就是路标](https://chai-book-blog.pages.dev/geo/youqu.json): 先走向有趣，目标会自己浮现。认知策展 · 每日拆解
