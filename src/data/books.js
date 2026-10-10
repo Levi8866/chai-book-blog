@@ -35,6 +35,13 @@ export const all = [
     "date": "2026-10-05"
   },
   {
+    "slug": "baokuan-7dian",
+    "title": "《自媒体做久了，会爆的内容无非就这几点》",
+    "author": "",
+    "summary": "做自媒体五六年了，朋友经常问我：你那些爆款到底怎么弄出来的？",
+    "date": "2026-10-10"
+  },
+  {
     "slug": "bei-tao-yan-de-yong-qi",
     "title": "《被讨厌的勇气》轻拆笔记",
     "author": "岸见一郎 / 古贺史健",
@@ -231,6 +238,13 @@ export const all = [
     "date": "2026-08-21"
   },
   {
+    "slug": "mei-de-li-cheng",
+    "title": "《美的历程》(李泽厚) 拆书笔记 — 2026-10-09",
+    "author": "李泽厚",
+    "summary": "中华民族的\"审美心理结构\"不是天生的，而是在数千年器物、文学、艺术中一层层积淀而成的——美是有来历、有逻辑、指向未来的历史过程。",
+    "date": "2026-10-09"
+  },
+  {
     "slug": "na-wa-er-bao-dian",
     "title": "《纳瓦尔宝典》轻拆笔记 (2026-08-17)",
     "author": "埃里克·乔根森",
@@ -280,6 +294,13 @@ export const all = [
     "date": "2026-09-12"
   },
   {
+    "slug": "qing-xing-si-kao-de-yi-shu",
+    "title": "《清醒思考的艺术》拆书笔记",
+    "author": "罗尔夫·多贝里",
+    "summary": "人与理性之间有一道系统性的裂缝——我们会反复地、朝同一个方向偏离理性。这些偏离不是随机噪声，而是可命名、可预测的\"思维错",
+    "date": "2026-10-09"
+  },
+  {
     "slug": "qu-dong-li",
     "title": "《驱动力》轻拆笔记（cangjie 方法论结构化拆解）",
     "author": "",
@@ -308,6 +329,13 @@ export const all = [
     "date": "2026-09-05"
   },
   {
+    "slug": "shao-you-ren-zou-de-lu",
+    "title": "《少有人走的路：心智成熟的旅程》拆解笔记",
+    "author": "M·斯科特·派克",
+    "summary": "**人生苦难重重，而心智成熟是毕生的任务；自律是解决人生痛苦的工具，爱是自律的原动力，恩典是支撑成长的深层力量。**",
+    "date": "2026-10-08"
+  },
+  {
     "slug": "superforecasting",
     "title": "《超级预测》轻拆笔记",
     "author": "Philip",
@@ -320,6 +348,13 @@ export const all = [
     "author": "丹尼尔·利伯曼",
     "summary": "书名：《贪婪的多巴胺》（The Molecule of More）\n 作者：丹尼尔·利伯曼 / 迈克尔·E. 朗\n 一句",
     "date": "2026-09-14"
+  },
+  {
+    "slug": "the-beginning-of-infinity",
+    "title": "《无穷的开始：世界进步的本源》拆书笔记",
+    "author": "戴维·多伊奇",
+    "summary": "一切进步——无论科技、道德还是政治的——都源于对\"好解释\"的追求：好解释难以被随意更改、且具有无限延伸力，因此\"问题皆可解\"；人类作为普遍的\"解释者与构造者\"，只要坚持猜测与批评的循环，就能让知识开始一场没有终点的增长——这就是\"无穷的开始\"。",
+    "date": "2026-10-07"
   },
   {
     "slug": "the-society-of-mind",
@@ -406,6 +441,13 @@ export const all = [
     "date": "2026-08-18"
   },
   {
+    "slug": "xiao-ren-yan-jiu",
+    "title": "《小人研究》拆书笔记",
+    "author": "孙剑波、薛凯、胡建奇",
+    "summary": "小人不是\"道德差一点的好人\"，而是一类有稳定心理结构、有专门技术、有依附逻辑的\"社会生物\"：他的第一专业是琢磨人，核心生",
+    "date": "2026-10-10"
+  },
+  {
     "slug": "xinliu-optimum-experience",
     "title": "《心流：最优体验心理学》拆书笔记",
     "author": "",
@@ -460,6 +502,13 @@ export const all = [
     "author": "Peter Thiel",
     "summary": "真正有价值的创造是从 0 到 1 的垂直进步（做别人没做过的事、创造垄断），而不是从 1 到 n 的水平复制（模仿竞争、拼价格）。",
     "date": "2026-08-16"
+  },
+  {
+    "slug": "zhangli-meixue",
+    "title": "《张力美学》·性张力系列 — 爆改版选题（v2 共鸣逻辑，2026-10-09）",
+    "author": "",
+    "summary": "",
+    "date": "2026-10-09"
   },
   {
     "slug": "zheng-quan-fen-xi",

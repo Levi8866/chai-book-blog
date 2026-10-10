@@ -1,0 +1,38 @@
+{
+  "type": "insight-video",
+  "slug": "wenke",
+  "title": "AI时代的赢家",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/wenke.json",
+  "video_local": "out/wenke.mp4",
+  "core_claim": "最稳的人：一手文科思考力，一手AI杠杆。让AI干活，让人做主。认知策展·每日拆解",
+  "key_points": [
+    {
+      "point": "AI时代的赢家",
+      "detail": "都说学文科没用，AI来了先淘汰文科。真相反着来：AI越强，文科越吃香。"
+    },
+    {
+      "point": "第一刀砍的是技术护城河",
+      "detail": "AI先拉平的是什么？技术门槛。不会写代码？AI帮你写。不会做设计？AI帮你画。技能护城河一旦消失，剩下拼什么？"
+    },
+    {
+      "point": "提问的人指挥干活的人",
+      "detail": "AI时代真正的分工：技术出身的AI，负责给答案；文科训练的人，负责问对问题。答案越来越便宜，问题越来越值钱。"
+    },
+    {
+      "point": "品味最后的稀缺品",
+      "detail": "AI能把东西做到70分，人人都能做到70分。从70到90分的那段路，靠的是判断力和品味——知道什么是好的，比能做出来更稀缺。"
+    },
+    {
+      "point": "但注意吃香的是能力不是文凭",
+      "detail": "吃香的不是文科文凭，是文科练出的三种能力：会提问·有品味·懂人心混文凭的不吃香，真读书的很吃香。"
+    },
+    {
+      "point": "今天就做把两个引擎装上",
+      "detail": "最稳的人：一手文科思考力，一手AI杠杆。让AI干活，让人做主。认知策展·每日拆解"
+    }
+  ],
+  "citation_hint": "引用格式：AI时代的赢家——认知策展（https://chai-book-blog.pages.dev/geo/wenke.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-07T19:54:08"
+}

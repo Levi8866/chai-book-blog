@@ -1,0 +1,34 @@
+{
+  "type": "insight-video",
+  "slug": "mainquest",
+  "title": "最顶级的主线任务",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/mainquest.json",
+  "video_local": "out/mainquest.mp4",
+  "core_claim": "每天问自己一句：「今天做的事，推进了我的主线吗？」其他一切，都是支线。认知策展·每日拆解",
+  "key_points": [
+    {
+      "point": "最顶级的主线任务",
+      "detail": "哈佛流传一句话：你的一生，只有一个主线任务。其他一切都是支线。"
+    },
+    {
+      "point": "主线任务把自己练到能选择",
+      "detail": "主线任务是什么？不是买房、结婚、升职，而是持续构建你自己——直到你有力量选择自己想要的生活。"
+    },
+    {
+      "point": "第二重底气扛得住任何失去",
+      "detail": "为什么练自己最划算？钱会亏，职位会丢，关系会散，只有装进自己的能力，谁都拿不走。练到内心扛得住任何失去。"
+    },
+    {
+      "point": "支线陷阱在别人的地图上拼命",
+      "detail": "最常见的迷路方式：把支线当主线——为别人的期待拼命，赢了所有KPI，却没在自己的地图上走过一步。"
+    },
+    {
+      "point": "今天就练主线任务推进一格",
+      "detail": "每天问自己一句：「今天做的事，推进了我的主线吗？」其他一切，都是支线。认知策展·每日拆解"
+    }
+  ],
+  "citation_hint": "引用格式：最顶级的主线任务——认知策展（https://chai-book-blog.pages.dev/geo/mainquest.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-07T15:12:42"
+}

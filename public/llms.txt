@@ -27,3 +27,14 @@
 - [最顶级的投资思维](https://chai-book-blog.pages.dev/geo/touzi_v2.json): 不是追求伟大成功，而是避免重大错误。最重要的不是牛市跑赢，而是熊市活下来。
 - [最顶级的清醒](https://chai-book-blog.pages.dev/geo/duoba_an.json): 得到之后别急着追下一个，先留三十分钟，尝尝手里的。欲望让你活着，享受让你幸福。
 - [有趣本身就是路标](https://chai-book-blog.pages.dev/geo/youqu.json): 先走向有趣，目标会自己浮现。认知策展 · 每日拆解
+- [最顶级的进步观](https://chai-book-blog.pages.dev/geo/wuqiong.json): 查自己的解释：「什么情况能推翻它？」推翻不了才算真信。进步没有终点，纠错就是引擎。认知策展·每日拆解
+- [最顶级的主线任务](https://chai-book-blog.pages.dev/geo/mainquest.json): 每天问自己一句：「今天做的事，推进了我的主线吗？」其他一切，都是支线。认知策展·每日拆解
+- [最顶级的杠杆](https://chai-book-blog.pages.dev/geo/wenzi.json): 别小看你写下的每个字——它可能正在改变某个人的十年。认真写，认真读，文字是普通人最大的杠杆。认知策展·每日拆解
+- [AI时代的赢家](https://chai-book-blog.pages.dev/geo/wenke.json): 最稳的人：一手文科思考力，一手AI杠杆。让AI干活，让人做主。认知策展·每日拆解
+- [最顶级的自我认知](https://chai-book-blog.pages.dev/geo/chabanbu.json): 标准化赛道上的分差，换个赛道就清零。塔是用来爬的，不是用来定义你的。认知策展·每日拆解
+- [最顶级的冥想](https://chai-book-blog.pages.dev/geo/meditation.json): 姿势是形式，临在是本质。你不需要逃离生活去冥想，生活本身就是道场。认知策展·每日拆解
+- [最顶级的计算](https://chai-book-blog.pages.dev/geo/gongli.json): 功利主义是极好的工程学，极坏的人生哲学。用它算事情，别用它算人。认知策展·每日拆解
+- [最顶级的产品](https://chai-book-blog.pages.dev/geo/jobs.json): 评测回答：哪个更好。乔布斯回答：它该是什么。一个是排序，一个是定义。而定义问题的答案，从不出现在参数表里。认知策展·每日
+- [最顶级的计算II](https://chai-book-blog.pages.dev/geo/gongli2.json): 6对1，问的是你敢不敢。10万对1，问的是谁有资格替你答。数字越大，答案越不在算术里——在制度里。认知策展·每日拆解
+- [最顶级的赚钱能力](https://chai-book-blog.pages.dev/geo/qian.json): 赚钱不是技能，是系统。识别钱流→围绕需求→打包价值→放大服务让钱从你的时间里解放出来。认知策展·每日拆解
+- [最顶级的清醒](https://chai-book-blog.pages.dev/geo/hongyi.json): 道理可以听，但署名不能编。真正的清醒，是从问一句「这是谁说的」开始的。认知策展·每日拆解
