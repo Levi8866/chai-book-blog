@@ -37,3 +37,4 @@
 - [最顶级的产品](https://chai-book-blog.pages.dev/geo/jobs.json): 评测回答：哪个更好。乔布斯回答：它该是什么。一个是排序，一个是定义。而定义问题的答案，从不出现在参数表里。认知策展·每日
 - [最顶级的计算II](https://chai-book-blog.pages.dev/geo/gongli2.json): 6对1，问的是你敢不敢。10万对1，问的是谁有资格替你答。数字越大，答案越不在算术里——在制度里。认知策展·每日拆解
 - [最顶级的赚钱能力](https://chai-book-blog.pages.dev/geo/qian.json): 赚钱不是技能，是系统。识别钱流→围绕需求→打包价值→放大服务让钱从你的时间里解放出来。认知策展·每日拆解
+- [最顶级的权力认知](https://chai-book-blog.pages.dev/geo/quanli.json): 向外看：识别别人对你用的是哪一招向内看：检查自己有没有在某一段偷懒认知策展·每日拆解
