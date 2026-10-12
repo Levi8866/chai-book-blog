@@ -41,3 +41,7 @@
 - [最顶级的语录辨别力](https://chai-book-blog.pages.dev/geo/weiluyu.json): 不是不再相信金句，而是把相信，留给能查证的。你转出去的每一句，都在替你的判断力签名。认知策展·每日拆解
 - [最顶级的自媒体认知](https://chai-book-blog.pages.dev/geo/bozhu.json): 先分清：你是在经营流量，还是经营信任？选哪一个都没错，怕的是用IP的期待，干着博主的活。认知策展·每日拆解
 - [最顶级的情绪文案](https://chai-book-blog.pages.dev/geo/qingxu.json): 写东西时照：你的第一段，有没有替读者说出「他信的」？看东西时照：你被打动的，是内容，还是你自己的故事？认知策展·每日拆解
+- [最顶级的踩点](https://chai-book-blog.pages.dev/geo/musk.json): 他的选择不可复制，但做选择的方式可以：别人看价格，他看成本结构；别人看现状，他看成本曲线。认知策展·踩点的人01
+- [最顶级的踩点](https://chai-book-blog.pages.dev/geo/mayun.json): 他的三次选择，一个公式：看到什么都没有→确认空间；看到巨头收费→找到裂缝；看到方向对了→用熬补时机。认知策展·踩点的人0
+- [最顶级的踩点](https://chai-book-blog.pages.dev/geo/mahuateng.json): 他的选择可以压成一句话：看不清方向时，先保住船；方向出现时，全力扑上去。运气不可控，但活到运气来临，是可控的。认知策展·
+- [最顶级的踩点](https://chai-book-blog.pages.dev/geo/buffett.json): 他的选择可以压成一句话：人多的地方不去，人跑光的地方慢慢挑。风口是别人的踩点，恐惧是你的踩点。认知策展·踩点的人04
