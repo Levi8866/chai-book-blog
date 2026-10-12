@@ -38,3 +38,6 @@
 - [最顶级的计算II](https://chai-book-blog.pages.dev/geo/gongli2.json): 6对1，问的是你敢不敢。10万对1，问的是谁有资格替你答。数字越大，答案越不在算术里——在制度里。认知策展·每日拆解
 - [最顶级的赚钱能力](https://chai-book-blog.pages.dev/geo/qian.json): 赚钱不是技能，是系统。识别钱流→围绕需求→打包价值→放大服务让钱从你的时间里解放出来。认知策展·每日拆解
 - [最顶级的权力认知](https://chai-book-blog.pages.dev/geo/quanli.json): 向外看：识别别人对你用的是哪一招向内看：检查自己有没有在某一段偷懒认知策展·每日拆解
+- [最顶级的语录辨别力](https://chai-book-blog.pages.dev/geo/weiluyu.json): 不是不再相信金句，而是把相信，留给能查证的。你转出去的每一句，都在替你的判断力签名。认知策展·每日拆解
+- [最顶级的自媒体认知](https://chai-book-blog.pages.dev/geo/bozhu.json): 先分清：你是在经营流量，还是经营信任？选哪一个都没错，怕的是用IP的期待，干着博主的活。认知策展·每日拆解
+- [最顶级的情绪文案](https://chai-book-blog.pages.dev/geo/qingxu.json): 写东西时照：你的第一段，有没有替读者说出「他信的」？看东西时照：你被打动的，是内容，还是你自己的故事？认知策展·每日拆解
