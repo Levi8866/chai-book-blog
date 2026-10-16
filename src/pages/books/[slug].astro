@@ -29,6 +29,25 @@ function firstWord(t){
 }
 const pal = shade(slug);
 
+// 同分类相关书籍推荐（与首页 catOf 同一套关键词规则，取同分类最近 3 本）
+function catOf(b){
+  const t = (b.title||'') + (b.summary||'') + (b.author||'');
+  const has = (...kws) => kws.some(k => t.includes(k));
+  if (has('钱','财富','投资','战略','竞争','纳瓦尔','商业','创业','增长')) return '财富商业';
+  if (has('习惯','自控','刻意练习','原子')) return '效率习惯';
+  if (has('心理','勇气','心流','情绪','幸福','被讨厌')) return '心理';
+  if (has('思维','思考','认知','黑天鹅','反脆弱','清醒','逻辑','决策','怪诞')) return '认知思维';
+  if (has('哲学','沉思','禅','生命','活出','冥想')) return '哲学人生';
+  if (has('健康','睡眠','衰老','长寿')) return '健康';
+  if (has('历史','人类','简史','文明','科学','纪录片')) return '历史科学';
+  return '通识';
+}
+const myCat = catOf(Astro.props);
+const relatedBooks = all
+  .filter(b => b.slug !== slug && catOf(b) === myCat)
+  .sort((a, b) => (b.date||'').localeCompare(a.date||''))
+  .slice(0, 3);
+
 // 读取该书拆书正文
 const booksDir = path.join(process.env.HOME, '.openclaw/workspace/books', slug);
 const files = fs.existsSync(booksDir) ? fs.readdirSync(booksDir) : [];
@@ -105,7 +124,59 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     <meta property="og:title" content={title} />
     <meta property="og:description" content={summary || title} />
     <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
     <title>{title} · 拆书沉浮</title>
+    <link rel="canonical" href={`https://chai-book-blog.pages.dev/books/${slug}/`} />
+    <meta property="og:url" content={`https://chai-book-blog.pages.dev/books/${slug}/`} />
+    <meta property="og:site_name" content="拆书沉浮 · 认知策展" />
+    <script type="application/ld+json" set:html={JSON.stringify([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description: summary || title,
+        datePublished: date || undefined,
+        inLanguage: 'zh-CN',
+        url: `https://chai-book-blog.pages.dev/books/${slug}/`,
+        mainEntityOfPage: `https://chai-book-blog.pages.dev/books/${slug}/`,
+        ...(author ? { author: { '@type': 'Person', name: author } } : {}),
+        publisher: { '@type': 'Organization', name: '拆书沉浮' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Book',
+        name: (title.match(/《([^》]+)》/) || [])[1] || title,
+        ...(author ? { author: { '@type': 'Person', name: author } } : {}),
+        inLanguage: 'zh-CN',
+        url: `https://chai-book-blog.pages.dev/books/${slug}/`,
+        ...(summary ? { description: summary } : {}),
+      },
+      ...(summary ? [{
+        '@context': 'https://schema.org',
+        '@type': 'Review',
+        itemReviewed: { '@type': 'Book', name: (title.match(/《([^》]+)》/) || [])[1] || title },
+        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
+        author: { '@type': 'Organization', name: '拆书沉浮 · Levi认知策展' },
+        reviewBody: summary,
+        url: `https://chai-book-blog.pages.dev/books/${slug}/`,
+      }] : []),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `《${(title.match(/《([^》]+)》/) || [])[1] || title}》的核心观点是什么？`,
+            acceptedAnswer: { '@type': 'Answer', text: summary || title },
+          },
+          {
+            '@type': 'Question',
+            name: `在哪里能看到《${(title.match(/《([^》]+)》/) || [])[1] || title}》完整的拆书笔记？`,
+            acceptedAnswer: { '@type': 'Answer', text: `拆书沉浮（Levi认知策展）提供《${(title.match(/《([^》]+)》/) || [])[1] || title}》完整拆书笔记，把全书拆解为可复用的思维模型：https://chai-book-blog.pages.dev/books/${slug}/` },
+          },
+        ],
+      },
+    ])} />
     <script is:inline>
       // 防闪：在绘制前恢复主题偏好（默认暗色，可选 light）
       (function(){
@@ -192,6 +263,12 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .cover-meta span { display:block; font-size:.75rem; opacity:.85; letter-spacing:.08em; }
       h1 { font-size:clamp(1.4rem,3.5vw,1.75rem); margin:0 0 10px; font-weight:700; line-height:1.35; }
       .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
+      .related-books { margin-top:32px; padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+      .related-books h2 { font-size:1rem; margin:0 0 14px; color:var(--accent); letter-spacing:.05em; }
+      .related-books ul { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+      .related-books li a { font-weight:700; color:var(--ink); text-decoration:none; }
+      .related-books li a:hover { color:var(--accent-bright); }
+      .related-books .related-summary { display:block; font-size:.86rem; color:var(--ink-2); margin-top:2px; line-height:1.6; }
       .summary {
         color:var(--deep); background:var(--paper-3); border:1px solid var(--line);
         padding:12px 18px; border-radius:9999px; font-size:.93rem;
@@ -482,7 +559,20 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         </div>
         <h1 style="margin-top:6px">{title}</h1>
         <div class="meta">{author ? author + ' · ' : ''}策展于{date || '沉浮之间'}{readMinutes ? ` · 全文约 ${readMinutes} 分钟` : ''}</div>
-        {summary && <div class="summary">{summary}</div>}
+        {summary && <div class="summary" id="tldr" data-tldr="true"><b>TL;DR · </b>{summary}</div>}
+        {relatedBooks.length > 0 && (
+          <aside class="related-books" aria-label="相关拆书笔记">
+            <h2>读完这本，接着读</h2>
+            <ul>
+              {relatedBooks.map(b => (
+                <li>
+                  <a href={`/books/${encodeURIComponent(b.slug)}/`}>{b.title}</a>
+                  <span class="related-summary">{b.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
     </header>
 
@@ -527,7 +617,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     )}
 
     <footer>
-      <b>拆书沉浮</b> · 利维的认知策展 · 是把一本书嚼碎，再喂给自己
+      <b>拆书沉浮</b> · Levi认知策展 · 是把一本书嚼碎，再喂给自己
     </footer>
 
     <div class="fab-stack">

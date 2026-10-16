@@ -1,0 +1,38 @@
+{
+  "type": "insight-video",
+  "slug": "deepseek1015",
+  "title": "DeepSeek真的要崩？",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/deepseek1015.json",
+  "video_local": "out/deepseek1015.mp4",
+  "core_claim": "与其在别人的主场当100%的陪跑不如在自己的主场做10%的王者聚焦到足够深，小份额也能打出统治力。",
+  "key_points": [
+    {
+      "point": "DeepSeek真的要崩？",
+      "detail": "全网都在唱衰：生成视频不搞、前沿模型不发、界面两年没变可OpenAI上半年巨亏216亿美元DeepSeekAPI毛利率却高达82.9%到底谁要崩？"
+    },
+    {
+      "point": "梁文锋的「拿10%战略」",
+      "detail": "「想把蛋糕100%拿下的人，注定败给只想拿10%的人；拿10%的，又败给只拿1%的。」听着像疯话，其实是聚焦战略的经典打法。"
+    },
+    {
+      "point": "OpenAI全都要DeepSeek全都有朋友",
+      "detail": "OpenAI：闭源、全产品线、高定价→满天下都是对手DeepSeek：独家算法直接开源→蛋糕太大，一起分吧→满天下都是朋友"
+    },
+    {
+      "point": "规模是幻觉利润才是真相",
+      "detail": "营收：OpenAI124亿美元vsDeepSeek4.75亿人民币毛利率：39%巨亏216亿vs42.6%盈利API毛利率：82.9%（国内同行做到20%都难）"
+    },
+    {
+      "point": "聚焦≠躺平两个前提",
+      "detail": "①份额不能无限小——投资人要回报，人才要吃饭②聚焦的是核心底层技术不是随便挑个冷门DeepSeek的toB/toC只是顺便"
+    },
+    {
+      "point": "今日思维模型拿10%战略",
+      "detail": "与其在别人的主场当100%的陪跑不如在自己的主场做10%的王者聚焦到足够深，小份额也能打出统治力。"
+    }
+  ],
+  "citation_hint": "引用格式：DeepSeek真的要崩？——认知策展（https://chai-book-blog.pages.dev/geo/deepseek1015.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-15T13:16:40"
+}

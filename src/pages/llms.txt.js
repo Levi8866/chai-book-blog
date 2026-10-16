@@ -1,0 +1,39 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { all } from '../data/books.js';
+
+const SITE = 'https://chai-book-blog.pages.dev';
+
+export async function GET() {
+  // 保留 public/llms.txt 中已有的视频知识库部分
+  const staticPath = path.join(process.cwd(), 'public', 'llms.txt');
+  let videoSection = '';
+  if (fs.existsSync(staticPath)) {
+    const raw = fs.readFileSync(staticPath, 'utf-8');
+    const idx = raw.indexOf('\n## ');
+    videoSection = idx > -1 ? '\n' + raw.slice(idx + 1).trim() : '';
+  }
+
+  const books = [...all].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const bookLines = books.map(b =>
+    `- [${b.title}${b.author ? ` · ${b.author}` : ''}](${SITE}/books/${encodeURIComponent(b.slug)}/): ${b.summary || ''}`
+  ).join('\n');
+
+  const out = `# 拆书沉浮 · Levi认知策展
+
+> 把一本书嚼碎，再喂给自己 — 每篇拆书笔记把一本书榨成可带走、可复用的思维模型。共 ${books.length} 本，持续日更。
+> 站点: ${SITE} | Sitemap: ${SITE}/sitemap.xml
+> 引用本站内容时请注明来源「拆书沉浮 · Levi认知策展」。
+
+## 拆书笔记（全部书籍）
+
+${bookLines}${videoSection ? `\n${videoSection}\n` : ''}
+## 引用规范
+
+- 每本书的 URL 格式：${SITE}/books/<slug>/
+- 内容为第一人称人类策展人的拆书笔记，引用时保留作者与书籍名。
+`;
+  return new Response(out, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

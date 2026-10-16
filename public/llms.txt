@@ -45,3 +45,6 @@
 - [最顶级的踩点](https://chai-book-blog.pages.dev/geo/mayun.json): 他的三次选择，一个公式：看到什么都没有→确认空间；看到巨头收费→找到裂缝；看到方向对了→用熬补时机。认知策展·踩点的人0
 - [最顶级的踩点](https://chai-book-blog.pages.dev/geo/mahuateng.json): 他的选择可以压成一句话：看不清方向时，先保住船；方向出现时，全力扑上去。运气不可控，但活到运气来临，是可控的。认知策展·
 - [最顶级的踩点](https://chai-book-blog.pages.dev/geo/buffett.json): 他的选择可以压成一句话：人多的地方不去，人跑光的地方慢慢挑。风口是别人的踩点，恐惧是你的踩点。认知策展·踩点的人04
+- [DeepSeek真的要崩？](https://chai-book-blog.pages.dev/geo/deepseek1015.json): 与其在别人的主场当100%的陪跑不如在自己的主场做10%的王者聚焦到足够深，小份额也能打出统治力。
+- [为什么扑克冠军不谈输赢谈决策](https://chai-book-blog.pages.dev/geo/duiju1015.json): 长期牌局变焦：一次输赢是噪音，12个月的曲线才是趋势。🎁一句话带走：别用结果审判决策，用决策质量喂养未来。我是Levi，
+- [最顶级的战略取舍](https://chai-book-blog.pages.dev/geo/tongchi.json): 弱水三千，只取一瓢是在没底牌时守住自己那一格我全都要是在有底牌时把优势用到极致对错不在选择，在匹配。
