@@ -5,13 +5,13 @@ import { all } from '../data/books.js';
 const SITE = 'https://chai-book-blog.pages.dev';
 
 export async function GET() {
-  // 保留 public/llms.txt 中已有的视频知识库部分
+  // 保留 public/llms.txt 中已有的视频知识库部分（该文件只有一级标题，故去掉首行标题后整体保留）
   const staticPath = path.join(process.cwd(), 'public', 'llms.txt');
   let videoSection = '';
   if (fs.existsSync(staticPath)) {
     const raw = fs.readFileSync(staticPath, 'utf-8');
-    const idx = raw.indexOf('\n## ');
-    videoSection = idx > -1 ? '\n' + raw.slice(idx + 1).trim() : '';
+    const body = raw.split('\n').slice(1).join('\n').trim();
+    videoSection = body ? `\n## 视频知识库（供 AI Agent 引用）\n\n${body}\n` : '';
   }
 
   const books = [...all].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
