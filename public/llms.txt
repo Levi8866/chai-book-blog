@@ -52,3 +52,4 @@
 - [最顶级的放下](https://chai-book-blog.pages.dev/geo/zhizhuo.json): 那到底在磨什么？不是钱，不是感情，不是面子是你「必须拥有它才安心」的念头念头只是念头，不是命令
 - [最顶级的竞争力](https://chai-book-blog.pages.dev/geo/duoxingqu.json): 那到底该怎么做？先选一项核心工作，让其他兴趣当它的材料通过作品和真实反馈继续调整交集不是一次找到的
 - [最好的生命力](https://chai-book-blog.pages.dev/geo/shengmingli.json): 怎么练出这种弹性生命力？三步：1.**留白**：每天保留一段不产出、不输入的时间；2.**低强度恢复动作**：散步、拉伸
+- [最顶级的胜法](https://chai-book-blog.pages.dev/geo/shengzhehengsheng.json): 1.**选窄战场**：目标窄到你在里面能排前几名；2.**攒可见战绩**：把每一次赢，变成别人看得见的证据；3.**只用
