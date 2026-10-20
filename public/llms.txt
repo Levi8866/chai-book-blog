@@ -53,3 +53,9 @@
 - [最顶级的竞争力](https://chai-book-blog.pages.dev/geo/duoxingqu.json): 那到底该怎么做？先选一项核心工作，让其他兴趣当它的材料通过作品和真实反馈继续调整交集不是一次找到的
 - [最好的生命力](https://chai-book-blog.pages.dev/geo/shengmingli.json): 怎么练出这种弹性生命力？三步：1.**留白**：每天保留一段不产出、不输入的时间；2.**低强度恢复动作**：散步、拉伸
 - [最顶级的胜法](https://chai-book-blog.pages.dev/geo/shengzhehengsheng.json): 1.**选窄战场**：目标窄到你在里面能排前几名；2.**攒可见战绩**：把每一次赢，变成别人看得见的证据；3.**只用
+- [性张力的终极答案藏在一张弓里](https://chai-book-blog.pages.dev/geo/zhangli01r.json): 弓的迷人，不在拉满的那一刻，在将满未满之间。张力美学·性张力系列01
+- [这一期还是两件展品](https://chai-book-blog.pages.dev/geo/zhangli02r.json): 你的裂缝，是光进来的地方，也是别人记住你的地方。认知策展·张力美学02
+- [一期展览两件展品](https://chai-book-blog.pages.dev/geo/zhangli03r.json): 不是越爱越要靠近，是留得住距离，才留得住心动。认知策展·张力美学03
+- [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli04r.json): 把话说满的人赢了争论，说了七分的人，赢了人心。认知策展·张力美学04
+- [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli05r.json): 平淡不是没有波澜，是把波澜，藏进了节奏里。认知策展·张力美学05
+- [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli06r.json): 最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06

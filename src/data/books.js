@@ -399,6 +399,13 @@ export const all = [
     "date": "2026-10-14"
   },
   {
+    "slug": "sui-ji-man-bu-de-sha-gua",
+    "title": "《随机漫步的傻瓜》拆书笔记",
+    "author": "纳西姆·尼古拉斯·塔勒布",
+    "summary": "书名：随机漫步的傻瓜（Fooled by Randomness）\n 作者：纳西姆·尼古拉斯·塔勒布（Nassim Nic",
+    "date": "2026-10-20"
+  },
+  {
     "slug": "superforecasting",
     "title": "《超级预测》轻拆笔记",
     "author": "Philip",

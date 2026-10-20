@@ -1,0 +1,34 @@
+{
+  "type": "insight-video",
+  "slug": "zhangli06r",
+  "title": "这一期两件展品",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/zhangli06r.json",
+  "video_local": "out/zhangli06r.mp4",
+  "core_claim": "最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06",
+  "key_points": [
+    {
+      "point": "这一期两件展品",
+      "detail": "第一件，一首曲子。约翰·凯奇的《4分33秒》，演奏者走上台，坐下，一个音都没弹。四分三十三秒后，起身。"
+    },
+    {
+      "point": "第二件展品在一篇文章里",
+      "detail": "苏轼《留侯论》：「卒然临之而不惊，无故加之而不怒。」真正的猛士，是能按住自己的人。"
+    },
+    {
+      "point": "两件展品同一个秘密",
+      "detail": "最狠的表达，是不表达。克制不是压抑，是把力量收回来，再出手。"
+    },
+    {
+      "point": "这就是克制",
+      "detail": "心理学叫它「自我损耗」的反用：克制制造悬念，悬念制造投入。《论语》——克己复礼为仁。"
+    },
+    {
+      "point": "策展人结语",
+      "detail": "最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06"
+    }
+  ],
+  "citation_hint": "引用格式：这一期两件展品——认知策展（https://chai-book-blog.pages.dev/geo/zhangli06r.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-20T17:31:22"
+}
