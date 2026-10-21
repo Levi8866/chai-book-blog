@@ -59,3 +59,4 @@
 - [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli04r.json): 把话说满的人赢了争论，说了七分的人，赢了人心。认知策展·张力美学04
 - [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli05r.json): 平淡不是没有波澜，是把波澜，藏进了节奏里。认知策展·张力美学05
 - [这一期两件展品](https://chai-book-blog.pages.dev/geo/zhangli06r.json): 最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06
+- [最顶级的努力](https://chai-book-blog.pages.dev/geo/fafanuli.json): 记住三件事：一、努力有临界点，要集中冲过去，不是匀速磨。二、努力强度是最强信号，做到极致，资源自己来找你。三、冲过逃逸速
