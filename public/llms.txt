@@ -62,3 +62,8 @@
 - [最顶级的努力](https://chai-book-blog.pages.dev/geo/fafanuli.json): 记住三件事：一、努力有临界点，要集中冲过去，不是匀速磨。二、努力强度是最强信号，做到极致，资源自己来找你。三、冲过逃逸速
 - [最顶级的心性](https://chai-book-blog.pages.dev/geo/shengzhe.json): 三层心性，是一个递进的系统：一、**赢过一次**——拿到胜负地图，相信自己能赢；二、**认可闭环**——让努力有回响，复
 - [最顶级的自律](https://chai-book-blog.pages.dev/geo/fivehour.json): 最后一小时：收尾+复盘复盘不是批评自己，是**把今天和明天接起来****心法：人不是败在能力，是败在把一次中断解释成失败
+- [最顶级的竞争力](https://chai-book-blog.pages.dev/geo/houzhishi.json): AI时代五种稀缺能力——提问、敢犯错、判断力、跨界串联、同理心；知识的起点是好奇，终点是关切
+- [最顶级的表达力](https://chai-book-blog.pages.dev/geo/biaoda.json): 从有想法到被理解——理清逻辑、想到对方、说得清楚；没有被理解的想法等于不存在
+- [学会提问](https://chai-book-blog.pages.dev/geo/tiwen.json): 拉开差距的不是答案量，是问到关键问题；答案属于昨天，问题通向明天
+- [商业思维](https://chai-book-blog.pages.dev/geo/shangye.json): 从岗位执行到业务理解到经营视角；看懂资源配置，才看懂战略
+- [最顶级的努力](https://chai-book-blog.pages.dev/geo/test_zoom1024.json): 一、集中冲过临界点二、努力强度是最强信号三、冲过逃逸速度，脱离原轨道**城市不同情任何人，但奖励不要命的人**

@@ -168,6 +168,13 @@ export const all = [
     "date": "2026-09-05"
   },
   {
+    "slug": "ge-de-er-ai-she-er-ba-he",
+    "title": "《哥德尔、艾舍尔、巴赫：一条永恒的金带》",
+    "author": "侯世达",
+    "summary": "意义不在符号里，而在符号系统与世界之间的同构；生命与心智最深的秘密，是系统通过自指绕回自身形成怪圈——哥德尔用它击穿形式系统的完备性，巴赫用它写赋格，埃舍尔用它画手，而\"我\"就是这样一个怪圈。",
+    "date": "2026-10-24"
+  },
+  {
     "slug": "ge-lu-fu-gei-jing-li-ren-de-di-yi-ke",
     "title": "《格鲁夫给经理人的第一课》（High Output Management）拆书笔记",
     "author": "安迪·格鲁夫",
@@ -404,6 +411,13 @@ export const all = [
     "author": "卡洛·罗韦利",
     "summary": "书名：时间的秩序（The Order of Time）\n 作者：卡洛·罗韦利（Carlo Rovelli），意大利理论物",
     "date": "2026-10-14"
+  },
+  {
+    "slug": "shi-shi-factfulness",
+    "title": "《事实》：用数据纠正十种戏剧化本能",
+    "author": "汉斯·罗斯林",
+    "summary": "我们对世界的直觉几乎系统性地错得离谱，不是因为愚蠢，而是因为大脑被十种\"戏剧化本能\"劫持；用可核查的数据和一套逐条对应的思维规则，可以把世界观从\"过度戏剧化\"调回\"事实\"。事实不是乐观，而是精准。",
+    "date": "2026-10-23"
   },
   {
     "slug": "sui-ji-man-bu-de-sha-gua",

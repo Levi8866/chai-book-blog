@@ -549,7 +549,8 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       <div class="wrap">
         <a class="back" href="/">&larr; 返回认知策展</a>
         <span class="wordmark">拆书沉浮</span>
-        <a class="back" href="https://kline-atlas.pages.dev/" style="float:right" target="_blank" rel="noopener">K线形态图鉴 &rarr;</a>
+        {['tu-jie-k-xian-tu','zheng-quan-fen-xi'].includes(slug) && <a class="back" href="https://kline-atlas.pages.dev/" style="float:right" target="_blank" rel="noopener">K线形态图鉴 &rarr;</a>}
+        
         <div class="cover" style={`background:${pal.bg}`}>
           <div class="cover-letter" style={`background:${pal.bg};color:${pal.fg}`}>{firstWord(title)||'书'}</div>
           <div class="cover-meta" style={`color:${pal.fg}`}>
