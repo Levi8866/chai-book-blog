@@ -1,0 +1,38 @@
+{
+  "type": "insight-video",
+  "slug": "lengdunv",
+  "title": "最顶级的气质",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/lengdunv.json",
+  "video_local": "out/lengdunv.mp4",
+  "core_claim": "对消耗你的人冷，对滋养你的事**烫**。气质顶级的人，精力从不打折出售。",
+  "key_points": [
+    {
+      "point": "最顶级的气质",
+      "detail": "冷淡不是姿态，是一整套**精力分配算法**。今天，把它讲透。"
+    },
+    {
+      "point": "第一种：课题分离我懂的，你不懂",
+      "detail": "阿德勒：**别人怎么评价你**是别人的课题，不是你的。冷都女从不替别人消化情绪。"
+    },
+    {
+      "point": "第二种：情绪不做杠杆我懂的，你不懂",
+      "detail": "心理学叫**低情绪外露**：情绪是信息，不是武器。暴露需求=交出谈判筹码。"
+    },
+    {
+      "point": "第三种：稀缺感是错觉我懂的，你不懂",
+      "detail": "稀缺心态（Mullainathan）：越怕失去，越**窄化判断**。冷都女的世界从不只有一个人。"
+    },
+    {
+      "point": "第四种：慢就是筛选我懂的，你不懂",
+      "detail": "**反应慢半拍**=筛掉一批人。真正的稀缺资源是时间，所以她从不轻易给。"
+    },
+    {
+      "point": "真正的冷都：内核滚烫冷淡是表，笃定是里",
+      "detail": "对消耗你的人冷，对滋养你的事**烫**。气质顶级的人，精力从不打折出售。"
+    }
+  ],
+  "citation_hint": "引用格式：最顶级的气质——认知策展（https://chai-book-blog.pages.dev/geo/lengdunv.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-10-26T09:35:11"
+}

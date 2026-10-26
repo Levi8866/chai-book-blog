@@ -67,3 +67,4 @@
 - [学会提问](https://chai-book-blog.pages.dev/geo/tiwen.json): 拉开差距的不是答案量，是问到关键问题；答案属于昨天，问题通向明天
 - [商业思维](https://chai-book-blog.pages.dev/geo/shangye.json): 从岗位执行到业务理解到经营视角；看懂资源配置，才看懂战略
 - [最顶级的清醒](https://chai-book-blog.pages.dev/geo/lianai.json): 一年看**态度**，两年看**行动**。顶级清醒不是不投入，是确认对方**也在往前走**。
+- [最顶级的气质](https://chai-book-blog.pages.dev/geo/lengdunv.json): 对消耗你的人冷，对滋养你的事**烫**。气质顶级的人，精力从不打折出售。
