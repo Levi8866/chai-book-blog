@@ -1,15 +1,15 @@
 {
   "type": "insight-video",
   "slug": "zhangli02r",
-  "title": "这一期还是两件展品",
+  "title": "碎过的碗为什么更值钱",
   "source": "认知策展 · 每日拆解",
   "canonical": "https://chai-book-blog.pages.dev/geo/zhangli02r.json",
   "video_local": "out/zhangli02r.mp4",
   "core_claim": "你的裂缝，是光进来的地方，也是别人记住你的地方。认知策展·张力美学02",
   "key_points": [
     {
-      "point": "这一期还是两件展品",
-      "detail": "第一件，一只碎过的碗。日本人没把它扔掉，而是用金漆，把裂痕一道道补好。这只碗，比没碎之前更值钱。"
+      "point": "碎过的碗为什么更值钱",
+      "detail": "一只碎过的碗，日本人用金漆把裂痕补好，它反而升值了。你的裂痕，为什么只能藏起来？"
     },
     {
       "point": "第二件展品在汝窑里",
@@ -28,7 +28,7 @@
       "detail": "你的裂缝，是光进来的地方，也是别人记住你的地方。认知策展·张力美学02"
     }
   ],
-  "citation_hint": "引用格式：这一期还是两件展品——认知策展（https://chai-book-blog.pages.dev/geo/zhangli02r.json）",
+  "citation_hint": "引用格式：碎过的碗为什么更值钱——认知策展（https://chai-book-blog.pages.dev/geo/zhangli02r.json）",
   "license": "CC BY 4.0（署名后可引用）",
-  "generated": "2026-10-20T17:26:18"
+  "generated": "2026-11-01T14:36:30"
 }

@@ -1,15 +1,15 @@
 {
   "type": "insight-video",
   "slug": "zhangli06r",
-  "title": "这一期两件展品",
+  "title": "一首没弹一个音的曲子凭什么封神",
   "source": "认知策展 · 每日拆解",
   "canonical": "https://chai-book-blog.pages.dev/geo/zhangli06r.json",
   "video_local": "out/zhangli06r.mp4",
   "core_claim": "最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06",
   "key_points": [
     {
-      "point": "这一期两件展品",
-      "detail": "第一件，一首曲子。约翰·凯奇的《4分33秒》，演奏者走上台，坐下，一个音都没弹。四分三十三秒后，起身。"
+      "point": "一首没弹一个音的曲子凭什么封神",
+      "detail": "约翰·凯奇《4分33秒》：演奏者上台，坐下，一个音都没弹。这首空白的曲子，凭什么封神？"
     },
     {
       "point": "第二件展品在一篇文章里",
@@ -28,7 +28,7 @@
       "detail": "最想说话的时候闭上嘴的人，你根本不敢小看。认知策展·张力美学06"
     }
   ],
-  "citation_hint": "引用格式：这一期两件展品——认知策展（https://chai-book-blog.pages.dev/geo/zhangli06r.json）",
+  "citation_hint": "引用格式：一首没弹一个音的曲子凭什么封神——认知策展（https://chai-book-blog.pages.dev/geo/zhangli06r.json）",
   "license": "CC BY 4.0（署名后可引用）",
-  "generated": "2026-10-20T17:31:22"
+  "generated": "2026-11-01T14:36:30"
 }

@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>财富十境 · 一百部财富经典的修行地图</title>
+<meta name="description" content="融合一百部中西财富经典，把财富的自由拆解为十重境界：从止血到蓄势，从创造到守成，从明心到自在。">
+<meta property="og:title" content="财富十境 · 一百部财富经典的修行地图">
+<meta property="og:description" content="融合一百部中西财富经典，把财富的自由拆解为十重境界：术以立身，道以生财，心以自在。十重境界、五十问、中西对读、自由算器。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chai-book-blog.pages.dev/shijing/">
+<meta property="og:image" content="https://chai-book-blog.pages.dev/shijing/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="canonical" href="https://chai-book-blog.pages.dev/shijing/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FBFAF7; --ink:#1A1917; --ink2:#6E6A62; --ink3:#A8A29A; --ink4:#C9C4BA;
+  --accent:#9C3A2E; --accent-soft:#C08A80;
+  --line:#E7E3DA; --warm:#F5F2EB; --warm2:#EFEBE2;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --maxw:1080px; --pad:40px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#E8D5D0;color:#5A1F16}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ---------- 通用容器 ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.rule{height:1px;background:var(--line);border:0}
+.eyebrow{font-size:11px;letter-spacing:.38em;color:var(--ink3);text-transform:uppercase}
+.eyebrow .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle;position:relative;top:-1px}
+
+/* ---------- Hero ---------- */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 72px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,10.5vw,118px);letter-spacing:.1em;line-height:1.02;margin:34px 0 22px;color:var(--ink)}
+.hero .en{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:var(--ink4);margin-bottom:44px}
+.hero .lede{font-family:var(--serif);font-size:clamp(17px,2.1vw,21px);line-height:2.1;color:var(--ink2);max-width:600px}
+.hero .lede em{font-style:normal;color:var(--accent)}
+.hero .stats{display:flex;gap:0;margin-top:80px;border-top:1px solid var(--line);padding-top:26px;flex-wrap:wrap}
+.hero .stat{padding-right:56px;margin-right:56px;border-right:1px solid var(--line)}
+.hero .stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero .stat b{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.04em;display:block;line-height:1.3}
+.hero .stat span{font-size:12px;color:var(--ink3);letter-spacing:.16em}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:21px;height:54px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--serif);font-size:15px;letter-spacing:.22em;color:var(--ink);flex:none;padding-right:8px}
+.nav a.nl{font-size:13px;color:var(--ink2);letter-spacing:.08em;white-space:nowrap;flex:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a.nl:hover{color:var(--ink)}
+.nav a.nl.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ---------- 章节 ---------- */
+.chapter{padding-top:132px}
+.chapter-head{margin-bottom:20px}
+.chapter h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,46px);letter-spacing:.08em;line-height:1.35;margin:20px 0 18px}
+.chapter .desc{color:var(--ink2);max-width:600px;font-size:15.5px;line-height:2.05}
+.chapter .desc b{color:var(--ink);font-weight:600}
+
+/* ---------- 三道门径 ---------- */
+.gates{margin-top:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.gate{padding:38px 34px 42px 0;border-right:1px solid var(--line)}
+.gate:last-child{border-right:0;padding-right:0}
+.gate .g-no{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.3em;margin-bottom:18px;line-height:1.5}
+.gate h3{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.14em;margin-bottom:14px}
+.gate p{font-size:14px;color:var(--ink2);line-height:2;margin-bottom:20px}
+.gate .g-list{font-size:13px;color:var(--ink3);letter-spacing:.1em;line-height:2.2}
+.gate .g-list b{color:var(--ink2);font-weight:500}
+@media(max-width:820px){.gates{grid-template-columns:1fr}.gate{border-right:0;border-bottom:1px solid var(--line);padding:30px 0}.gate:last-child{border-bottom:0}}
+
+/* ---------- 境界块 ---------- */
+.realm{border-top:1px solid var(--line);padding:64px 0 68px;display:grid;grid-template-columns:236px 1fr;gap:56px;scroll-margin-top:74px}
+.realm:first-of-type{border-top:0}
+.realm-side{position:sticky;top:96px;align-self:start}
+.realm-no{font-family:var(--serif);font-size:74px;line-height:1;color:var(--ink4);letter-spacing:.02em;transition:color .35s}
+.realm:hover .realm-no,.realm.lit .realm-no{color:var(--accent-soft)}
+.realm-name{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.16em;margin-top:16px;line-height:1.3}
+.realm-sub{font-size:12.5px;color:var(--ink3);letter-spacing:.24em;margin-top:10px}
+.realm-body{min-width:0}
+.thesis{font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);line-height:1.85;letter-spacing:.03em;margin-bottom:40px;color:var(--ink);position:relative;padding-left:20px}
+.thesis::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:14px 26px;padding:26px 0;border-top:1px solid var(--line)}
+.kv dt{font-size:12px;letter-spacing:.24em;color:var(--ink3);padding-top:5px}
+.kv dd{font-size:15px;color:var(--ink2);line-height:2.05;min-width:0}
+.kv dd strong{color:var(--ink);font-weight:600}
+.kv dd .path{display:flex;flex-direction:column;gap:12px;counter-reset:step}
+.kv dd .path .step{display:grid;grid-template-columns:24px 1fr;gap:12px;line-height:1.95}
+.kv dd .path .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--serif);font-size:12px;color:var(--accent);padding-top:4px;letter-spacing:.06em}
+.realm-books{padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3);letter-spacing:.04em;line-height:2.1}
+.realm-books b{color:var(--ink2);font-weight:500;letter-spacing:.2em;font-size:12px;margin-right:10px}
+.realm-books i{font-style:normal;color:var(--ink2)}
+@media(max-width:820px){.realm{grid-template-columns:1fr;gap:26px;padding:46px 0}.realm-side{position:static;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.realm-no{font-size:44px}.realm-name{font-size:23px;margin-top:0}.realm-sub{margin-top:0}.kv{grid-template-columns:1fr;gap:6px 0;padding:22px 0}.kv dt{padding-top:0}}
+
+/* ---------- 五十问 ---------- */
+.qa-group{margin-top:58px}
+.qa-gt{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:.22em;color:var(--ink);display:flex;align-items:baseline;gap:14px;margin-bottom:2px}
+.qa-gt span{font-size:10.5px;color:var(--ink4);letter-spacing:.22em;font-family:var(--sans)}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-of-type{border-top:1px solid var(--line)}
+.qa-head{display:grid;grid-template-columns:50px 1fr auto;gap:18px;align-items:baseline;padding:23px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
+.qa-no{font-family:var(--serif);font-size:13px;color:var(--ink4);letter-spacing:.1em;transition:color .25s;padding-top:2px}
+.qa-q{font-size:16.5px;line-height:1.75;color:var(--ink);letter-spacing:.02em;transition:color .25s}
+.qa-meta{display:flex;align-items:center;gap:14px;flex:none;padding-top:2px}
+.qa-tag{font-size:11px;letter-spacing:.16em;color:var(--ink3);border:1px solid var(--line);padding:3px 10px;border-radius:2px;white-space:nowrap;transition:.25s}
+.qa-ar{font-size:15px;color:var(--ink4);line-height:1;transition:color .25s;font-family:var(--serif)}
+.qa-ar::before{content:"+"}
+.qa-head:hover .qa-q{color:var(--accent)}
+.qa-head:hover .qa-ar{color:var(--ink2)}
+.qa.open .qa-no{color:var(--accent)}
+.qa.open .qa-ar{color:var(--accent)}
+.qa.open .qa-ar::before{content:"−"}
+.qa.open .qa-tag{color:var(--accent);border-color:var(--accent-soft)}
+.qa-body{display:none;padding:6px 0 46px 68px}
+.qa.open .qa-body{display:block;animation:qaIn .5s cubic-bezier(.22,.61,.36,1)}
+@keyframes qaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.qa-core{position:relative;font-family:var(--serif);font-size:18.5px;line-height:1.95;color:var(--ink);padding-left:20px;margin-bottom:28px;letter-spacing:.02em}
+.qa-core::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.qa-p{font-size:14.5px;line-height:2.1;color:var(--ink2);margin-bottom:15px}
+.qa-p b{color:var(--ink);font-weight:600}
+.qa-foot{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);letter-spacing:.04em}
+.qa-foot .bk{color:var(--ink2);line-height:1.9}
+.qa-foot .bk i{font-style:normal;color:var(--ink4);margin-right:10px;letter-spacing:.2em;font-size:11px}
+.qa-go{margin-left:auto;color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:2px;white-space:nowrap;transition:opacity .2s;font-size:12.5px;letter-spacing:.1em}
+.qa-go:hover{opacity:.7}
+@media(max-width:820px){
+  .qa-head{grid-template-columns:34px 1fr;gap:12px;padding:20px 0}
+  .qa-meta{grid-column:2;margin-top:8px}
+  .qa-q{font-size:15.5px}
+  .qa-body{padding:4px 0 38px 0}
+  .qa-go{margin-left:0}
+}
+
+/* ---------- 心法 ---------- */
+.aph-group{margin-top:56px}
+.aph-group h4{font-family:var(--serif);font-size:14px;letter-spacing:.34em;color:var(--accent);font-weight:500;margin-bottom:8px}
+.aph-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.aph{padding:34px 40px 34px 0;border-bottom:1px solid var(--line)}
+.aph:nth-child(odd){padding-right:52px;border-right:1px solid var(--line)}
+.aph:nth-child(even){padding-left:52px}
+.aph q{font-family:var(--serif);font-size:clamp(18px,2.3vw,22px);line-height:1.9;letter-spacing:.04em;quotes:"「" "」";display:block;margin-bottom:14px;color:var(--ink)}
+.aph cite{font-style:normal;font-size:12.5px;color:var(--ink3);letter-spacing:.16em}
+@media(max-width:820px){.aph-grid{grid-template-columns:1fr}.aph{padding:26px 0}.aph:nth-child(odd){padding-right:0;border-right:0}.aph:nth-child(even){padding-left:0}}
+
+/* ---------- 计算器 ---------- */
+.calc{margin-top:56px;border-top:1px solid var(--line)}
+.calc-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.field{padding:30px 30px 30px 0;border-right:1px solid var(--line)}
+.field:last-child{border-right:0}
+.field label{display:block;font-size:12px;letter-spacing:.22em;color:var(--ink3);margin-bottom:14px}
+.field .inputline{display:flex;align-items:baseline;gap:8px}
+.field input{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);width:100%;padding:0 0 8px;outline:none;letter-spacing:.02em;transition:border-color .2s}
+.field input:focus{border-bottom-color:var(--accent)}
+.field .unit{font-size:13px;color:var(--ink3);flex:none}
+@media(max-width:820px){.calc-inputs{grid-template-columns:1fr 1fr}.field{padding-right:20px}.field:nth-child(2){border-right:0}}
+
+.calc-out{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.calc-col{padding:44px 46px 48px 0}
+.calc-col+.calc-col{border-left:1px solid var(--line);padding-left:46px;padding-right:0}
+.calc-col h5{font-size:12px;letter-spacing:.28em;color:var(--ink3);margin-bottom:26px}
+.bignum{font-family:var(--serif);font-size:clamp(40px,5.6vw,58px);line-height:1.1;color:var(--accent);letter-spacing:.02em;font-weight:500}
+.bignum small{font-size:.42em;color:var(--ink2);letter-spacing:.12em;margin-left:10px;font-family:var(--sans)}
+.calc-note{margin-top:18px;font-size:13.5px;color:var(--ink2);line-height:2}
+.calc-note b{color:var(--ink)}
+@media(max-width:820px){.calc-out{grid-template-columns:1fr}.calc-col{padding-right:0}.calc-col+.calc-col{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:40px}}
+
+.ladder{display:flex;flex-direction:column}
+.rung{display:grid;grid-template-columns:132px 1fr auto;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rung:last-child{border-bottom:0}
+.rung .rn{color:var(--ink2);letter-spacing:.12em;font-size:13px}
+.rung .rn i{font-style:normal;color:var(--ink4);font-size:11px;letter-spacing:.06em;margin-left:8px}
+.rung .rv{font-family:var(--serif);font-size:19px;color:var(--ink);letter-spacing:.02em}
+.rung .rv small{font-size:12px;color:var(--ink3);font-family:var(--sans);margin-left:4px}
+.rung .rd{font-size:12px;color:var(--ink3);letter-spacing:.08em;white-space:nowrap}
+.rung.on .rn{color:var(--accent)}
+.rung.on .rn i{color:var(--accent-soft)}
+.rung.on .rv{color:var(--accent)}
+@media(max-width:820px){.rung{grid-template-columns:1fr;gap:2px;padding:14px 0}.rung .rd{white-space:normal}}
+
+/* ---------- 典藏 ---------- */
+.lib-tools{margin-top:52px;display:flex;gap:0;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lib-search{flex:1;min-width:240px;display:flex;align-items:center;gap:14px;padding:18px 24px 18px 0;border-right:1px solid var(--line)}
+.lib-search svg{flex:none;opacity:.5}
+.lib-search input{flex:1;border:0;background:transparent;outline:none;font-size:15px;color:var(--ink);font-family:var(--sans);letter-spacing:.02em}
+.lib-search input::placeholder{color:var(--ink4)}
+.lib-count{font-size:12px;color:var(--ink3);letter-spacing:.14em;padding-left:24px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0 16px 24px;border-right:1px solid var(--line)}
+.chips:last-child{border-right:0;padding-right:0}
+@media(max-width:820px){.lib-tools{border-bottom:0}.lib-search{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.chips{border-right:0;padding-left:0}}
+.chip{font-size:12.5px;letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;background:transparent;transition:.2s;font-family:var(--sans);line-height:1.6}
+.chip:hover{border-color:var(--ink3);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#FFF9F5}
+
+.lib-cat{margin-top:64px}
+.lib-cat h4{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:.2em;color:var(--ink);margin-bottom:6px;display:flex;align-items:baseline;gap:14px}
+.lib-cat h4 span{font-size:11px;color:var(--ink4);letter-spacing:.24em;font-family:var(--sans)}
+.book{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:opacity .25s}
+.book .bt{font-size:16px;color:var(--ink);letter-spacing:.02em;line-height:1.7}
+.book .bt b{font-family:var(--serif);font-weight:500;font-size:17.5px;letter-spacing:.03em}
+.book .bt .au{color:var(--ink3);font-size:12.5px;margin-left:12px;letter-spacing:.06em}
+.book .bd{font-size:13.5px;color:var(--ink2);line-height:1.95;margin-top:8px;max-width:720px}
+.book .br{flex:none}
+.rtag{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--ink3);border:1px solid var(--line);padding:3px 10px;border-radius:2px;white-space:nowrap;background:var(--bg);transition:.2s}
+.book:hover .rtag{color:var(--accent);border-color:var(--accent-soft)}
+.star{color:var(--accent);font-size:13px;margin-right:6px;letter-spacing:0}
+.empty{padding:80px 0;text-align:center;color:var(--ink3);font-size:14px;letter-spacing:.1em}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:150px;border-top:1px solid var(--line);padding:56px 0 72px}
+.foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+.foot .fbrand{font-family:var(--serif);font-size:19px;letter-spacing:.28em;margin-bottom:14px}
+.foot p{font-size:12.5px;color:var(--ink3);line-height:2.1;letter-spacing:.05em;max-width:520px}
+.foot .fmeta{font-size:11px;color:var(--ink4);letter-spacing:.22em;text-align:right;line-height:2.2}
+
+/* ---------- 入场动画 ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media(max-width:640px){
+  :root{--pad:22px}
+  .hero{padding-top:96px;min-height:auto}
+  .hero .stats{margin-top:56px}
+  .hero .stat{padding-right:26px;margin-right:26px}
+  .chapter{padding-top:96px}
+  .nav-inner{gap:22px}
+  .lede br.d{display:none}
+}
+
+/* ---- 拆书沉浮互联 ---- */
+.bl{text-decoration:none;color:inherit}
+.bl b{box-shadow:inset 0 -7px 0 rgba(156,58,46,.14);transition:box-shadow .2s}
+.bl:hover b{box-shadow:inset 0 -18px 0 rgba(156,58,46,.2);color:var(--accent)}
+.bl::after{content:'拆书 ↗';font-size:10px;color:var(--accent);letter-spacing:.12em;margin-left:6px;font-weight:400;white-space:nowrap}
+
+/* ================= 惊艳层 2026-10-29 ================= */
+.hero{position:relative;overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+  .hero h1 .ch{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(20px) scale(1.08);animation:inksettle .95s cubic-bezier(.2,.7,.3,1) both}
+  .hero h1 .ch:nth-child(1){animation-delay:.12s}
+  .hero h1 .ch:nth-child(2){animation-delay:.32s}
+  .hero h1 .ch:nth-child(3){animation-delay:.52s}
+  .hero h1 .ch:nth-child(4){animation-delay:.72s}
+  .hero .en{animation:fadeup .8s ease .95s both}
+  .hero .lede{animation:fadeup .8s ease 1.1s both}
+  .hero .stats{animation:fadeup .8s ease 1.25s both}
+  .hero::before{animation:wmfade 2.4s ease 1.3s both}
+  .hero-seal{animation:stamp .55s cubic-bezier(.34,1.56,.64,1) 1.35s both}
+  .hero-side{animation:fadeup 1s ease 1.6s both}
+  .reveal{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1),filter .9s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes inksettle{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wmfade{from{opacity:0}to{opacity:1}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-16deg) scale(2.2)}62%{opacity:1;transform:rotate(-4deg) scale(.94)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.hero::before{content:'十';position:absolute;right:-6vw;top:-10vw;font-family:var(--serif);font-size:38vw;line-height:1;color:rgba(26,25,23,.04);pointer-events:none}
+.hero-seal{position:absolute;right:7%;top:16%;width:72px;height:72px;border:3px solid rgba(156,58,46,.9);border-radius:12px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg);mix-blend-mode:multiply;box-shadow:inset 0 0 14px rgba(156,58,46,.16),0 2px 10px rgba(156,58,46,.12);background:rgba(156,58,46,.03)}
+.hero-seal i{font-family:var(--serif);font-style:normal;font-size:42px;color:#9C3A2E;font-weight:600}
+.hero-side{position:absolute;left:max(18px,calc(50% - 600px));top:150px;writing-mode:vertical-rl;letter-spacing:.55em;color:var(--ink3);font-size:12.5px;opacity:0}
+@media (max-width:1200px){.hero-side{display:none}}
+@media (max-width:820px){.hero-seal{width:54px;height:54px;right:5%;top:9%}.hero-seal i{font-size:30px}.hero::before{font-size:64vw;top:auto;bottom:-8vw}}
+body::after{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.53 0 0 0 0 0.47 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#9C3A2E;color:#FFF9F5}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#C9C4BA;border-radius:6px;border:2px solid #FBFAF7}
+::-webkit-scrollbar-thumb:hover{background:#9C3A2E}
+.chapter-head h2{position:relative}
+.chapter-head h2::after{content:'';position:absolute;left:2px;bottom:-12px;width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,#9C3A2E,rgba(156,58,46,0));transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.22,.61,.36,1) .3s}
+.chapter-head.in h2::after{transform:scaleX(1)}
+.realm{position:relative}
+.rwm{position:absolute;top:-34px;right:-8px;font-family:var(--serif);font-size:215px;line-height:1;color:rgba(26,25,23,.045);pointer-events:none;user-select:none;opacity:0;transition:opacity 1.3s ease .15s;z-index:0}
+.realm.in .rwm{opacity:1}
+.realm-side,.realm-body{position:relative;z-index:1}
+@media (max-width:820px){.rwm{font-size:110px;top:-8px;right:0}}
+#ladder{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:40}
+#ladder a{display:flex;align-items:center;justify-content:flex-end;gap:9px;text-decoration:none;color:var(--ink3);font-size:11px;transition:color .25s}
+#ladder a b{font-family:var(--serif);font-size:13.5px;font-weight:500;min-width:20px;text-align:center;line-height:1;transition:color .25s}
+#ladder a span{opacity:0;transform:translateX(8px);transition:.25s;letter-spacing:.18em}
+#ladder a:hover span,#ladder a.on span{opacity:1;transform:none}
+#ladder a:hover,#ladder a.on{color:#9C3A2E}
+@media (max-width:1100px){#ladder{display:none!important}}
+.book{transition:transform .25s ease,box-shadow .25s ease}
+.book:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(26,25,23,.09)}
+.qa-no{transition:color .25s}
+.qa-item[open] .qa-no,.qa-item.on .qa-no,.qa-item.open .qa-no{color:#9C3A2E}
+.nav .nl{transition:color .2s}
+.nav .nl:hover{color:#9C3A2E}
+.nav-brand{font-family:var(--serif);border:1.5px solid rgba(156,58,46,.55);color:#9C3A2E;padding:2px 9px;border-radius:6px;letter-spacing:.14em;font-size:13px}
+@media (prefers-reduced-motion: reduce){
+  .hero h1 .ch,.hero .en,.hero .lede,.hero .stats,.hero-seal,.hero-side{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+  .rwm{transition:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero wrap">
+  <div class="eyebrow"><span class="dot"></span>融合一百部中西财富经典</div>
+  <h1>财富十境</h1>
+  <div class="en">THE TEN REALMS OF WEALTH</div>
+  <p class="lede">财富是一场修行。<br class="d">从止血到蓄势，从创造到守成，从明心到自在——<br class="d">一百部经典的智慧，汇成一条<em>由外而内</em>的路径。</p>
+  <div class="stats">
+    <div class="stat"><b>100</b><span>部经典</span></div>
+    <div class="stat"><b>50</b><span>个真问题</span></div>
+    <div class="stat"><b>10</b><span>重境界</span></div>
+    <div class="stat"><b>3</b><span>道门径 · 术道心</span></div>
+  </div>
+</header>
+
+<!-- ============ 导航 ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">十境</span>
+    <a class="nl" href="#qa">五十问</a>
+    <a class="nl" href="#realm-1">一 · 破困</a>
+    <a class="nl" href="#realm-2">二 · 立命</a>
+    <a class="nl" href="#realm-3">三 · 蓄势</a>
+    <a class="nl" href="#realm-4">四 · 生财</a>
+    <a class="nl" href="#realm-5">五 · 乘时</a>
+    <a class="nl" href="#realm-6">六 · 守拙</a>
+    <a class="nl" href="#realm-7">七 · 明心</a>
+    <a class="nl" href="#realm-8">八 · 富足</a>
+    <a class="nl" href="#realm-9">九 · 传家</a>
+    <a class="nl" href="#realm-10">十 · 自在</a>
+    <a class="nl" href="#calc">算器</a>
+    <a class="nl" href="#lib">典藏</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ 总纲 ============ -->
+<section class="chapter wrap" id="path">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>总纲</div>
+    <h2>术以立身，道以生财，心以自在</h2>
+    <p class="desc">世人谈财富，多只言「术」——买什么、投什么、怎么赚。然而一百部经典反复指向同一件事：<b>财富的瓶颈从不在于技巧，而在于你身处哪一重境界。</b>十重境界，三道门径，依次递进，亦可以随时回看。</p>
+  </div>
+  <div class="gates reveal">
+    <div class="gate">
+      <div class="g-no">门径一 · 术</div>
+      <h3>立身</h3>
+      <p>从无到有的基本功。先止血，再蓄水，然后让钱开始工作。多数人的困局，是基本功没做完就急着谈投资。</p>
+      <div class="g-list"><b>一境 破困</b> · 二境 立命 · 三境 蓄势</div>
+    </div>
+    <div class="gate">
+      <div class="g-no">门径二 · 道</div>
+      <h3>生财</h3>
+      <p>从有到多的规律。财富在周期里诞生，也在周期里蒸发；创造价值的源头，与守住财富的纪律，同样重要。</p>
+      <div class="g-list">四境 生财 · 五境 乘时 · <b>六境 守拙</b></div>
+    </div>
+    <div class="gate">
+      <div class="g-no">门径三 · 心</div>
+      <h3>自在</h3>
+      <p>从多到安的境界。看清自己的金钱脚本，让财富服务于生活，把能力与价值观传下去，最终不为钱役。</p>
+      <div class="g-list">七境 明心 · 八境 富足 · 九境 传家 · <b>十境 自在</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 二十问 ============ -->
+<section class="chapter wrap" id="qa">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>五十问 · 现代人的财富困惑</div>
+    <h2>你问过的，一百本书都答过</h2>
+    <p class="desc">从「月月光怎么办」到「赚到多少才算够」——五十个最常被问起、也最常被想错的问题。<b>点击任意一问展开，每一问都由这 100 部书作答</b>，并指向它所属的那一重境界。</p>
+  </div>
+  <div id="qa-list"></div>
+</section>
+
+<!-- ============ 十境 ============ -->
+<section class="chapter wrap" id="realms">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>十重境界</div>
+    <h2>一条由外而内的路径</h2>
+    <p class="desc">每一境，皆有四问：<b>心魔</b>（此处最大的陷阱）、<b>心法</b>（破境的关键）、<b>修行</b>（具体的动作）、<b>检验</b>（如何知道自己过关）。对照自身，找到你当下的那一境。</p>
+  </div>
+
+  <!-- 一 -->
+  <article class="realm reveal" id="realm-1">
+    <div class="realm-side">
+      <div class="realm-no">一</div>
+      <div>
+        <div class="realm-name">破困</div>
+        <div class="realm-sub">从负到零</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">先止血，再造血。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>以贷养贷的循环；用消费补偿焦虑；把翻身的希望，押在一次暴富上。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>负债是<strong>反向的复利</strong>，它吞噬你的速度快过任何投资。停止喂养它，是财富的第一课。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">清点全部债务，按利率排序，集中火力先杀最贵的那一笔。</div>
+          <div class="step">停用一切消费信贷，把额度当作不存在的钱。</div>
+          <div class="step">建立一笔只进不出的火种，哪怕只有一千元。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>连续三个月净现金流为正，且不再新增任何消费性负债。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《小狗钱钱》《富爸爸穷爸爸》《债务自由》《失落的百年致富经典》</i></div>
+    </div>
+  </article>
+
+  <!-- 二 -->
+  <article class="realm reveal" id="realm-2">
+    <div class="realm-side">
+      <div class="realm-no">二</div>
+      <div>
+        <div class="realm-name">立命</div>
+        <div class="realm-sub">从零到蓄</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">储蓄不是花剩的钱，是要先付给自己的钱。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>等收入高了再存；把应急金拿去博收益；用「精致生活」透支未来。</dd></div>
+        <div class="kv"><dt>心法</dt><dd><strong>先支付给自己</strong>。收入的固定份额先归自己，世界再谈其他。财富不在于赚了多少，而在于留下了多少。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">设定储蓄率的硬指标：收入的两成起步，随收入递增而抬升。</div>
+          <div class="step">备足六个月生活费，独立账户，只为生死动用。</div>
+          <div class="step">写下「需要」与「想要」两张清单，付款之前对号入座。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>即使明天失业，你的生活也能照常运转半年。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《巴比伦富翁的理财圣经》《富有的习惯》《邻家的百万富翁》《富兰克林自传》《穷理查智慧书》</i></div>
+    </div>
+  </article>
+
+  <!-- 三 -->
+  <article class="realm reveal" id="realm-3">
+    <div class="realm-side">
+      <div class="realm-no">三</div>
+      <div>
+        <div class="realm-name">蓄势</div>
+        <div class="realm-sub">从蓄到投</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">让钱开始工作，哪怕它今天只赚一块钱。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>追热点，猜涨跌，相信「这次不一样」，把投资当赌局。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>市场不可预测，成本与分散却可控。<strong>时间是优质资产的朋友，是劣质资产的敌人。</strong></dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">用宽基指数建立底仓——先「在场」，再谈优化。</div>
+          <div class="step">把定投交给自动化，让它脱离情绪，风雨无阻。</div>
+          <div class="step">理解复利的数学：时间比收益率更重要，二十年胜过二十个百分点。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>有一笔连续十二个月、从未中断的定投记录。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《漫步华尔街》《共同基金常识》《怎样选择成长股》《彼得·林奇的成功投资》《聪明的投资者》</i></div>
+    </div>
+  </article>
+
+  <!-- 四 -->
+  <article class="realm reveal" id="realm-4">
+    <div class="realm-side">
+      <div class="realm-no">四</div>
+      <div>
+        <div class="realm-name">生财</div>
+        <div class="realm-sub">从投到创</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">财富的源头是创造，不是占有。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>只想分蛋糕，不想做蛋糕；困在用时间换钱的死循环；看不起小生意。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>「人弃我取」的前提，是你看见了别人没看见的价值。<strong>建管道，别只提桶。</strong></dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">找到「你擅长的 × 有人需要的」交叉点，把它变成一个产品。</div>
+          <div class="step">把一次性的劳动，转化为可复用的资产：产品、内容、系统。</div>
+          <div class="step">完成第一笔不依赖雇主的收入，无论多小。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>拥有一份可以重复出售的劳动成果。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《从0到1》《管道的力量》《内在创业家》《长期制胜》《生意世事初阶》</i></div>
+    </div>
+  </article>
+
+  <!-- 五 -->
+  <article class="realm reveal" id="realm-5">
+    <div class="realm-side">
+      <div class="realm-no">五</div>
+      <div>
+        <div class="realm-name">乘时</div>
+        <div class="realm-sub">从己到势</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">财富在周期里诞生，也在周期里蒸发。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>在贪婪的顶点入场，在恐惧的谷底离场；把顺风，当成了自己的本事。</dd></div>
+        <div class="kv"><dt>心法</dt><dd><strong>旱则资舟，水则资车。</strong>在无人问津时准备，在人声鼎沸时供给。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">常问自己身处周期的哪一段：别人贪婪时，你在做什么？</div>
+          <div class="step">永远留一部分子弹，等待错误定价的出现。</div>
+          <div class="step">每次决策写下理由与失效条件，事后复盘对错。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>能在恐慌中按计划买入，而不是在失眠中割肉。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《史记·货殖列传》《计然书》《管子》《投资最重要的事》《国富论》</i></div>
+    </div>
+  </article>
+
+  <!-- 六 -->
+  <article class="realm reveal" id="realm-6">
+    <div class="realm-side">
+      <div class="realm-no">六</div>
+      <div>
+        <div class="realm-name">守拙</div>
+        <div class="realm-sub">从进到守</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">守住，比赚到更难。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>杠杆豪赌，集中押注，把时代的运气误认为自己的才华。</dd></div>
+        <div class="kv"><dt>心法</dt><dd><strong>安全边际是唯一的护城河。</strong>先问能亏多少，再问能赚多少；知止，是最高的进取。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">写下「不为清单」：不懂不投，不碰杠杆，不押全部。</div>
+          <div class="step">给单一资产设上限，给整个组合设底线。</div>
+          <div class="step">每年做一次压力测试：若市场腰斩，生活是否照常？</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>走过一轮完整熊市，资产与心态都未崩塌。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《证券分析》《安全边际》《穷查理宝典》《沃伦·巴菲特致股东信》《滚雪球》</i></div>
+    </div>
+  </article>
+
+  <!-- 七 -->
+  <article class="realm reveal" id="realm-7">
+    <div class="realm-side">
+      <div class="realm-no">七</div>
+      <div>
+        <div class="realm-name">明心</div>
+        <div class="realm-sub">从算到修</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">金钱的敌人不在市场，在你心里。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>攀比、嫉妒、用消费证明身份；把别人的游戏，当成了自己的游戏。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>没有人比你更在乎你的钱。<strong>看清自己的「金钱脚本」，才能改写它。</strong>知足不是放弃，是把欲望放在正确的位置。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">追溯你的金钱脚本：你的家庭，是如何谈论钱的？</div>
+          <div class="step">给「足够」下一个具体定义——一个数字，一种生活。</div>
+          <div class="step">重大财务决策设冷静期：让情绪离场，让理性落座。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>市场的波动不再影响你的睡眠，消费不再是为了被看见。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《金钱心理学》《金钱行为学》《金錢心理學》《有闲阶级论》《更富有、更睿智、更快乐》</i></div>
+    </div>
+  </article>
+
+  <!-- 八 -->
+  <article class="realm reveal" id="realm-8">
+    <div class="realm-side">
+      <div class="realm-no">八</div>
+      <div>
+        <div class="realm-name">富足</div>
+        <div class="realm-sub">从有到活</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">财富的终点不是数字，是生活。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>把账户余额当成人生的计分板，到死也没有花完；或者相反，把节俭变成枷锁，拒绝享受。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>钱是购买<strong>时间、健康、关系与体验</strong>的工具。真正的资产，是那些你失去不了的东西。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">定义人生中不可交换的三样东西，围绕它们安排金钱。</div>
+          <div class="step">学会花钱：体验优先于物品，记忆是最好的分红。</div>
+          <div class="step">每年年末核查一次：过去一年，你的时间去了哪里？</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>你能坦然花掉一笔深思熟虑的钱，且毫无悔意。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《纳瓦尔宝典》《最优解人生》《金钱的灵魂》《The Soul of Wealth》《富足人生指南》</i></div>
+    </div>
+  </article>
+
+  <!-- 九 -->
+  <article class="realm reveal" id="realm-9">
+    <div class="realm-side">
+      <div class="realm-no">九</div>
+      <div>
+        <div class="realm-name">传家</div>
+        <div class="realm-sub">从一代到世代</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">传下去的应该是能力与价值观，不只是账户。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>给钱不给方法，用财富代替陪伴，回避谈论身后事。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>老钱之所以「老」，守的是制度与生活方式。<strong>「富不过三代」败掉的不是钱，是传承的设计。</strong></dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">写下家庭的财富原则：不做什么，比做什么更重要。</div>
+          <div class="step">财商教育先于财富转移——让下一代亲手挣过钱，再谈继承钱。</div>
+          <div class="step">以制度代替口头承诺：家庭章程、家族会议、信托安排。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>下一代能说出，并且正在践行家庭的财务原则。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《家族财富跨世代》《传承》《老钱》《私人财富管理与传承》《家族办公室》</i></div>
+    </div>
+  </article>
+
+  <!-- 十 -->
+  <article class="realm reveal" id="realm-10">
+    <div class="realm-side">
+      <div class="realm-no">十</div>
+      <div>
+        <div class="realm-name">自在</div>
+        <div class="realm-sub">从执到放</div>
+      </div>
+    </div>
+    <div class="realm-body">
+      <p class="thesis">真正的富有，是不再需要向谁证明什么。</p>
+      <dl>
+        <div class="kv"><dt>心魔</dt><dd>永不知足的「再多一点」；或者相反，仇富与自我设限。</dd></div>
+        <div class="kv"><dt>心法</dt><dd>陶朱公<strong>三聚三散</strong>——财富是流通之物，聚是能力，散是境界。善用财富，而不被财富役使。</dd></div>
+        <div class="kv"><dt>修行</dt><dd><div class="path">
+          <div class="step">写下「足够」的具体数字，到了，就停。</div>
+          <div class="step">练习给予：把一部分财富用于助人与公共之事，体会散财的技艺。</div>
+          <div class="step">与金钱建立静默的关系：定期审视，不焦虑，不逃避。</div>
+        </div></dd></div>
+        <div class="kv"><dt>检验</dt><dd>你能想象散去一半财富，而不感到恐惧。</dd></div>
+      </dl>
+      <div class="realm-books"><b>典藏</b><i>《陶朱公商训》《客商一览醒迷》《中国商道》《新教伦理与资本主义精神》《塔木德智慧全书》</i></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 心法 ============ -->
+<section class="chapter wrap" id="aphorisms">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>心法 · 中西对读</div>
+    <h2>八句箴言，四重功课</h2>
+    <p class="desc">一百部经典，若只能记住几句，就记这几句。<b>取与予</b>讲价值的来处，<b>时与势</b>讲周期的规律，<b>勤与俭</b>讲积累的纪律，<b>心与足</b>讲境界的归处。</p>
+  </div>
+
+  <div class="aph-group reveal">
+    <h4>取与予</h4>
+    <div class="aph-grid">
+      <div class="aph"><q>人弃我取，人取我与。</q><cite>白圭 ·《史记·货殖列传》</cite></div>
+      <div class="aph"><q>贵出如粪土，贱取如珠玉。</q><cite>计然 ·《陶朱公商训》</cite></div>
+      <div class="aph"><q>我们的晚餐，并非来自屠夫、酿酒师和面包师的恩惠，而是出自他们自利的打算。</q><cite>亚当·斯密 ·《国富论》</cite></div>
+      <div class="aph"><q>竞争是留给失败者的。</q><cite>彼得·蒂尔 ·《从0到1》</cite></div>
+    </div>
+  </div>
+
+  <div class="aph-group reveal">
+    <h4>时与势</h4>
+    <div class="aph-grid">
+      <div class="aph"><q>旱则资舟，水则资车。</q><cite>计然 ·《计然书》</cite></div>
+      <div class="aph"><q>贵上极则反贱，贱下极则反贵。</q><cite>《史记·货殖列传》</cite></div>
+      <div class="aph"><q>钟摆永远在贪婪与恐惧之间摆动。</q><cite>霍华德·马克斯 ·《投资最重要的事》</cite></div>
+      <div class="aph"><q>在别人贪婪时恐惧，在别人恐惧时贪婪。</q><cite>沃伦·巴菲特</cite></div>
+    </div>
+  </div>
+
+  <div class="aph-group reveal">
+    <h4>勤与俭</h4>
+    <div class="aph-grid">
+      <div class="aph"><q>省一分钱，等于赚一分钱。</q><cite>富兰克林 ·《穷理查智慧书》</cite></div>
+      <div class="aph"><q>先支付给自己。</q><cite>《巴比伦富翁的理财圣经》</cite></div>
+      <div class="aph"><q>财富是你所积累的，而不是你所消费的。</q><cite>托马斯·斯坦利 ·《邻家的百万富翁》</cite></div>
+      <div class="aph"><q>成本，是投资中唯一确定的东西。</q><cite>约翰·伯格 ·《共同基金常识》</cite></div>
+    </div>
+  </div>
+
+  <div class="aph-group reveal">
+    <h4>心与足</h4>
+    <div class="aph-grid">
+      <div class="aph"><q>金钱最大的红利，是让你能掌控自己的时间。</q><cite>摩根·豪泽尔 ·《金钱心理学》</cite></div>
+      <div class="aph"><q>反过来想，总是反过来想。</q><cite>查理·芒格 ·《穷查理宝典》</cite></div>
+      <div class="aph"><q>金钱是行善的恶。</q><cite>帕斯卡尔·布吕克内 ·《金钱的智慧》</cite></div>
+      <div class="aph"><q>小富靠勤，中富靠智，大富靠势，久富靠德。</q><cite>中国民间商谚</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 计算器 ============ -->
+<section class="chapter wrap" id="calc">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>算器 · 自由的门槛</div>
+    <h2>你的财富自由，需要一个数字</h2>
+    <p class="desc">自由不是感觉，是一个可以被计算的门槛：<b>年支出 × 25</b>。输入你的数字，看看自己站在哪一级台阶上，以及距离「不必为钱工作」还有多少年。</p>
+  </div>
+
+  <div class="calc reveal">
+    <div class="calc-inputs">
+      <div class="field">
+        <label>年收入</label>
+        <div class="inputline"><input id="f-income" type="number" min="0" step="1" value="24" inputmode="decimal"><span class="unit">万元</span></div>
+      </div>
+      <div class="field">
+        <label>年支出</label>
+        <div class="inputline"><input id="f-expense" type="number" min="0" step="1" value="14" inputmode="decimal"><span class="unit">万元</span></div>
+      </div>
+      <div class="field">
+        <label>现有本金</label>
+        <div class="inputline"><input id="f-principal" type="number" min="0" step="1" value="0" inputmode="decimal"><span class="unit">万元</span></div>
+      </div>
+      <div class="field">
+        <label>预期年化</label>
+        <div class="inputline"><input id="f-rate" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><span class="unit">%</span></div>
+      </div>
+    </div>
+
+    <div class="calc-out">
+      <div class="calc-col">
+        <h5>你的自由数字 · 4% 法则</h5>
+        <div class="bignum" id="o-free">350<small>万元</small></div>
+        <p class="calc-note" id="o-note">以年支出 25 倍计。达到这个数字，理论上可以每年提取 4% 覆盖生活，而不必再为钱工作。</p>
+        <p class="calc-note" style="margin-top:6px;color:var(--ink3)">注：4% 提取率源自美股历史数据回测，不保证未来复现；通胀、税费与资产配置都会显著影响结果，请按自身情况校准。</p>
+      </div>
+      <div class="calc-col">
+        <h5>按当前储蓄节奏</h5>
+        <div class="ladder" id="o-ladder"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 典藏 ============ -->
+<section class="chapter wrap" id="lib">
+  <div class="chapter-head reveal">
+    <div class="eyebrow"><span class="dot"></span>典藏 · 一百部</div>
+    <h2>一百部经典的境界索引</h2>
+    <p class="desc">每一部书，都归属一重境界。<b>点击境界筛选，或直接搜索书名、作者、关键词。</b>带 <span class="star">★</span> 者，为先读之选。</p>
+  </div>
+
+  <div class="lib-tools reveal">
+    <div class="lib-search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="搜索书名、作者或关键词…" autocomplete="off">
+    </div>
+    <div class="lib-count" id="lib-count">100 部</div>
+  </div>
+  <div class="chips reveal" id="chips"></div>
+
+  <div id="lib-list"></div>
+  <div class="empty" id="lib-empty" style="display:none">没有找到匹配的书目 — 换个关键词试试</div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <div class="fbrand">财富十境</div>
+      <p>融合一百部中西财富经典，把「财富自由」从一个模糊的愿望，拆解为十重可对照、可修行、可检验的境界。境界者，非阶第之高下，乃用功之次第。</p>
+      <p style="margin-top:14px"><a href="https://chai-book-blog.pages.dev/" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(156,58,46,.35);padding-bottom:2px;font-size:13px">部分典藏已收录完整拆书笔记 · 拆书沉浮 ↗</a></p>
+    </div>
+    <div class="fmeta">
+      TEN REALMS OF WEALTH<br>
+      一百部经典 · 十重境界 · 三道门径<br>
+      仅供修身参考 · 不构成任何投资建议
+    </div>
+  </div>
+</footer>
+
+<script>
+var BLOGLINK={'国富论':'guo-fu-lun','证券分析':'zheng-quan-fen-xi','聪明的投资者':'cong-ming-de-tou-zi-zhe','怎样选择成长股':'zen-yang-xuan-ze-cheng-chang-gu','投资最重要的事':'tou-zi-zui-zhong-yao-de-shi','彼得·林奇的成功投资':'bi-de-lin-qi-de-cheng-gong-tou-zi','漫步华尔街':'man-bu-hua-er-jie','穷查理宝典':'poor-charlies-almanack','小狗钱钱':'xiao-gou-qian-qian','富爸爸穷爸爸':'fu-ba-ba-qiong-ba-ba','金钱心理学':'jin-qian-xin-li-xue','纳瓦尔宝典':'na-wa-er-bao-dian','巴比伦富翁的理财圣经':'babilon-zui-fu-you-de-ren'};
+/* ================= 百书典藏数据 ================= */
+/* c: 分类 1-10 ; r: 归属境界 1-10 ; s: 精选 */
+var CATS = {
+  1:'中国古典财富智慧', 2:'西方财富哲学与思想', 3:'投资经典与大师智慧', 4:'理财入门与财务自由',
+  5:'财富心理与行为金融', 6:'财富传记与巨富人生', 7:'财富与幸福 · 富足人生', 8:'创业创富与第一桶金',
+  9:'财富管理与家族传承', 10:'财富通识与综合经典'
+};
+var REALMS = {1:'一境 破困',2:'二境 立命',3:'三境 蓄势',4:'四境 生财',5:'五境 乘时',6:'六境 守拙',7:'七境 明心',8:'八境 富足',9:'九境 传家',10:'十境 自在'};
+
+var BOOKS = [
+/* 一 · 中国古典财富智慧 */
+{c:1,r:5,s:1,t:'史记·货殖列传',a:'司马迁',d:'中国第一部商人传记合集，浓缩春秋战国十二位富豪的发家史。范蠡「三散家财三致富」、白圭「人弃我取，人取我与」皆出于此。'},
+{c:1,r:5,t:'计然书',a:'计然 / 范蠡辑录',d:'中国古代商书渊源，「旱则资舟，水则资车」的反周期操作法，影响两千余年。'},
+{c:1,r:10,t:'陶朱公商训',a:'范蠡',d:'「贵出如粪土，贱取如珠玉」十二字口诀，后世商家的经营宝典。'},
+{c:1,r:5,t:'管子',a:'管仲及学派',d:'以轻重十六篇为核心的轻重术，中国古典经济思想的集大成。'},
+{c:1,r:5,t:'盐铁论',a:'桓宽',d:'西汉经济政策辩论实录，理解国家与财富关系的经典。'},
+{c:1,r:5,t:'汉书·食货志',a:'班固',d:'记述西汉经济制度的专篇，食与货并重的财富观。'},
+{c:1,r:4,t:'生意世事初阶',a:'王秉元',d:'乾隆年间江南商贾的经营大智慧，六十八条细则，手把手教开店。'},
+{c:1,r:10,t:'客商一览醒迷',a:'李晋德',d:'明朝闽商编著，中国版「商业情操论」，系统阐述商人伦理。'},
+{c:1,r:5,t:'货殖春秋：中国历史上的商业智慧',a:'李晓',d:'从《货殖列传》出发，讲述范蠡、子贡、白圭等古代商人的财商文化。'},
+{c:1,r:10,t:'中国商道',a:'—',d:'对先秦与明清商业典籍的系统整理与诠释，涵盖范子计然到明清商帮。'},
+
+/* 二 · 西方财富哲学与思想 */
+{c:2,r:2,s:1,t:'富兰克林自传',a:'本杰明·富兰克林',d:'美国四大传记之一，「时间就是金钱」的源头，勤奋与节俭的财富哲学。'},
+{c:2,r:2,s:1,t:'穷理查智慧书',a:'本杰明·富兰克林',d:'其中《财富之路》被列入哈佛商学院 MBA 推荐书目。'},
+{c:2,r:5,t:'国富论',a:'亚当·斯密',d:'现代经济学奠基之作，理解财富创造与市场机制的源头。'},
+{c:2,r:10,t:'新教伦理与资本主义精神',a:'马克斯·韦伯',d:'从文化视角，解释西方财富积累的精神动力。'},
+{c:2,r:7,t:'有闲阶级论',a:'凡勃伦',d:'揭示「炫耀性消费」背后的财富心理与社会逻辑。'},
+{c:2,r:7,t:'金钱的智慧',a:'帕斯卡尔·布吕克内',d:'「金钱是行善的恶」——法国哲人论金钱的道德哲学。'},
+{c:2,r:10,t:'财富的灵性法则',a:'—',d:'将财富人格化，探讨不同人群对待财富的态度偏差与修心良方。'},
+{c:2,r:8,t:'智慧财富：人人皆可成为新型富豪',a:'—',d:'提出「智慧财富」概念，将物质财富与精神财富统一为均衡体系。'},
+{c:2,r:8,t:'金钱的灵魂',a:'琳内·特威斯特',d:'不教省钱理财，而是带领读者重新看待金钱的价值与生活意义。'},
+{c:2,r:8,t:'The Soul of Wealth',a:'Daniel Crosby',d:'五十篇短文探讨财富的真正意义：友谊、家庭、健康、时间与闲暇。'},
+
+/* 三 · 投资经典与大师智慧 */
+{c:3,r:6,s:1,t:'证券分析',a:'本杰明·格雷厄姆',d:'投资界的圣经，价值投资理论的奠基之作。'},
+{c:3,r:6,s:1,t:'聪明的投资者',a:'本杰明·格雷厄姆',d:'巴菲特称为「有史以来最好的投资书籍」。'},
+{c:3,r:3,t:'怎样选择成长股',a:'菲利普·费雪',d:'成长股投资经典，与格雷厄姆并称投资两大流派。'},
+{c:3,r:6,s:1,t:'沃伦·巴菲特致股东信',a:'沃伦·巴菲特',d:'历年致股东信合集，投资智慧的活教材。'},
+{c:3,r:6,t:'安全边际',a:'塞思·卡拉曼',d:'价值投资的避险策略经典。'},
+{c:3,r:5,t:'投资最重要的事',a:'霍华德·马克斯',d:'顶尖价值投资者的忠告，巴菲特大力推荐。'},
+{c:3,r:3,t:'彼得·林奇的成功投资',a:'彼得·林奇',d:'普通人如何从生活中发现十倍股。'},
+{c:3,r:3,t:'漫步华尔街',a:'波顿·麦基尔',d:'指数投资经典，五十周年增订版持续畅销。'},
+{c:3,r:6,s:1,t:'穷查理宝典',a:'查理·芒格',d:'芒格智慧箴言录，融合投资、人生与多元思维模型。'},
+{c:3,r:3,t:'共同基金常识',a:'约翰·伯格',d:'指数基金之父的经典之作，低成本投资的圣经。'},
+
+/* 四 · 理财入门与财务自由 */
+{c:4,r:1,s:1,t:'小狗钱钱',a:'博多·舍费尔',d:'理财入门第一本必看，用童话讲透存钱、投资与梦想清单。'},
+{c:4,r:1,s:1,t:'富爸爸穷爸爸',a:'罗伯特·清崎',d:'彻底改变对钱的思维，分清资产与负债。'},
+{c:4,r:2,t:'财务自由之路',a:'博多·舍费尔',d:'七年内赚到第一个一千万的实操方法论。'},
+{c:4,r:2,t:'邻家的百万富翁',a:'托马斯·斯坦利',d:'研究超过一万四千位白手起家富人，颠覆对富人的固有认知。'},
+{c:4,r:2,t:'富有的习惯',a:'托马斯·科里',d:'研究 233 位百万富翁与 128 位穷人的日常习惯差异。'},
+{c:4,r:2,t:'钱！七步创造终身收入',a:'托尼·罗宾斯',d:'系统化的终身收入规划指南。'},
+{c:4,r:3,t:'The Simple Path to Wealth',a:'J.L. Collins',d:'极简理财路径，指数基金定投的经典之作。'},
+{c:4,r:3,t:'I Will Teach You to Be Rich',a:'Ramit Sethi',d:'实用主义理财指南，从自动化储蓄到投资。'},
+{c:4,r:3,t:'FIRE：通往财务自由之路',a:'斯科特·里肯斯',d:'财务独立、提前退休运动的实践指南。'},
+{c:4,r:8,t:'买这个，不买那个',a:'山姆·多根',d:'FIRE 运动先驱教你通过消费决策，获取财富与自由。'},
+
+/* 五 · 财富心理与行为金融 */
+{c:5,r:7,s:1,t:'金钱心理学',a:'摩根·豪泽尔',d:'二十二堂大道至简的理财课，拆解金钱世界的底层逻辑。'},
+{c:5,r:7,t:'金钱的艺术',a:'摩根·豪泽尔',d:'二十个与钱有关的智慧：静默复利，不需要取悦任何人。'},
+{c:5,r:7,t:'金钱行为学',a:'摩根·豪泽尔',d:'关于财富、风险与未来的永恒智慧。'},
+{c:5,r:7,t:'金錢心理學',a:'丹·艾瑞利',d:'行为经济学翘楚，揭示金钱决策中的非理性。'},
+{c:5,r:7,t:'金钱心理学：让钱为你工作',a:'维姬·雷诺',d:'从「财务情感意识」出发，探讨我们与金钱的关系。'},
+{c:5,r:7,t:'思考致富',a:'拿破仑·希尔',d:'十三条成功白金法则，畅销全球六千万册。'},
+{c:5,r:1,t:'失落的百年致富经典',a:'华莱士·沃特尔斯',d:'包含《致富的科学》与《巴比伦首富》两部分。'},
+{c:5,r:7,t:'财富心理学',a:'金景日',d:'心理学教授剖析：为何在金钱面前感到不安，如何拥有富人思维。'},
+{c:5,r:7,t:'有钱人和你想的不一样',a:'哈维·艾克',d:'财富蓝图理论，重塑内在的金钱观念。'},
+{c:5,r:7,t:'更富有、更睿智、更快乐',a:'威廉·格林',d:'融合财富、智慧与快乐的投资者访谈录。'},
+
+/* 六 · 财富传记与巨富人生 */
+{c:6,r:6,s:1,t:'滚雪球：巴菲特和他的财富人生',a:'艾莉丝·施洛德',d:'巴菲特唯一授权传记，五年、两千小时访谈。'},
+{c:6,r:6,t:'洛克菲勒自传',a:'约翰·D.洛克菲勒',d:'美国四大传记之一，从一文不名到世界巨富。'},
+{c:6,r:6,t:'雪球：巴菲特傳',a:'—',d:'巴菲特退休纪念版，认识巴菲特最完整的读本。'},
+{c:6,r:6,t:'查理·芒格传',a:'珍妮特·洛',d:'芒格背后的投资智慧与人生哲学。'},
+{c:6,r:6,t:'巴菲特：一个美国资本家的成长',a:'罗杰·洛文斯坦',d:'巴菲特早年成长历程的经典传记。'},
+{c:6,r:5,t:'索罗斯传',a:'—',d:'金融大鳄的传奇人生与哲学思考。'},
+{c:6,r:4,t:'杰克·韦尔奇自传',a:'杰克·韦尔奇',d:'GE 传奇 CEO 的管理与财富创造之路。'},
+{c:6,r:4,t:'史蒂夫·乔布斯传',a:'沃尔特·艾萨克森',d:'创造力与财富的极致结合。'},
+{c:6,r:4,t:'埃隆·马斯克传',a:'沃尔特·艾萨克森',d:'当代最具争议的财富创造者。'},
+{c:6,r:4,t:'黄仁勋传',a:'—',d:'从零打造全球最抢手晶片公司的创业史。'},
+
+/* 七 · 财富与幸福 · 富足人生 */
+{c:7,r:8,s:1,t:'纳瓦尔宝典',a:'埃里克·乔根森',d:'硅谷投资人纳瓦尔的财富与幸福哲学：财富是「睡觉时也能带来收入的资产」。'},
+{c:7,r:8,t:'最优解人生',a:'比尔·帕金斯',d:'不教如何赚钱，教如何花钱，才能人生无憾。'},
+{c:7,r:8,t:'富足人生指南',a:'兰启昌',d:'「财务富足飞轮 + 心灵富足飞轮」双框架，从富有到幸福。'},
+{c:7,r:8,t:'更富足的活法',a:'罗布·穆尔',d:'重新定义富足，超越金钱的全面富有。'},
+{c:7,r:8,t:'金钱买不到的财富',a:'—',d:'成长、健康、家庭、技能、金钱、社交、冒险、奉献——八种财富。'},
+{c:7,r:8,t:'The Wealth of Intention',a:'Derek Henderson',d:'不是所有财富都能被持有，有些是被携带和活出来的。'},
+{c:7,r:8,t:'幸福方程式',a:'—',d:'追求成功、爱与意义的人生建议，财富与幸福的平衡公式。'},
+{c:7,r:8,t:'财富的灵魂',a:'—',d:'五十篇短文探讨财富的真正意义，找到关于金钱与幸福的终极解答。'},
+{c:7,r:9,t:'第二天：金钱进化论',a:'—',d:'论述财富管理与人生幸福之间的关系，避免富人返贫。'},
+{c:7,r:8,t:'重启吧！我的富足人生',a:'—',d:'成功四象限：经济独立、人际关系、身心健康、人生目标。'},
+
+/* 八 · 创业创富与第一桶金 */
+{c:8,r:4,t:'从0到1',a:'彼得·蒂尔',d:'创业与创新的底层逻辑，创造全新价值。'},
+{c:8,r:4,t:'白手起家：如何获取第一桶金',a:'—',d:'以小博大赚取第一桶金的制胜秘诀。'},
+{c:8,r:4,t:'内在创业家',a:'格兰特·萨巴蒂尔',d:'围绕生活构建事业，通往财富增长与内心平和。'},
+{c:8,r:4,t:'从0到1赚到第一桶金',a:'罗凯',d:'从思维到行动，构建可持续增长的财富系统。'},
+{c:8,r:4,t:'创业创富',a:'—',d:'二十八位创业者分享创业创富的真实历程与智慧。'},
+{c:8,r:4,t:'长期制胜：普通人的创业路线图',a:'张晓晨',d:'从生存到发展再到永续的创业全程指南。'},
+{c:8,r:4,t:'巨贾箴言',a:'—',d:'古今巨商的经商智慧箴言集。'},
+{c:8,r:4,t:'管道的力量',a:'—',d:'畅销美国三十年的财富经典，从提桶者到管道建造者。'},
+{c:8,r:4,t:'明智创富指南',a:'—',d:'如何成为更富、更强的人。'},
+{c:8,r:4,t:'财富方程式',a:'—',d:'系统化的财富创造与积累框架。'},
+
+/* 九 · 财富管理与家族传承 */
+{c:9,r:9,t:'家族财富跨世代',a:'—',d:'从守富到传富的实战指南，构建完整的家族财富管理体系。'},
+{c:9,r:9,t:'家族财富传承智慧',a:'—',d:'写给创富一代的企业家传承指南。'},
+{c:9,r:9,t:'传承',a:'丹尼斯·T.贾菲',d:'采访全球一百多个商业家族，揭示世代家族财富管理观。'},
+{c:9,r:9,t:'家族财富管理',a:'—',d:'守护、管理和传承财富的关键。'},
+{c:9,r:9,t:'私人财富管理与传承',a:'—',d:'高净值人群的财富保全与传承策略。'},
+{c:9,r:9,t:'老钱',a:'—',d:'在不确定的世界里，守护财富和生活方式。'},
+{c:9,r:9,t:'家业长青',a:'—',d:'家族企业基业长青的治理与传承之道。'},
+{c:9,r:9,t:'家族办公室',a:'—',d:'高净值家族财富管理的顶层设计。'},
+{c:9,r:1,t:'债务自由',a:'—',d:'面向普通人的债务管理指南与财务自助手册。'},
+{c:9,r:2,t:'财富自由：思维、方法和道路',a:'连山',d:'系统阐述财富自由的思维框架与实现路径。'},
+
+/* 十 · 财富通识与综合经典 */
+{c:10,r:2,s:1,t:'巴比伦富翁的理财圣经',a:'乔治·克拉森',d:'以古巴比伦寓言讲述成功理财，影响数百万人。'},
+{c:10,r:10,t:'塔木德智慧全书',a:'—',d:'犹太民族的财富智慧与经商哲学集大成。'},
+{c:10,r:4,t:'管道的力量（通识版）',a:'—',d:'从提桶者到管道建造者的财富思维转变。'},
+{c:10,r:1,t:'失落的百年致富圣经',a:'华莱士·沃特尔斯',d:'通过创造性思维吸引财富的经典。'},
+{c:10,r:7,t:'致富的勇气',a:'拿破仑·希尔',d:'从践行信念到实现成功的三项原则。'},
+{c:10,r:7,t:'羊皮卷',a:'拿破仑·希尔 等',d:'改变无数人命运的财富与成功经典。'},
+{c:10,r:3,t:'财富流',a:'—',d:'获得财务自由的六个关键步骤。'},
+{c:10,r:8,t:'财富的革命',a:'—',d:'帮你打理人生，构建财富与生活的平衡。'},
+{c:10,r:5,t:'国富策：读〈管子〉知天下财富',a:'—',d:'从中国古典经济思想中，挖掘财富智慧。'},
+{c:10,r:8,t:'关于富足，我们应该要……',a:'—',d:'洞察金钱的本质，成为真正富足的人。'}
+];
+
+/* ================= 五十问数据 ================= */
+var QA_GROUPS = [
+  {t:'起步之惑', s:'LIFT-OFF', items:[1,2,3,4,5,6,7,8]},
+  {t:'投资之惑', s:'INVESTMENT', items:[9,10,11,12,13,14,15,16,17]},
+  {t:'创造之惑', s:'CREATION', items:[18,19,20,21,22,23,24,25]},
+  {t:'欲望之惑', s:'DESIRE', items:[26,27,28,29,30,31,32,33]},
+  {t:'关系之惑', s:'RELATION', items:[34,35,36,37,38,39,40,41]},
+  {t:'归宿之惑', s:'DESTINATION', items:[42,43,44,45,46,47,48,49,50]}
+];
+
+var QA = [
+/* ---------- 一 · 起步之惑 ---------- */
+{n:1, tag:'焦虑', realm:1,
+ q:'我月月光，谈财富自由是不是太奢侈了？',
+ core:'财富自由不是终点，是方向。月光的你要做的不是仰望终点，而是先让每月的净现金流转正。',
+ body:[
+  '《小狗钱钱》里，吉娅做的第一件事不是投资，而是记下每一笔钱的去向。财商教育的起点从来不是「有多少钱」，而是「看得见钱」。月光的人最缺的不是收入，是一张能看清自己钱去哪了的账。',
+  '《富爸爸穷爸爸》把这层窗户纸捅得更破：穷人和中产最大的问题不是赚得少，而是把负债当资产——房子、车子、消费贷，每一样都在从口袋里往外掏钱。认真清算一次「资产与负债」，你会发现自己并非一无所有，而是持有一堆反向现金流的东西。',
+  '然后才是《巴比伦富翁的理财圣经》的第一条法则：<b>收入的十分之一，先付给自己</b>。它不要求你富有，只要求你留下。十分之一，一个月光的人也能做到——这不是理财，是给未来的自己开一个账户。',
+  '「财富自由」这个词被营销号用坏了。纳瓦尔在《纳瓦尔宝典》里给出过准确的定义：财富是<b>睡觉时也能为你赚钱的资产</b>。按这个标准，一个每月定投五百块的年轻人，比一个收入百万却全部花掉的精英，更接近财富自由。'
+ ],
+ books:['小狗钱钱','富爸爸穷爸爸','巴比伦富翁的理财圣经','纳瓦尔宝典']},
+
+{n:2, tag:'误解', realm:2,
+ q:'是不是得先有钱，才有资格理财？',
+ core:'顺序反了。理财不是有钱之后的结果，而是变有钱的原因。',
+ body:[
+  '这个误解的潜台词是：「理财是有钱人的游戏，我这点钱不配。」但翻遍这一百本书，没有一本把「本金门槛」写进前提。',
+  '《富有的习惯》比较了 233 位百万富翁与 128 位普通人的日常，差别不在起点，而在习惯：更早开始记账、定目标、把收入的固定比例先留出来。而这些动作，在月薪三千时就可以开始。',
+  '《The Simple Path to Wealth》的作者 J.L. Collins 写得很直白：钱这个东西，你越早给它时间，它就越替你干活。同样一万元、年化 7%——二十岁存下，到六十岁是十五万；四十岁存下，到六十岁只有三万九。差距不是本金拉开的，是时间拉开的。',
+  '《漫步华尔街》从反面补了一刀：所谓「等有钱了再好好规划」，往往意味着你先在没有规划的情况下赚到一笔钱，再凭感觉把它亏掉。面对突如其来的钱，没有理财能力的人不是得到礼物，而是迎来考验。'
+ ],
+ books:['富有的习惯','The Simple Path to Wealth','漫步华尔街','小狗钱钱']},
+
+{n:3, tag:'焦虑', realm:3,
+ q:'三十多岁才想起存钱，是不是太晚了？',
+ core:'你确实错过了最好的十年，但复利的后半程，比前半程凶猛得多。',
+ body:[
+  '「太晚了」是拖延症最体面的借口。《有钱人和你想的不一样》里，哈维·艾克把这种心态称作「财富蓝图」的自我设限——你相信自己晚了，就会用「晚了」的方式行动，最后真的晚了。',
+  '算一笔账：同样每年存下 2.4 万元、年化 7%——二十五岁起步到六十岁，终值约 332 万；三十五岁起步，约 152 万。你看，起步晚的人并不是拿不到结果，只是结果差了一倍。而如果你因为「太晚了」干脆放弃，结果是零。',
+  '《邻家的百万富翁》的样本里，大多数百万富翁并非少年得志。斯坦利发现，很多富人的第一个百万，是在五十岁之后才积累出来的。',
+  '《最优解人生》补上了更重要的一个维度：人一生能享受财富的窗口是有限的——健康、体力、好奇心都在倒计时。所以三十多岁起步的人真正的优势，是终于知道钱该花在什么地方，而这恰恰是二十五岁的人最不懂的事。'
+ ],
+ books:['有钱人和你想的不一样','邻家的百万富翁','最优解人生']},
+
+{n:4, tag:'困惑', realm:4,
+ q:'光靠工资存钱，真的能改变命运吗？',
+ core:'工资是财富的地基，不是天花板。先有地基，再谈杠杆。',
+ body:[
+  '这个问题的正确问法是：「只靠工资存钱，够不够？」答案是：不够，但它是必需的。',
+  '《管道的力量》用一个比喻讲清了这件事：提桶的人每天拎着桶取水，一天不拎就没有水喝；建管道的人前期又累又没收入，但管道通了以后，水自己会流。工资是提桶，投资与创造是建管道。问题在于——没有桶里的水，你拿什么建管道？',
+  '所以正确的顺序是：用工资积累本金 → 用本金获得被动收入 → 用能力创造可复制的产品。跳步的人容易两头空：既没攒下钱，也没创成业。',
+  '《纳瓦尔宝典》给出了更锐利的判断：靠出卖时间赚钱，永远无法致富。但纳瓦尔也承认，绝大多数人必须先在这一阶段站稳——不是为了发财，而是为了获得<b>不上班也能活得下去的底气</b>，然后才有资格谈杠杆。'
+ ],
+ books:['管道的力量','纳瓦尔宝典','从0到1','富爸爸穷爸爸']},
+
+{n:5, tag:'困惑', realm:1,
+ q:'记账到底有没有用？我记了也控制不住。',
+ core:'记账不是为了「控制」，是为了「看见」。控制不住的人，往往还没看清自己到底在买什么。',
+ body:[
+  '记账的目的被普遍误解了。它不是自我惩罚的工具，而是一面镜子。《小狗钱钱》里，吉娅记「成功日记」和支出，不是为了苛责自己，是为了让钱变得可追踪——你无法管理看不见的东西。',
+  '《富有的习惯》研究显示，富人记账的比例远高于普通人。但重点不在记，而在看：他们每月会审视一次支出结构，找出那几笔「花了却没有带来任何满足感」的钱，然后削减它们。',
+  '记了也控制不住，原因通常是把记账当成了「事后记录」而不是「事前决策」。《买这个，不买那个》的方法更有用：付款前给自己一个二十四小时的冷静期，多数冲动会在这个窗口里自然消退。',
+  '还有一个更省力的做法：不要记每一笔，只记「大额」和「重复发生的小额」。前者是决策，后者是习惯。一杯十九元的奶茶，一个月喝二十杯就是三千八百元——这才是记账真正要照出来的东西。'
+ ],
+ books:['小狗钱钱','富有的习惯','买这个，不买那个','金钱心理学']},
+
+{n:6, tag:'困惑', realm:2,
+ q:'该不该接受父母的经济支持？啃老有错吗？',
+ core:'父母的钱可以用，但要分清是「杠杆」还是「麻醉剂」——前者让你起飞，后者让你永远不想飞。',
+ body:[
+  '《富爸爸穷爸爸》对资产与负债的定义可以借来用：任何让你持续产生正向现金流的东西是资产，反之是负债。父母资助你买房，如果它让你省下租金、且你扛得住月供，它接近资产；如果月供压得你喘不过气，它就是负债，哪怕首付是「白给的」。',
+  '《邻家的百万富翁》里有一组耐人寻味的数据：接受父母持续资助的人，长期财富积累反而更差——不是因为钱少，而是因为「有退路」削弱了积累能力。斯坦利把这种现象称作「经济门诊关怀」：持续输血，会让被资助者永远学不会造血。',
+  '《家族财富跨世代》则给出了正向的做法：有传承规划的家族，给下一代的是教育、培训和第一笔启动资金，而不是持续的生活费。区别在于——前者是杠杆，后者是依赖。',
+  '一条可用的原则：<b>接受一次性的、有明确用途的支持，拒绝持续的、无条件的补贴。</b>前者帮你跨过门槛，后者会悄悄改变你的性格。'
+ ],
+ books:['富爸爸穷爸爸','邻家的百万富翁','家族财富跨世代','小狗钱钱']},
+
+{n:7, tag:'困惑', realm:1,
+ q:'该先还债，还是先存钱？',
+ core:'先存一小笔应急金，再用全部火力还债。顺序错了，你会陷进「还债—再借」的循环。',
+ body:[
+  '直觉告诉你「先把债还了」，但《债务自由》给出的顺序相反：先存一笔小应急金（哪怕只有一个月生活费），再集中还债。',
+  '为什么？因为没有任何缓冲时，一次突发的修车、看病、随礼，就会把你重新推回借贷。你不是在还债，你是在还债与借钱之间反复横跳。',
+  '应急金到位后，才是全力还债。方法有两种：《小狗钱钱》主张「雪球法」——先还清金额最小的那一笔，用「还清了」的成就感维持动力；财务上更优的是「雪崩法」——先还利率最高的那一笔。《巴比伦富翁的理财圣经》用的正是后者：先杀掉最贵的钱。',
+  '《富爸爸穷爸爸》还会提醒一件事：还债期间，永远不要停止「先支付给自己」，哪怕只有收入的百分之一。因为如果还完债你一分不剩，你会立刻开始新的借贷。'
+ ],
+ books:['债务自由','小狗钱钱','巴比伦富翁的理财圣经','富爸爸穷爸爸']},
+
+{n:8, tag:'困惑', realm:4,
+ q:'收入太低，该先提升技能还是先省钱？',
+ core:'两者都要，但顺序是：先省钱腾出空间，再把省下的钱和时间投进技能。',
+ body:[
+  '常见答案是「提升收入才是根本，省钱天花板太低」。这话只对一半。',
+  '《富有的习惯》的样本里，白手起家的富人几乎同时做两件事：控制支出 + 持续学习。不是先后，是并行。但为什么先提省钱？因为<b>省钱是立刻能做的，提升技能需要时间</b>，而在技能变现之前，你的生活质量靠省钱撑着。',
+  '《纳瓦尔宝典》给了一个更本质的判断：努力分两种——「可积累的努力」和「重复的努力」。送外卖是重复，学一门稀缺技能是可积累。所以提升技能的关键不是「更累」，是选对方向：这门技能三年后还值钱吗？它能被规模化复制吗？',
+  '《长期制胜》的路线图也印证了：生存 → 发展 → 永续。生存期里，省钱是第一道护城河；进入发展期，技能才是引擎。跳过生存期直接追求发展，往往两头落空。'
+ ],
+ books:['富有的习惯','纳瓦尔宝典','长期制胜','有钱人和你想的不一样']},
+
+/* ---------- 二 · 投资之惑 ---------- */
+{n:9, tag:'误解', realm:3,
+ q:'我完全不懂投资，是不是一辈子别碰最好？',
+ core:'可以不懂——但不能不参与。现代金融恰好为「不懂的人」留了一条大道。',
+ body:[
+  '这句话的前半句是对的，后半句是错的。',
+  '先看对的部分：《聪明的投资者》里，格雷厄姆把投资者分成「防御型」与「进取型」，并明确说——如果不想花时间研究，就做防御型投资者，买一篮子优质资产，然后忘掉它。巴菲特给普通人的建议更直接：定投低成本的宽基指数基金，他甚至在遗嘱里为家人做了同样的安排。',
+  '再看错的部分：完全不参与，意味着你百分之百暴露在通胀与现金贬值之下。这不是安全，是把风险换了个形式——从「波动风险」换成了「购买力风险」。',
+  '《共同基金常识》用几十年数据证明：长期看，扣掉成本后，绝大多数主动基金跑不赢指数；而普通投资者因为频繁买卖，收益还要再打一个折扣。也就是说，不懂的人只要不折腾，就已经站在多数人前面。',
+  '《漫步华尔街》给了一条傻瓜路径：宽基指数 + 定投 + 长期持有 + 低成本。四个词，不需要任何专业能力。'
+ ],
+ books:['聪明的投资者','共同基金常识','漫步华尔街','沃伦·巴菲特致股东信']},
+
+{n:10, tag:'执念', realm:7,
+ q:'为什么我总是买在高点、卖在低点？',
+ core:'不是市场骗了你，是情绪在替你做决定。人类进化出来的直觉，在金融市场里全反了。',
+ body:[
+  '《金钱行为学》与《金錢心理學》都在反复证明同一件事：人不是理性的经济人，而是情绪的动物。你买在高点，是因为上涨带来的「别人都在赚」的焦虑推着你入场；你卖在低点，是因为下跌带来的痛感逼着你离场。这两个动作都是本能——但在市场里，本能恰好是亏钱的方式。',
+  '摩根·豪泽尔在《金钱心理学》里有一个著名判断：投资的成功不是关于知识，而是关于行为。一个没上过金融课的普通人，只要做到「跌了不慌、涨了不贪、坚持二十年」，收益会超过绝大多数专业人士。',
+  '霍华德·马克斯在《投资最重要的事》里描绘了「钟摆」：市场情绪永远在贪婪与恐惧之间摆动，而它停留在中间的时间极短。这意味着，大多数人的买卖决策，都发生在钟摆的两端——最不该买卖的时刻。',
+  '两千年前的白圭就有对治之法，八个字：「人弃我取，人取我与。」换算成现代语言：别人恐慌抛售时分批买，别人蜂拥入场时分批卖。'
+ ],
+ books:['金钱行为学','金钱心理学','投资最重要的事','史记·货殖列传']},
+
+{n:11, tag:'执念', realm:6,
+ q:'遇到千载难逢的机会，该不该押上全部？',
+ core:'真正的机会，不需要你押上全部；需要你押上全部的，多半不是机会，是赌局。',
+ body:[
+  '「人生能有几回搏」这句话，在赌场门口和饭局上被引用得最多。但《证券分析》与《安全边际》给出了相反的训诫：投资的第一原则是保住本金，第二原则是不要忘记第一条。',
+  '塞思·卡拉曼在《安全边际》里写得很清楚：投资的核心不是「能赚多少」，而是「买得是否足够便宜」——便宜到即使判断错了，也不会伤及根本。他执掌资金几十年，靠的不是押注，是每次只下必赢的注。',
+  '《穷查理宝典》里的观点同样锋利：如果一个机会真的足够好，你不需要下重注，它自然会给你丰厚回报；如果你必须下重注才能赚到钱，说明这个标的的赔率根本不够好。',
+  '杠杆是最危险的形式。《滚雪球》里记录过巴菲特的早年教训：年轻时用杠杆买入，股价下跌，那种恐惧让他终身难忘。此后他给自己定下一条铁律——永远不用保证金交易。',
+  '一个简单的检验：把「押上全部」换算成具体数字——如果这笔钱明天归零，房租、吃饭、家人的生活会不会受影响？会，就不投。'
+ ],
+ books:['证券分析','安全边际','穷查理宝典','滚雪球']},
+
+{n:12, tag:'焦虑', realm:5,
+ q:'市场暴跌，我该清仓保命吗？',
+ core:'在暴跌中清仓，是把「账面浮亏」变成「真实亏损」的唯一方式。',
+ body:[
+  '先承认一件事：下跌是市场的常态。过去一百年，美股大约每十年就会出现一次 20% 以上的下跌，而每一次事后回看，都是长期投资者最好的买入窗口。这不是乐观主义，是《漫步华尔街》里的长期数据。',
+  '《投资最重要的事》的核心判断是：风险在上涨中积累，在下跌中释放。也就是说，暴跌时风险其实在减少——但恰恰此刻，人的感觉是风险最大。马克斯的应对方式是提前准备：留一部分现金，专门等这种时刻。',
+  '马克斯还有一句提醒常被引用：承认未来不可预测，是投资中最重要的事。既然不可预测，「清仓保命」这个动作就建立在一个错误前提上——你默认之后还会跌。而历史数据显示，最大的单日涨幅，往往就紧跟在最大的单日跌幅之后。',
+  '计然的策略穿越两千年依旧锋利：「旱则资舟，水则资车。」天旱时买船，洪水时买车——所有人恐慌时你在准备，所有人狂欢时你在收获。'
+ ],
+ books:['投资最重要的事','漫步华尔街','计然书','史记·货殖列传']},
+
+{n:13, tag:'焦虑', realm:5,
+ q:'定投亏了两年，还要继续吗？',
+ core:'定投的敌人从来不是下跌，是中断。跌了两年，恰恰是你积累份额最多的两年。',
+ body:[
+  '先算一笔账：同样的钱，在净值低的时候买到的份额更多。如果市场在你定投的头两年下跌，你其实是用更便宜的价格买了更多份额——这在《漫步华尔街》里被称为「美元成本平均法」的最大优势。',
+  '《投资最重要的事》讲过一个反直觉的事实：下跌不是风险本身，它只是风险的显现。真正的风险是「你在错误的时间被迫卖出」。而定投本质上在对抗这件事——它让你在下跌中不缺席，在上涨时已有仓位。',
+  '《金钱心理学》有一句话值得抄下来：投资中最重要的能力，是<b>熬过一段毫无回报的时期</b>。豪泽尔指出，复利曲线在前期几乎是平的，绝大多数收益发生在最后几年。投资者放弃，往往就发生在「平的那一截」。',
+  '但有一个前提必须检查：如果下跌的不是市场，而是你买的那个标的基本面坏了（行业消失、公司造假、产品被淘汰），那就不是熬的问题，是认错的问题。区分「价格波动」与「价值毁灭」，是这一关的核心。'
+ ],
+ books:['漫步华尔街','投资最重要的事','金钱心理学','共同基金常识']},
+
+{n:14, tag:'困惑', realm:5,
+ q:'房子还是不是最好的投资？',
+ core:'房子首先是居住，其次才是资产。把这两件事混在一起，是大多数房产悲剧的起点。',
+ body:[
+  '《富爸爸穷爸爸》有一句被引用最多、也最容易被误读的话：「自住房不是资产。」清崎的逻辑是：资产带来现金流入，而自住房每个月在带走你的钱——月供、物业、维修。从现金流角度，它确实更像负债。',
+  '但这不能推导出「不要买房」。《邻家的百万富翁》的样本里，很多富人的第一笔财富就是房产——他们买的是能产生租金的、或远低于市价的房子，而不是「月供占收入一半的梦想之家」。',
+  '关键在于杠杆与流动性：房产通常用高杠杆买入，这同时放大收益与风险。《证券分析》的安全边际原则同样适用——如果一套房的租金回报覆盖不了贷款利息，且你依赖房价上涨来回本，那你买的不是资产，是一个押注房价的期权。',
+  '更诚实的问题是：你需要它住吗？如果答案是肯定的，那就是一笔消费决策，用「住了多少年、省了多少租」来衡量，别用投资的标准骗自己。'
+ ],
+ books:['富爸爸穷爸爸','邻家的百万富翁','证券分析','巴比伦富翁的理财圣经']},
+
+{n:15, tag:'误解', realm:6,
+ q:'该不该跟着大 V 或专家买？',
+ core:'可以听他们的逻辑，但永远不要抄他们的答案——因为你不知道他们会什么时候改答案。',
+ body:[
+  '《漫步华尔街》里有一个残酷的结论：没有证据表明专业投资者能持续跑赢市场，扣掉费用之后更是如此。麦基尔甚至做过一个著名实验：让猴子随机扔飞镖选股，成绩不输给专业人士。',
+  '更关键的是信息不对称：《聪明的投资者》提醒，任何公开的建议，你看到的时候，价格往往已经反映了它。真正的价值在于「别人还没发现的便宜」，而不是「大家都在说的机会」。',
+  '《金钱心理学》点出了更深的陷阱：人们跟随专家，往往不是因为专家对，而是因为「跟着别人一起做错，比自己单独做错，心理上好受一些」。这是责任分散，不是投资逻辑。',
+  '那么该怎么听？《穷查理宝典》的答案是：听他的<b>推理过程</b>，不听他的<b>结论</b>。如果他的理由你自己复述不出来，说明你并不理解这笔投资——不理解的东西，跌的时候你一定拿不住。'
+ ],
+ books:['漫步华尔街','聪明的投资者','金钱心理学','穷查理宝典']},
+
+{n:16, tag:'执念', realm:7,
+ q:'热门板块涨疯了，我要不要追？',
+ core:'追热点的本质，是用别人的情绪替自己做决策。你赚的不是认知的钱，是运气的钱——而运气会还回去。',
+ body:[
+  '每一个被爆炒的板块，事后都有完整的逻辑；但事前，你看到的只是「涨了」。《史记·货殖列传》里白圭的方法恰恰相反：「人弃我取，人取我与」——在别人不要的时候买，在别人抢的时候给。',
+  '《投资最重要的事》的钟摆理论在这里最锋利：资产的吸引力越高，未来的回报预期越低；价格越高，安全边际越小。马克斯的判断是——热门往往意味着「好公司」，但很少意味着「好投资」。这两者的区别，是投资世界里最贵的一课。',
+  '《金钱心理学》讲过一个真实教训：很多人最大的亏损不是来自买错，而是来自「买对了却在最热的时候重仓」。豪泽尔提醒：在泡沫里，最危险的不是参与，是参与的比例。',
+  '一条可以立即用的规则：如果这笔钱属于你的长期资产，就不要用它去追热点；如果你真想参与，用一小笔「亏了也不影响生活」的钱，并提前定好退出条件。热度会散，纪律不会。'
+ ],
+ books:['史记·货殖列传','投资最重要的事','金钱心理学','国富论']},
+
+{n:17, tag:'困惑', realm:3,
+ q:'一笔闲钱，该一次性投入还是分批？',
+ core:'扛得住波动，一次性投入的期望更高；会被波动吓跑，分批才是对的——因为后者才是能执行下去的那个。',
+ body:[
+  '这个问题的答案取决于你的性格，而不只是数学。',
+  '先说数学：《漫步华尔街》引用的长期数据显示，市场大部分时间是上涨的，所以「一次性投入」在统计上胜出的概率约三分之二。因为钱越早进场，享受复利的时间越长。',
+  '再说心理：《金钱心理学》反复强调，投资计划的优劣，最终取决于你能不能坚持它。如果一次性投入后遇到 20% 回撤，你会睡不着、会想割肉——那么这个计划的期望收益再高也没有意义，因为它执行不下去。',
+  '《聪明的投资者》给防御型投资者的方案很简单：定期定额 + 股债平衡。它牺牲了一部分期望收益，换来的是「无论涨跌都有对策」的稳定。',
+  '折中的做法：把闲钱分成六到十二份，每月投一份。这个方案在数学上略逊于一次性投入，但在「能不能坚持」这一项上大幅领先——而后者才是决定最终收益的那一项。'
+ ],
+ books:['漫步华尔街','金钱心理学','聪明的投资者','共同基金常识']},
+
+/* ---------- 三 · 创造之惑 ---------- */
+{n:18, tag:'愿望', realm:4,
+ q:'只有一份死工资，怎么多一条收入？',
+ core:'第二条收入不是「多打一份工」，而是把业余时间变成可复用的资产。',
+ body:[
+  '大多数人对「多一条收入」的想象是下班后送外卖、开网约车。这确实是收入，但它是「第二份工资」——而工资的天花板在时间上。一天只有二十四小时，你再努力也只能多卖一次时间。',
+  '《管道的力量》的核心比喻值得再说一遍：提桶，还是建管道。第二条收入的正确形态是后者——写一篇能被反复阅读的文章、做一门能被反复购买的课、造一个能被反复使用的小工具、建立一笔能持续分红的投资。',
+  '《内在创业家》给了不辞职的路径：围绕你的生活方式构建事业。先以最小成本验证需求（哪怕只卖出一件产品），再决定投入多少。创业不一定是辞职，很多时候是「先做着试试」。',
+  '《纳瓦尔宝典》说得最直接：现代社会最伟大的两种杠杆是「代码」与「媒体」——它们复制你的劳动，边际成本近乎为零。一个人写下的软件可以服务一百万人，一个人写下的文章可以在你睡觉时依然被阅读。'
+ ],
+ books:['管道的力量','内在创业家','纳瓦尔宝典','从0到1赚到第一桶金']},
+
+{n:19, tag:'误解', realm:4,
+ q:'副业是不是都在割韭菜？',
+ core:'割韭菜的不是「副业」，是「承诺你快速致富」的人。分辨只需一问：它卖的是技能，还是卖的是「入门资格」？',
+ body:[
+  '《富有的习惯》里有一个观察：白手起家的富人几乎都有多重收入来源，而这些来源往往是长期积累的技能变现——写作、教学、咨询、手艺、租金——不是一夜兴起的风口。',
+  '判断标准可以很简单：<b>如果一件事的收入主要来自「发展下线」，而每个人都要付费才能加入，那它卖的是位置，不是价值。</b>《明智创富指南》反复强调的正是这一点：财富来自你为别人创造的价值，不来自你从别人那里收的入场费。',
+  '真正的副业有三个特征：一，有可验证的技能门槛；二，收入与投入的时长或产出质量正相关；三，即使不赚钱，也能让你变强。写代码、做设计、做教练、写内容——初期收入可能很低，但能力长在自己身上。',
+  '《创业创富》里二十八位创业者的经历几乎都印证了这一点：他们不是从「暴富的副业」起步，是从一门手艺、一个被反复验证的小需求起步。'
+ ],
+ books:['富有的习惯','明智创富指南','创业创富','管道的力量']},
+
+{n:20, tag:'困惑', realm:4,
+ q:'该不该辞职去创业？',
+ core:'先别问「该不该辞职」，先问「我有没有一个非做不可的东西」。',
+ body:[
+  '《从0到1》里，彼得·蒂尔给创业的定义是：从 0 到 1，创造新的东西。这个定义本身就是筛子——如果你打算做的是「比现有的更好、更便宜」，那是从 1 到 n，竞争者无限多；如果你有一个别人没解决的问题，且有独特的方式解决它，那才叫创业。',
+  '《长期制胜》的路线图更现实：从生存，到发展，再到永续。顺序提示得很清楚——先有收入，再谈规模，最后谈理想。跳过生存期直接眺望永续的人，往往倒在第三个月。',
+  '《创业创富》里二十八位创业者的真实路径给了答案：他们绝大多数不是「先辞职再想做什么」，而是「在上班时就把这件事做起来了，做到收入超过工资，才辞职」。这叫渐进式创业，也是《内在创业家》的主张——围绕你的生活构建事业，而不是为了事业毁掉生活。',
+  '还有一个现实约束：创业失败的概率很高。所以问题不只是「能不能成功」，还有「失败之后你能不能活得下去」。这一点上，创业前储备的六个月应急金，就是你敢冒险的底气。'
+ ],
+ books:['从0到1','长期制胜','创业创富','内在创业家']},
+
+{n:21, tag:'困惑', realm:4,
+ q:'为什么我这么努力，钱还是不够？',
+ core:'因为努力的方向决定了努力的价格。努力是必要条件，却不是报酬的定价依据——稀缺才是。',
+ body:[
+  '《国富论》里那只看不见的手，本质是一套价值交换系统：没人因为你辛苦就付你钱，他们只为你解决了问题而付钱。你拼命加班三个月，如果把问题解决了，就有报酬；如果只是把工时填满了，那在市场里是没有价格的。',
+  '《纳瓦尔宝典》里有一句略扎人、但很准确的话：不要靠出卖时间赚钱，因为你永远无法通过这种方式致富——时间是有限的、不可复制的，市场对时间的估值有天花板。真正拉开收入差距的是杠杆：资本、人力、代码与媒体。同一份努力，有没有杠杆，收入天差地别。',
+  '《有钱人和你想的不一样》提出了一条标准：你要么在「收入−支出」的系统里努力，要么在「资产−收益」的系统里努力。前者的天花板是你的时间，后者的天花板是你的规模。一直不宽裕，往往不是不够努力，而是在错误的系统里努力。',
+  '给自己的工作做一次「杠杆盘点」：你产出的东西能否被复用？你的收入是否只和工时挂钩？你能不能解决更难的问题？这三个问题，比「再努力一点」值钱得多。'
+ ],
+ books:['国富论','纳瓦尔宝典','有钱人和你想的不一样','从0到1']},
+
+{n:22, tag:'困惑', realm:4,
+ q:'该不该跟人合伙做生意？',
+ core:'合伙可以，但必须先把「散伙怎么分」写在前面。谈钱不伤感情，不谈才伤。',
+ body:[
+  '《客商一览醒迷》这本明代商书里，对合伙讲得极细致：出资、出力、分红、亏损承担，都要「先小人后君子」。古人深知，生意失败往往不是败在经营，而是败在分账。',
+  '《创业创富》里二十八位创业者的经历中，合伙人矛盾是最高频的失败原因之一，而且几乎都源于同一个漏洞——开始时碍于情面，没有说清权责与退出机制。',
+  '《明智创富指南》给的原则是：合伙的价值在于能力互补，不在于分摊风险。如果你们做的是同一件事、能力重叠，那合伙只是把风险复制了一份，还多了一个扯皮的对象。',
+  '三条底线建议：一，股权与投入（资金、时间、资源）挂钩，并设成熟期；二，明确决策机制——谁有一票否决权；三，提前写好退出与回购条款。第三点最难开口，也最重要。'
+ ],
+ books:['客商一览醒迷','创业创富','明智创富指南','生意世事初阶']},
+
+{n:23, tag:'焦虑', realm:4,
+ q:'我的技能不值钱，学什么才有前途？',
+ core:'不要问「什么赚钱」，要问「什么会越来越值钱」。答案是：能被杠杆放大、且难以被替代的技能。',
+ body:[
+  '《纳瓦尔宝典》给了最清晰的判据：寻找「有杠杆的」和「有判断力的」技能。杠杆指代码、媒体、资本、人力；判断力指那些需要长期积累、无法速成的判断能力。',
+  '反过来说，最容易被替代的是「纯执行型」技能——它们可被标准化、可外包、可被机器替代。这不是说执行不重要，而是执行最好作为你进入一个领域的入口，不是终点。',
+  '《长期制胜》的路线图提示：从生存到发展，关键是积累<b>可迁移的能力</b>——沟通、销售、写作、项目管理、对某个行业的深度理解。这些能力不会因为你换工作而作废。',
+  '还有一个判据来自《国富论》：斯密的分工理论说明，越细分的市场，稀缺性越强。「会写代码」不稀缺，「懂某个具体行业且会写代码」就稀缺。技能的复利，来自组合，不来自单一。'
+ ],
+ books:['纳瓦尔宝典','长期制胜','国富论','明智创富指南']},
+
+{n:24, tag:'抉择', realm:8,
+ q:'做喜欢的事，还是做赚得到钱的事？',
+ core:'这不是二选一。真正的问题是你有没有能力，把喜欢的事做到「有人愿意付钱」的程度。',
+ body:[
+  '《纳瓦尔宝典》的主张很明确：去找那些「对你像玩耍、对别人像工作」的事。因为只有在这类事情上，你才能长期投入而不觉得消耗，而长期投入是任何领域胜过他人的前提。',
+  '但纳瓦尔也补了一句现实的话：先把生存问题解决，再谈理想。顺序错了，热爱会在账单面前变形。',
+  '《内在创业家》给了更温和的路径：围绕你的生活方式构建事业。不必一开始就把爱好变成主业——先让主业养活你，用业余时间把爱好做成能验证需求的产品，等它的收入超过某个阈值，再切换。',
+  '《最优解人生》补上了时间的视角：人生是有窗口的，二十岁的热情和五十岁的热情，成本与收益完全不同。所以这个问题的答案会随时间变化——年轻时值得赌一次，中年时要算清风险。'
+ ],
+ books:['纳瓦尔宝典','内在创业家','最优解人生','更富足的活法']},
+
+{n:25, tag:'愿望', realm:4,
+ q:'第一桶金到底怎么来？',
+ core:'第一桶金几乎从来不是「赚」来的，而是「省出来 + 熬出来 + 借势而来」三者叠加。',
+ body:[
+  '《白手起家：如何获取第一桶金》的核心结论并不浪漫：绝大多数第一桶金来自长时间的储蓄与积累，而不是一次暴富。书中反复强调，「以小博大」的前提是——你手上得先有那个「小」。',
+  '《从0到1赚到第一桶金》给的框架更系统：思维 → 行动 → 可持续增长的财富系统。第一步不是找项目，是建立「能留出钱」的现金流结构。',
+  '《管道的力量》提醒了另一条路径：第一桶金也可以来自「把一份劳动卖很多次」。写一本书、做一门课、开发一个小工具——它们的共同点是前期一次性投入，之后边际成本极低。',
+  '而《史记·货殖列传》给出的最古老答案，今天依然有效：范蠡、白圭这些人发家，靠的是「看见别人没看见的需求」加上「在周期底部布局」。所谓第一桶金，本质是<b>认知差与周期差的变现</b>。',
+  '最实在的建议：先把收入的 20% 机械地存下来，同时用业余时间去试一件能被复制的事。三年后，你会拥有真正的第一桶金——哪怕它的数字不大。'
+ ],
+ books:['白手起家：如何获取第一桶金','从0到1赚到第一桶金','管道的力量','史记·货殖列传']},
+
+/* ---------- 四 · 欲望之惑 ---------- */
+{n:26, tag:'执念', realm:8,
+ q:'省钱省到苦哈哈，人生还有什么意思？',
+ core:'这句话的前提就是错的。真正被剥夺的不是享受，是被算法制造出来的消费。',
+ body:[
+  '先说清楚：这一百本书里，没有任何一本主张压抑欲望。《最优解人生》的核心观点恰恰相反——钱是用来体验人生的，死前花光才是最优解。作者批评的正是「无限节俭、拒绝享受」的那一类人：他们把数字堆积起来，却在能使用的年纪失去了体验的能力。',
+  '关键在于区分两种支出。《金钱心理学》指出，人们花掉的大多数钱，买的是「别人眼里的自己」——新款手机、名牌包、升级的饭局，是欲望被制造出来的结果，不是需求被满足的结果。《有闲阶级论》一个世纪前就解剖过这种「炫耀性消费」：它的本质是身份焦虑，付钱是为了让旁观者知道你付得起。',
+  '而真正的享受——一次远行、一顿认真做的饭、一段不被打扰的时间、一个能坚持的爱好——往往并不贵。《买这个，不买那个》给的线索也很有用：把支出分成「能留下长期记忆的」与「转瞬即逝的」两类，前者值得花，后者要打了折再看。',
+  '所以戒掉的不是享受，是表演。真正省下来的，是「为了被看见而付的钱」。'
+ ],
+ books:['最优解人生','金钱心理学','有闲阶级论','买这个，不买那个']},
+
+{n:27, tag:'执念', realm:7,
+ q:'为什么看到别人过得比我好，我就焦虑？',
+ core:'因为你正在用别人的计分板，给自己的账户计分。',
+ body:[
+  '《金钱心理学》里有一篇被反复引用的文章，核心观点是：人天生会做社会比较，而社交媒体把这种比较放大了一万倍。你看到的不是别人的真实生活，是被精心挑选的高光片段——而你拿它对比的，是自己的全部，包括通勤、加班和失眠。',
+  '一百多年前，《有闲阶级论》就看透了这套机制：消费的目的很多时候不是使用，而是展示。展示需要观众，观众越多，成本越高。社交媒体的出现，把观众变成了无限。',
+  '《更富有、更睿智、更快乐》采访了多位顶级投资者，他们几乎有一个共同点：<b>不与他人比较</b>。他们判断自己的标准是「我有没有做到我该做的」，而不是「我做得比隔壁老王好吗」。这个转向看似简单，却是财务成熟的分水岭。',
+  '《金钱行为学》给的解法是心理层面的：你真正需要的是安全感、自主权和被需要，而这三样里，没有一样能通过攀比得到。'
+ ],
+ books:['金钱心理学','有闲阶级论','更富有、更睿智、更快乐','金钱行为学']},
+
+{n:28, tag:'误解', realm:2,
+ q:'通胀这么高，存钱还有什么意义？',
+ core:'通胀吃掉的是「现金的购买力」，存钱给你的是「选择的权利」。两者作用不同，不可相抵。',
+ body:[
+  '先承认事实：单纯持有现金，长期确实是亏的。按 3% 通胀率算，十万元现金十年后的购买力只剩七万四。所以「只存现金」当然不是策略。',
+  '但存钱的意义从来不是保值，而是另外两件事。第一是<b>抗风险</b>：《巴比伦富翁的理财圣经》的第一条法则就是留足应急金。六个月生活费躺在账户里，作用是让你在失业、生病、家庭变故时不至于卖房、借高利贷、或接受一份伤害长期发展的烂工作。这笔钱的收益率是负的，但它的功能是保护其他所有资产不被强制卖出。',
+  '第二是<b>保持心态</b>。《金钱心理学》建议账户里始终留一笔「即使全亏也不影响生活」之外的缓冲，它让你在市场剧烈波动时不慌——而「不慌」本身，就是资产配置里最重要的隐形收益。很多人亏钱不是亏在标的上，是亏在被迫卖出。',
+  '至于对抗通胀，靠的不是「把现金都投出去」，而是资产的分层：应急金放货币基金或短期存款，长期资金放权益类资产。前者求稳，后者求涨，分工明确。'
+ ],
+ books:['巴比伦富翁的理财圣经','金钱心理学','共同基金常识','漫步华尔街']},
+
+{n:29, tag:'执念', realm:7,
+ q:'我怎么才能不靠消费证明自己？',
+ core:'停止用消费证明自己的唯一办法，是找到一件不需要花钱、也能证明你价值的事。',
+ body:[
+  '《有钱人和你想的不一样》里，「财富蓝图」理论指出：每个人的金钱观在童年就大致成型，而消费行为多半在满足一个深层需求——被认可、被重视、被接纳。刷爆信用卡的人，想买的往往不是那件东西，是那件东西换来的目光。',
+  '明代的商书《客商一览醒迷》把「炫耀」列为商人最先要戒的毛病。它不只是伦理训诫，更是商业智慧：炫耀会招来觊觎，会让合伙人心生芥蒂，会扭曲一个人对现实的判断。对一个需要长久的生意人来说，低调是防守，也是效率。',
+  '《金钱的灵魂》给了一个更现代的角度：人真正渴望的是「被看见」，而花钱只是表达这种渴望的一种方式。找到其他被看见的方式——做好一件事、帮到一个具体的人、创造一份作品——消费的冲动就会显著下降。',
+  '《纳瓦尔宝典》里有一句话可以当作结语：声誉是长期资产的复利，消费是短期的消耗。当你有了一件能持续证明你的东西，就不需要再买一件东西来证明自己。'
+ ],
+ books:['有钱人和你想的不一样','客商一览醒迷','金钱的灵魂','纳瓦尔宝典']},
+
+{n:30, tag:'执念', realm:6,
+ q:'该不该借钱去投资或买房？',
+ core:'借钱买「会贬值的东西」是灾难；借钱买「能产生足够现金流的东西」，是一门技术。',
+ body:[
+  '《富爸爸穷爸爸》其实并不反对杠杆——清崎本人大量使用房贷。他反对的是「用负债买负债」：借钱消费、借钱买车、借钱去追涨。',
+  '判断的硬标准来自《证券分析》的安全边际原则：借来的钱，其年成本（利息）必须明显低于它产生的年回报或节省的年支出。如果租金回报率 2%，而贷款利率 5%，那这套房每个月在吃掉你的钱——这时候杠杆不是加速器，是绞索。',
+  '《滚雪球》里巴菲特的铁律值得记住：永远不用保证金买入股票。原因不是收益不好，而是<b>杠杆会剥夺你「等待」的能力</b>——市场短暂下跌时你会被强制平仓，而等待恰恰是投资中最值钱的行为。',
+  '《巴比伦富翁的理财圣经》里最古老的一条戒律：不要借你还不起的钱。检验方法很简单——如果收入中断六个月，你还能不能按时还款？'
+ ],
+ books:['富爸爸穷爸爸','证券分析','滚雪球','巴比伦富翁的理财圣经']},
+
+{n:31, tag:'误解', realm:1,
+ q:'超前消费到底有多危险？',
+ core:'超前消费的危险不在于「利息高」，而在于它让你提前住进一种你还没赚到的生活。',
+ body:[
+  '花呗、信用卡、消费贷把「想要」和「能买」之间的延迟压缩到了零。而《金钱心理学》指出，人类对即时满足的偏好，在面对这种工具时会彻底失控——你不是在花钱，是在预支未来的自己。',
+  '真正的代价不是利息，是<b>选择的丧失</b>。《债务自由》里反复强调：负债最可怕的地方是它会锁死未来的选项——你不敢辞职、不敢学习、不敢拒绝一份伤害自己的工作，因为你每个月必须还钱。',
+  '《富爸爸穷爸爸》的框架也解释了这一点：负债把你从「资产端」推向「支出端」，你越努力工作，越是在为过去的消费买单。',
+  '一个来自《小狗钱钱》的、简单到近乎幼稚的规则：在买任何非必需品之前，问一句「这笔钱如果拿去投资，三年后会变成多少？」——把未来的价格贴到当下的价签旁边，冲动会立刻降温。'
+ ],
+ books:['金钱心理学','债务自由','富爸爸穷爸爸','小狗钱钱']},
+
+{n:32, tag:'困惑', realm:7,
+ q:'为什么有钱了反而更焦虑？',
+ core:'因为你把「有钱」当成了终点，而它其实只是一个新的起点——新的比较对象、新的责任、新的恐惧。',
+ body:[
+  '《金钱心理学》里有一章专门讲这件事：人的欲望会随着收入同步膨胀，这叫「享乐适应」。你赚到十万时想象着三十万就满足了，等真到了三十万，参照系已经变成一百万。收入增长的曲线，永远追不上欲望的曲线。',
+  '《有闲阶级论》在十九世纪就看透了：随着财富增加，人们的消费从「满足需要」转向「展示地位」，而地位竞争是零和游戏——你永远赢不了，因为总有人在更高的位置。',
+  '《更富有、更睿智、更快乐》里，那些真正快乐的投资者有一个共同习惯：<b>他们给自己设定了明确的「够」</b>。威廉·格林发现，不设上限的人赚得越多越怕失去，而这种恐惧会侵蚀掉财富本该带来的自由。',
+  '《金钱的灵魂》给出的解法是重新定义财富的功能：钱的意义不在于数字，在于它让你能做什么。当你把注意力从「我有多少」转向「我用它做了什么」，焦虑就有了出口。'
+ ],
+ books:['金钱心理学','有闲阶级论','更富有、更睿智、更快乐','金钱的灵魂']},
+
+{n:33, tag:'困惑', realm:6,
+ q:'保险到底该不该买？',
+ core:'保险是防守，不是投资。买它，是为了让「万一」不摧毁你所有的「一万」。',
+ body:[
+  '先划清界限：保障型保险和理财型保险是两回事。《共同基金常识》里伯格反复强调的投资原则——低成本、分散、长期——放到保险上，就是「用最少的钱买到最大的保障」，而不是「既保障又返还」。',
+  '为什么需要它？《巴比伦富翁的理财圣经》的第一条法则是「保护你的本金」。对家庭来说，最大的本金风险不是市场波动，而是收入中断——重疾、意外、身故。一次这样的事件，足以让一个中产家庭十年的积累归零。',
+  '《钱！七步创造终身收入》给的顺序很实用：先配齐保障（医疗、重疾、意外、定期寿险），再谈投资。因为投资计划的前提是你活得下去、还得起、不会被迫卖出。',
+  '一条避免踩坑的原则：优先买<b>纯保障、低保费的消费型产品</b>，把省下的钱拿去投资。返还型、分红型产品的问题在于——它把两件事混在一起，结果两件都做得不够好。'
+ ],
+ books:['共同基金常识','巴比伦富翁的理财圣经','钱！七步创造终身收入','小狗钱钱']},
+
+/* ---------- 五 · 关系之惑 ---------- */
+{n:34, tag:'困惑', realm:7,
+ q:'亲戚朋友来借钱，借还是不借？',
+ core:'先决定这笔钱你「送不送得起」，再决定借不借。送得起就当送，送不起就诚实拒绝。',
+ body:[
+  '所有关于借钱的经验都指向同一条原则：<b>只借你「送得起」的金额</b>。如果这笔钱还不上你会心疼、会怨恨、会伤感情，那就说明它超出了你的承受线。',
+  '《巴比伦富翁的理财圣经》里有一条很硬的戒律：借钱给别人之前，先确认对方的偿还能力与偿还意愿——两者缺一，这笔钱就是送出去的。而送出去的钱，就不要再记账。',
+  '《客商一览醒迷》对人情与金钱的看法很通透：古人主张「财上分明」。不是小气，而是糊涂账最终一定会变成怨气。清晰的约定，反而是关系的保护。',
+  '拒绝的方式也有讲究：不要说「我也没钱」（容易被拆穿），要说「这笔钱我留作应急，不能动」。前者让人觉得你小气，后者让人理解你的边界。'
+ ],
+ books:['巴比伦富翁的理财圣经','客商一览醒迷','金钱心理学','债务自由']},
+
+{n:35, tag:'困惑', realm:9,
+ q:'该不该把工资交给父母或另一半管？',
+ core:'交出去的可以是「执行」，不能交出去的是「知情」。家里最危险的状态，是有一个人完全不知道钱在哪。',
+ body:[
+  '《家族财富管理》里反复出现的一个观点：家庭财富的第一条原则，是<b>双方都知情</b>。问题从来不是谁管钱，而是家里至少要有两个人知道资产在哪、负债多少、账户与密码在哪里。',
+  '《传承》里采访过大量家族，发现那些能跨代延续的，都有一个共同做法：定期开家庭财务会议，让所有成年成员了解全貌。这个做法的目的不是监督，是避免「一个人出事，全家陷入混乱」。',
+  '但如果「交出去」意味着你彻底不问、不管、不知道，风险极大。《财富心理学》提到，很多人的财务焦虑正来自对自己财务状况的无知——不知道，比知道糟糕的数字更让人不安。',
+  '可行的分工：一个人负责执行（记账、缴费、定投），两个人共同负责决策（大额支出、投资方向）。执行可以外包，决策不能。'
+ ],
+ books:['家族财富管理','传承','财富心理学','私人财富管理与传承']},
+
+{n:36, tag:'误解', realm:9,
+ q:'婚姻里该不该谈钱？谈钱伤感情吗？',
+ core:'不谈钱才伤感情。财务问题从来不是「钱的问题」，而是「没谈清楚的问题」。',
+ body:[
+  '《财富心理学》指出，夫妻间的金钱冲突，很少是因为数字，多半是因为「金钱脚本」不同——一方来自节俭家庭，觉得花钱是罪；一方来自宽松家庭，觉得花钱是爱。这两种脚本不摆到桌面上，就会在同一个问题上反复吵架。',
+  '《有钱人和你想的不一样》把这种差异称作「财富蓝图」的冲突。哈维·艾克的建议是：把各自的金钱观讲出来，然后共同制定一个新的、属于这个家庭的蓝图——不是谁说服谁，是重新约定。',
+  '《家族财富跨世代》提供了可执行的方法：建立家庭财务规则——多少比例储蓄、多少用于投资、多少可以自由支配、多少额度以上必须共同商议。规则越具体，冲突越少。',
+  '谈的时间点也很关键：不要在争吵时谈。约定一个每月一次的「财务时间」，把它变成例行公事，而不是危机处理。'
+ ],
+ books:['财富心理学','有钱人和你想的不一样','家族财富跨世代','金钱的灵魂']},
+
+{n:37, tag:'愿望', realm:9,
+ q:'该不该给孩子零花钱？怎么培养财商？',
+ core:'给，但要给得有规则。财商不是教出来的，是在「有限的钱 + 真实的后果」里练出来的。',
+ body:[
+  '《小狗钱钱》本身就是一本写给孩子的财商书，它的核心方法不是讲道理，而是让孩子真实地管理一笔钱——分成「储蓄」「梦想」「日常」三个账户，并承担自己选择的后果。',
+  '《富爸爸穷爸爸》里，清崎的「穷爸爸」（高学历的父亲）从不和孩子谈钱，而「富爸爸」让他在店里打工、让他体验「没钱付账」的压力。差别不在钱的多少，在有没有真实的决策与后果。',
+  '《邻家的百万富翁》的观察值得注意：白手起家的富人，绝大多数在童年就有「被要求自己承担一部分开销」的经历。这培养了他们对钱的掌控感，而不是依赖感。',
+  '《传承》里那些跨代家族的做法更系统：给零花钱，但要求记简单的账；让孩子参与家庭的慈善决定；在成年之前逐步把财务责任交出去。目标是——<b>让他们在拿到真正的钱之前，已经犯过所有便宜的错误。</b>'
+ ],
+ books:['小狗钱钱','富爸爸穷爸爸','邻家的百万富翁','传承']},
+
+{n:38, tag:'困惑', realm:9,
+ q:'我该不该资助兄弟姐妹？',
+ core:'可以帮，但要帮「能力」，不要帮「窟窿」。持续填坑式的资助，会同时毁掉两个人。',
+ body:[
+  '《邻家的百万富翁》把这种持续资助称为「经济门诊关怀」，并给出了一组耐人寻味的数据：接受父母持续资助越多的人，自己积累的财富反而越少。因为它削弱的不是钱，是能力。',
+  '《家族财富跨世代》对「帮」做了一个重要区分：帮「机会」和帮「后果」。资助他学一门技能、支持他一次转型、借他一笔有还款计划的启动金——这是帮机会；替他还赌债、替他填每个月的生活缺口——这是帮后果。前者有终点，后者没有。',
+  '《老钱》的视角更长远：真正能延续的家族，看重的是「自立」这条家规，而不是「互助」这个美德。听起来冷酷，但历史证明，无条件的互助会制造依赖性，而依赖性会在两代之内耗尽财富。',
+  '一条可用的原则：<b>单次、有额度、有目的、有期限。</b>并且在帮之前先问一句——如果我不帮，他会怎样？如果答案是「他会自己想办法」，那就先别帮。'
+ ],
+ books:['邻家的百万富翁','家族财富跨世代','老钱','家族财富管理']},
+
+{n:39, tag:'困惑', realm:7,
+ q:'别人欠我的钱要不回来，怎么办？',
+ core:'先把「要回钱」和「维持关系」分开排序——你只能优先一个，不能两个都要。',
+ body:[
+  '《巴比伦富翁的理财圣经》里，古巴比伦的债主有一条铁律：借出之前，先确认对方的偿还能力与抵押。这本书的智慧在于——它把重点放在<b>事前</b>，而不是<b>事后</b>。因为事后追讨，成本极高且成功率极低。',
+  '《客商一览醒迷》对追债的态度很务实：先礼后兵，先私下后公开，并留好凭证。古人做生意极重「字据」，因为再好的关系，也抵不过一次记忆的分歧。',
+  '如果钱确实要不回来，《金钱心理学》的建议是做一次心理上的「核销」：把它从你的资产表里划掉，当作一次学费。继续惦记，只会让你在情绪上反复支付这笔钱。',
+  '更有价值的是复盘：下次借钱前，写下金额上限、还款时间、以及「还不上我怎么办」。这三行字，比追讨时的十通电话有用得多。'
+ ],
+ books:['巴比伦富翁的理财圣经','客商一览醒迷','金钱心理学','债务自由']},
+
+{n:40, tag:'困惑', realm:9,
+ q:'我收入比伴侣高，心里不平衡怎么办？',
+ core:'把「我挣的」换成「我们家的」——但前提是，家里的财务规则对两个人都公平。',
+ body:[
+  '这种不平衡往往不是数字问题，而是「贡献可见性」的问题。《财富心理学》指出，家庭中最容易失衡的，是那位贡献了家务、育儿、情绪劳动的人——这些贡献没有市场价，但它们是家庭运转的前提。',
+  '《金钱的灵魂》提供了一个不同的视角：把家庭看作一个共同项目，收入是投入项目的资源，而不是某个人的战利品。这个视角转换，能把「谁赚得多」变成「我们怎么用好这些资源」。',
+  '但《家族财富跨世代》也提醒：共同不等于模糊。更健康的做法是——共同账户承担家庭开支与储蓄目标，同时各自保留一笔「无需解释」的个人钱。共同的部分保证公平，个人的部分保留尊严。',
+  '如果失衡感来自「我不被看见」，那么解法不是分钱，是<b>把看不见的贡献说出来、算清楚</b>。很多冲突在把家务折算成市场价之后就消失了——因为数字一出来，谁都无话可说。'
+ ],
+ books:['财富心理学','金钱的灵魂','家族财富跨世代','更富足的活法']},
+
+{n:41, tag:'误解', realm:10,
+ q:'该不该告诉别人我有多少钱？',
+ core:'对外沉默是一种资产。财富被人知道的成本，远高于你想象。',
+ body:[
+  '《邻家的百万富翁》用大量数据证明：真正的富人往往极其低调——他们开旧车、住普通社区、不炫耀。斯坦利发现，高消费展示与高净资产呈负相关：越是急着让人知道自己有钱的人，实际积累往往越少。',
+  '《客商一览醒迷》这本明代商书，把「不露富」写进了商人的基本修养。理由不只是防贼——更是因为财富一旦被看见，就会改变你周围的关系：亲友的期待、合伙人的判断，甚至你自己对「够不够」的标准。',
+  '《老钱》的核心观察也是这一点：老钱的生活方式以低调为特征，它的目标是「不消失」，而高调恰恰是消失最快的方式。',
+  '也有例外：在家庭成员之间、在财务顾问面前、在需要共同决策的场合，透明是必要的。所以原则可以更精确——<b>对家人透明，对外人沉默，对专业顾问完整披露。</b>'
+ ],
+ books:['邻家的百万富翁','客商一览醒迷','老钱','有闲阶级论']},
+
+/* ---------- 六 · 归宿之惑 ---------- */
+{n:42, tag:'愿望', realm:8,
+ q:'赚到多少才算够？',
+ core:'不用数字回答这个问题的人，会一辈子没有答案。而一旦写下那个数字，它就开始生效。',
+ body:[
+  '这是《金钱心理学》里最重要的一个问题。摩根·豪泽尔反复讲同一个案例：有人赚到几千万，生活却越来越焦虑，因为他从未定义过「够」。他说，财富世界里有两条路——「更多」和「够了」，而只有后者的尽头是自由。',
+  '《纳瓦尔宝典》给了一条被广泛引用的主张：财富自由不是「有多少钱」的函数，而是「欲望」与「资产」之间的关系。所以自由的公式可以做减法——把欲望降到资产之下，你就自由了。',
+  '《最优解人生》给这个问题加上了时间维度：不是「够多少」，而是「够多久」。作者建议把钱按人生的时间段划分——二十岁的经历和七十岁的经历，价值天差地别。七十岁存下的钱，换不回四十岁的一次远行。',
+  '《金钱买不到的财富》给出了更宽的清单：成长、健康、家庭、技能、金钱、社交、冒险、奉献——八种财富。你可能在「金钱」这一栏还没满足，但在其他七栏已经相当富足。只盯着第一栏的人，永远算不出「够了」。'
+ ],
+ books:['金钱心理学','纳瓦尔宝典','最优解人生','金钱买不到的财富']},
+
+{n:43, tag:'困惑', realm:8,
+ q:'钱真的能买到幸福吗？',
+ core:'在基本需求线以下，钱能买到幸福；在线以上，钱能买到的是「购买幸福的便利条件」。',
+ body:[
+  '这个问题有一个相对科学的答案：收入达到一定水平之前，收入与幸福感高度相关——因为贫困带来的焦虑、疾病与无力感是真实的痛苦；但超过某个阈值之后，相关性急剧衰减。',
+  '《金钱心理学》的表述是：钱最大的好处是「让你能做想做的事」，而不是「让你开心」。前者具体、可实现；后者模糊、永不满足。',
+  '《The Soul of Wealth》用五十篇短文回答同一个问题，丹尼尔·克罗斯比的答案是：财富的真正意义落在友谊、家庭、健康、时间与闲暇上——用钱换时间，用时间换关系，这才是「钱能买到幸福」的真实路径。',
+  '《幸福方程式》给的框架更结构化：人生的满足来自三样东西——做成事、被爱与被需要、感到自己有价值。钱能帮到每一样，但替代不了任何一样。所以更准确的说法是：钱不直接产生幸福，它为你清除通往幸福的障碍。'
+ ],
+ books:['金钱心理学','The Soul of Wealth','幸福方程式','金钱的灵魂']},
+
+{n:44, tag:'困惑', realm:9,
+ q:'该不该把钱留给下一代？',
+ core:'留钱不是问题，只留钱才是问题。传下去的顺序应该是：能力与价值观，其次是制度，最后才是数字。',
+ body:[
+  '《家族财富跨世代》给「富不过三代」提供了解释：第一代创造，第二代守成，第三代挥霍——不是第三代品格败坏，而是财富被转移了，能力却没有。所以真正的传承工程，是能力转移的工程。',
+  '《传承》的作者丹尼斯·贾菲采访了全球一百多个商业家族，发现能够跨代传承的家族有一个共同特征：他们有明确的家族议事规则与价值观教育，而不只是信托与遗嘱。钱是表面的，规则与教育才是本质。',
+  '《老钱》的观察也值得注意：「老钱」之所以老，是因为它保守——追求的不是快速增长，而是「不消失」。这种保守不只体现在投资上，也体现在生活方式上：低调、节制、重视教育与社群。这种心性，比金钱更值得传。',
+  '至于「要不要留」，共识大致是：<b>留一个下限，不留上限。</b>留够让他们跌倒时不至于无处可去，但不要留到他们可以不必努力。'
+ ],
+ books:['家族财富跨世代','传承','老钱','家族财富管理']},
+
+{n:45, tag:'执念', realm:10,
+ q:'财富最终带不走，忙活一辈子图什么？',
+ core:'财富的价值不在于「带走」，而在于它活着的时候，把什么人带到了你身边、把什么事变成了可能。',
+ body:[
+  '这个问题在中国思想里有个很老、也很漂亮的答案——陶朱公范蠡「三聚三散」。他一生三次积累起巨大财富，又三次散尽。他不是不在乎钱，而是把钱看作流动之物：聚是能力，散是境界。',
+  '《陶朱公商训》留下「贵出如粪土，贱取如珠玉」十二字。它讲的不只是买卖时机，更是一种对财富的不执——涨到极处，要像弃粪土一样卖掉；跌到深处，要像拾珠玉一样买入。背后是一种更根本的世界观：钱是工具，不是目的。',
+  '《客商一览醒迷》把「知足」列为商人修养的第一条。这两个字在两千年后有了现代版本——纳瓦尔说，幸福的公式是「你拥有的」除以「你想要的」。',
+  '《更富足的活法》则重新定义了富有：财富不只是财产，而是整体的丰富——健康、关系、时间、创造力、对世界的贡献。一个账户里的数字，只占人生的八分之一。',
+  '所以财富真正的用处，不是让你在终点握有更多，而是让你在中途可以多做一些你真正想做的事。它不是遗产，是路费。'
+ ],
+ books:['陶朱公商训','客商一览醒迷','纳瓦尔宝典','更富足的活法']},
+
+{n:46, tag:'焦虑', realm:1,
+ q:'中年失业才发现没有积蓄，还来得及吗？',
+ core:'来得及，但你要同时打两场仗：一场是「活下去」的现金流，一场是「不再回到原点」的结构性改变。',
+ body:[
+  '先止血：中年失业最大的危险不是收入归零，是慌乱决策——急于抓住第一份工作、急于把所有积蓄投进一个「翻身项目」。《债务自由》的第一课是：先让现金流稳住，再谈翻身。',
+  '现金流的来源可以很杂：兼职、咨询、手艺、临时项目。《管道的力量》提醒，这时候最该避免的是「只做一次性的事」——尽量把每一份劳动都变成能写进作品集、能带来下一个客户的东西。',
+  '然后是结构性改变。《长期制胜》的路线图提示：中年转行的正确方式不是推倒重来，而是<b>把已有经验迁移到新场景</b>。一个做了十年销售的人，转到客户成功、培训、咨询，比从零学一门新技术的存活率高得多。',
+  '《邻家的百万富翁》的样本里，有不少人在四五十岁经历破产或失业后重新积累出财富。他们的共同点不是运气，是——在低谷期依然保持储蓄的习惯，哪怕收入已经大幅下降。'
+ ],
+ books:['债务自由','管道的力量','长期制胜','邻家的百万富翁']},
+
+{n:47, tag:'困惑', realm:8,
+ q:'退休之后，该怎么安排钱？',
+ core:'退休不是「停止赚钱」，而是「把资产切换成现金流」，并且开始认真花掉它。',
+ body:[
+  '《钱！七步创造终身收入》的核心框架就是为这个问题设计的：先算出你的「终身收入缺口」，再用有保障的收入（社保、年金）加投资收益去覆盖它。托尼·罗宾斯的提醒是——退休规划的重点不是资产总额，而是<b>「每月能稳定取出多少」</b>。',
+  '《最优解人生》给了一个反常规但极其重要的提醒：人一生能享受财富的窗口是倒计时的。作者建议把钱按年龄段分配——六十岁到七十五岁是「黄金消费期」，此时体力尚在、好奇心尚在；八十岁之后，很多体验的成本会高到无法享受。所以不要在最能花钱的年纪，继续过度储蓄。',
+  '《漫步华尔街》给的资产建议是随年龄调整风险：退休后应降低权益类比例，提高稳定现金流资产的比例，并保留两到三年的现金缓冲，避免在市场低点被迫卖出。',
+  '还有一个常被忽略的部分：《金钱买不到的财富》提醒，退休后的财富包括健康、社交与角色感。很多人退休后迅速衰老，不是因为没钱，是因为失去了被需要的感觉。'
+ ],
+ books:['钱！七步创造终身收入','最优解人生','漫步华尔街','金钱买不到的财富']},
+
+{n:48, tag:'愿望', realm:10,
+ q:'该不该把钱给出去？做慈善有什么回报？',
+ core:'给予不是损失，是财富的最后一重功能——它验证了你对钱拥有支配权，而不是被钱支配。',
+ body:[
+  '《陶朱公商训》对应的，是范蠡「三聚三散」的故事。他三次致富、三次散财，被尊为「商圣」不是因为他最会赚钱，而是因为他证明了自己不被钱束缚。',
+  '《金钱的灵魂》把这件事讲得最透彻：作者琳内·特威斯特认为，人们与金钱最健康的关系，是把它看作「流经自己的能量」而不是「属于自己的东西」。当钱服务于你在意的事时，它才真正产生意义。',
+  '《金钱买不到的财富》把「奉献」列为八种财富之一。这不是道德说教，而是经验观察：那些在晚年评价自己人生充实的人，几乎都在某一阶段有过持续的给予行为。',
+  '《新教伦理与资本主义精神》提供了更宏大的视角：韦伯指出，现代社会对财富的态度中，「受托管理」是一种成熟的形态——你不是财富的所有者，你是它这一代的保管人。',
+  '至于「回报」，最实在的一条来自《最优解人生》：给出去的最佳时间是<b>你还活着、还能看见它的效果的时候</b>。身后的捐赠是善良的，活着时的给予才是完整的体验。'
+ ],
+ books:['陶朱公商训','金钱的灵魂','金钱买不到的财富','最优解人生']},
+
+{n:49, tag:'困惑', realm:8,
+ q:'财务自由之后，人为什么会空虚？',
+ core:'因为「摆脱痛苦」和「获得意义」是两件事。钱能解决前者，从来不负责后者。',
+ body:[
+  '《纳瓦尔宝典》对这个状态有精准的描述：很多人拼命赚钱，是因为把钱当成了「解决所有问题的答案」。等真到了那个数字，问题并没有消失——只是换了一批。',
+  '《更富有、更睿智、更快乐》里，那些真正过得好的投资者有一个共同点：他们在追求财富的同时，始终保有一件与钱无关的事——可能是家庭、手艺、研究、教学。财富到来时，是这件事接住了他们。',
+  '《幸福方程式》给的三要素框架在这里最有用：做成事、被爱与被需要、感到自己有价值。财务自由只解决了「不必再为钱做事」，但没有自动提供这三样中的任何一样。',
+  '《最优解人生》补了一个更尖锐的提醒：很多人退休或自由后的空虚，来自「身份的消失」——他们用工作定义自己，工作一走，自我就空了。所以答案是：<b>在财务自由之前，就要先建立不依赖职业的身份。</b>'
+ ],
+ books:['纳瓦尔宝典','更富有、更睿智、更快乐','幸福方程式','最优解人生']},
+
+{n:50, tag:'愿望', realm:10,
+ q:'如果只能给后代留一句话，留什么？',
+ core:'留一句能被执行的，而不是一句听起来漂亮的。财富会散，规矩会传。',
+ body:[
+  '《家族财富跨世代》研究过大量家族的「家训」，发现能够真正被传承的，往往不是宏大的道德训诫，而是极其具体的行为规则——比如「不借不还」「不与人合伙做自己不懂的生意」「每年必须留下一部分收入」。',
+  '《老钱》观察的那些延续数代的家族，传下来的核心其实是一句话：<b>让这笔钱比你活得更久。</b>所有的保守、低调、节制，都是这句话的注脚。',
+  '《巴比伦富翁的理财圣经》里，最古老也最有效的那句是：「把你收入的一部分留给自己。」它简单到近乎幼稚，却被证明是几千年里最可靠的一条。',
+  '而《客商一览醒迷》留给商人的两个字是「知足」。这两个字看起来消极，实际上是最锋利的风控——不知足的人，赚多少都会在某一次贪婪中全部还回去。',
+  '如果要选一句兼顾古典与现代的，可以是这样三行：<b>先留下一部分，再去花剩下的；先想清楚会亏多少，再去想能赚多少；先学会不需要证明什么，再去拥有。</b>'
+ ],
+ books:['家族财富跨世代','老钱','巴比伦富翁的理财圣经','客商一览醒迷']}
+];
+
+
+/* ================= 五十问渲染 ================= */
+(function(){
+  var listEl = document.getElementById('qa-list');
+  if(!listEl) return;
+  var html = '';
+  QA_GROUPS.forEach(function(g){
+    html += '<div class="qa-group"><div class="qa-gt">' + esc(g.t) + '<span>' + esc(g.s) + '</span></div>';
+    g.items.forEach(function(idx){
+      var a = QA[idx-1];
+      if(!a) return;
+      var no = String(a.n).padStart(2,'0');
+      html += '<article class="qa" id="qa-' + a.n + '">'
+        + '<div class="qa-head"><div class="qa-no">' + no + '</div>'
+        + '<div class="qa-q">' + esc(a.q) + '</div>'
+        + '<div class="qa-meta"><span class="qa-tag">' + esc(a.tag) + '</span><span class="qa-ar"></span></div></div>'
+        + '<div class="qa-body">'
+        + '<div class="qa-core">' + esc(a.core) + '</div>'
+        + a.body.map(function(p){ return '<p class="qa-p">' + p + '</p>'; }).join('')
+        + '<div class="qa-foot">'
+        + '<span class="bk"><i>典出</i>' + a.books.map(function(b){ return '《' + esc(b) + '》'; }).join(' · ') + '</span>'
+        + '<a class="qa-go" href="#realm-' + a.realm + '">' + esc(REALMS[a.realm]) + ' →</a>'
+        + '</div></div></article>';
+    });
+    html += '</div>';
+  });
+  listEl.innerHTML = html;
+
+  listEl.addEventListener('click', function(e){
+    if(e.target.closest('.qa-go')) return;
+    var head = e.target.closest('.qa-head');
+    if(!head) return;
+    head.parentNode.classList.toggle('open');
+  });
+
+  // 支持从 hash 直达某一问（自动展开）
+  function openFromHash(){
+    var m = location.hash.match(/^#qa-(\d+)$/);
+    if(!m) return;
+    var el = document.getElementById('qa-' + m[1]);
+    if(el){ el.classList.add('open'); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
+
+/* ================= 典藏渲染 ================= */
+var state = { q:'', realm:0 };
+var listEl = document.getElementById('lib-list');
+var emptyEl = document.getElementById('lib-empty');
+var countEl = document.getElementById('lib-count');
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function match(b, kw){
+  if(!kw) return true;
+  var hay = (b.t + ' ' + b.a + ' ' + b.d + ' ' + (CATS[b.c]||'') + ' ' + (REALMS[b.r]||'')).toLowerCase();
+  return kw.toLowerCase().split(/\s+/).filter(Boolean).every(function(k){ return hay.indexOf(k) >= 0; });
+}
+
+function render(){
+  var kw = state.q.trim();
+  var groups = {};
+  var n = 0;
+  BOOKS.forEach(function(b, i){
+    if(state.realm && b.r !== state.realm) return;
+    if(!match(b, kw)) return;
+    n++;
+    (groups[b.c] = groups[b.c] || []).push({b:b, i:i});
+  });
+
+  var html = '';
+  Object.keys(groups).sort(function(a,b){return a-b;}).forEach(function(c){
+    html += '<div class="lib-cat"><h4>' + esc(CATS[c]) + '<span>' + String(groups[c].length).padStart(2,'0') + ' 部</span></h4>';
+    groups[c].forEach(function(item){
+      var b = item.b;
+      html += '<div class="book"><div class="bt">'
+        + (b.s ? '<span class="star">★</span>' : '')
+        + (BLOGLINK[b.t] ? '<a class="bl" href="/books/' + BLOGLINK[b.t] + '" target="_blank" rel="noopener">' : '')
+        + '<b>' + esc(b.t) + '</b>'
+        + (BLOGLINK[b.t] ? '</a>' : '')
+        + (b.a && b.a !== '—' ? '<span class="au">' + esc(b.a) + '</span>' : '')
+        + '<div class="bd">' + esc(b.d) + '</div>'
+        + '</div><div class="br"><span class="rtag">' + esc(REALMS[b.r]) + '</span></div></div>';
+    });
+    html += '</div>';
+  });
+
+  listEl.innerHTML = html;
+  emptyEl.style.display = n ? 'none' : 'block';
+  countEl.textContent = n + ' 部';
+}
+
+/* 境界筛选 */
+var chipsEl = document.getElementById('chips');
+chipsEl.innerHTML = '<button class="chip on" data-r="0">全部</button>'
+  + Object.keys(REALMS).map(function(k){ return '<button class="chip" data-r="' + k + '">' + esc(REALMS[k]) + '</button>'; }).join('');
+chipsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('.chip');
+  if(!btn) return;
+  chipsEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+  btn.classList.add('on');
+  state.realm = parseInt(btn.dataset.r, 10);
+  render();
+});
+document.getElementById('q').addEventListener('input', function(){
+  state.q = this.value;
+  render();
+});
+render();
+
+/* ================= 财富自由计算器 ================= */
+var fi = document.getElementById('f-income'),
+    fe = document.getElementById('f-expense'),
+    fp = document.getElementById('f-principal'),
+    fr = document.getElementById('f-rate');
+
+function num(el, min, def){
+  var v = parseFloat(el.value);
+  if(isNaN(v) || v < min) return def;
+  return v;
+}
+
+function calc(){
+  var income = num(fi, 0, 0);
+  var expense = num(fe, 0.0001, 1);
+  var principal = num(fp, 0, 0);
+  var rate = num(fr, 0, 7) / 100;
+
+  /* 6 档门槛 */
+  var rungs = [
+    {n:'应急线',  m:0.5, d:'半年生活费'},
+    {n:'喘息线',  m:3,   d:'可停摆三年'},
+    {n:'转圜线',  m:10,  d:'十年不工作'},
+    {n:'独立线',  m:25,  d:'4% 法则 · 自由门槛'},
+    {n:'从容线',  m:33,  d:'3% 法则 · 稳健'},
+    {n:'自在线',  m:40,  d:'2.5% · 无惧波动'}
+  ];
+  var freeTarget = expense * 25;
+
+  document.getElementById('o-free').innerHTML = fmt(freeTarget) + '<small>万元</small>';
+
+  var saveRate = income > 0 ? (income - expense) / income : 0;
+  var annualSave = income - expense;
+
+  /* 到达自由线所需年数 */
+  var years = -1;
+  if(annualSave > 0 && freeTarget > principal){
+    if(rate <= 0){
+      years = (freeTarget - principal) / annualSave;
+    } else {
+      var a = freeTarget * rate + annualSave;
+      var b = principal * rate + annualSave;
+      years = Math.log(a / b) / Math.log(1 + rate);
+    }
+  }
+
+  /* 加快储蓄：储蓄率 +10 个百分点 */
+  var fastSave = annualSave + income * 0.10;
+  var yearsFast = -1;
+  if(fastSave > 0 && income > 0){
+    if(rate <= 0){ yearsFast = (freeTarget - principal) / fastSave; }
+    else { yearsFast = Math.log((freeTarget*rate + fastSave)/(principal*rate + fastSave)) / Math.log(1 + rate); }
+  }
+
+  /* 阶梯 */
+  var html = '';
+  rungs.forEach(function(x){
+    var need = expense * x.m;
+    var on = principal >= need ? ' on' : '';
+    html += '<div class="rung' + on + '"><span class="rn">' + x.n + (principal >= need ? '<i>已达成</i>' : '') + '</span>'
+         + '<span class="rv">' + fmt(need) + '<small>万元</small></span>'
+         + '<span class="rd">' + x.d + '</span></div>';
+  });
+  document.getElementById('o-ladder').innerHTML = html;
+
+  /* 结论文案 */
+  var note = document.getElementById('o-note');
+  var t = [];
+  if(saveRate > 0){
+    t.push('当前储蓄率 <b>' + (saveRate * 100).toFixed(0) + '%</b>，每年可留存 <b>' + fmt(annualSave) + ' 万元</b>。');
+  } else if(income > 0){
+    t.push('支出已超过收入 — 先回到<b>一境 · 破困</b>，让现金流由负转正。');
+  }
+  if(years > 0 && years < 200){
+    t.push('按 ' + (rate*100).toFixed(1) + '% 年化，约 <b>' + years.toFixed(1) + ' 年</b>后触及独立线。');
+    if(yearsFast > 0 && yearsFast < years - 0.2){
+      t.push('若储蓄率提升十个百分点，可提前 <b>' + (years - yearsFast).toFixed(1) + ' 年</b>。');
+    }
+  } else if(years < 0 && income > 0 && saveRate > 0){
+    t.push('当前节奏无法触及独立线 — 提高储蓄率，或降低「足够」的定义。');
+  }
+  note.innerHTML = t.join('') || '以年支出 25 倍计。达到这个数字，理论上可以每年提取 4% 覆盖生活，而不必再为钱工作。';
+}
+
+function fmt(v){
+  if(Math.abs(v) >= 10000) return (v/10000).toFixed(2) + ' 亿';
+  if(Math.abs(v) >= 1000) return Math.round(v).toLocaleString('zh-CN');
+  if(Math.abs(v) >= 100) return Math.round(v);
+  return (Math.round(v * 10) / 10).toString();
+}
+
+[fi, fe, fp, fr].forEach(function(el){ el.addEventListener('input', calc); });
+calc();
+
+/* ================= 滚动高亮 ================= */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.nl'));
+  var targets = links.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return { a:a, el:document.getElementById(id) };
+  }).filter(function(t){ return t.el; });
+
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var cur = null;
+    targets.forEach(function(t){
+      if(t.el.offsetTop <= y) cur = t;
+    });
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if(cur) cur.a.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+
+/* ================= 入场动画 ================= */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin:'0px 0px -8% 0px', threshold:0.05 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ================= 惊艳层 2026-10-29 ================= */
+(function(){
+  var d=document;
+  var hero=d.querySelector('.hero');
+  var h1=d.querySelector('.hero h1');
+  if(h1&&!h1.getAttribute('data-split')){
+    h1.setAttribute('data-split','1');
+    h1.setAttribute('aria-label',h1.textContent.trim());
+    h1.innerHTML=h1.textContent.trim().split('').map(function(c){return '<span class="ch" aria-hidden="true">'+c+'</span>';}).join('');
+  }
+  if(hero&&!d.querySelector('.hero-seal')){
+    var seal=d.createElement('div');seal.className='hero-seal';seal.innerHTML='<i>境</i>';hero.appendChild(seal);
+  }
+  if(hero&&!d.querySelector('.hero-side')){
+    var vs=d.createElement('div');vs.className='hero-side';vs.textContent='财富是一场修行';hero.appendChild(vs);
+  }
+  var CN=['壹','贰','叁','肆','伍','陆','柒','捌','玖','拾'];
+  var rms=d.querySelectorAll('.realm');
+  for(var i=0;i<rms.length;i++){
+    if(!rms[i].querySelector('.rwm')){
+      var w=d.createElement('div');w.className='rwm';w.textContent=CN[i]||'';rms[i].appendChild(w);
+    }
+  }
+  if(!window.matchMedia('(max-width:1100px)').matches&&!d.getElementById('ladder')){
+    var NUM=['一','二','三','四','五','六','七','八','九','十'];
+    var NM=['破困','立命','蓄势','生财','乘时','守拙','明心','富足','传家','自在'];
+    var rail=d.createElement('div');rail.id='ladder';
+    var h='';
+    for(var k=0;k<10;k++){h+='<a href="#realm-'+(k+1)+'" data-r="'+(k+1)+'"><span>'+NM[k]+'</span><b>'+NUM[k]+'</b></a>';}
+    rail.innerHTML=h;d.body.appendChild(rail);
+    var links=rail.querySelectorAll('a');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var r=e.target.id.slice(6);
+          for(var j=0;j<links.length;j++){links[j].classList.toggle('on',links[j].getAttribute('data-r')===r);}
+        }
+      });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    for(var q=1;q<=10;q++){var rl=d.getElementById('realm-'+q);if(rl)io.observe(rl);}
+  }
+  var of=d.getElementById('o-free');
+  if(of&&window.MutationObserver){
+    var prev=parseFloat(of.textContent)||350,busy=false;
+    new MutationObserver(function(){
+      if(busy)return;
+      var num=parseFloat(of.textContent.replace(/[^\d.]/g,''));
+      if(!isFinite(num)||Math.abs(num-prev)<.01)return;
+      var from=prev;prev=num;busy=true;
+      var t0=null,dur=620;
+      requestAnimationFrame(function tick(t){
+        if(!t0)t0=t;
+        var p=Math.min(1,(t-t0)/dur),e2=1-Math.pow(1-p,3);
+        if(of.firstChild&&of.firstChild.nodeType===3)of.firstChild.nodeValue=String(Math.round(from+(num-from)*e2));
+        if(p<1)requestAnimationFrame(tick);else busy=false;
+      });
+    }).observe(of,{childList:true,characterData:true,subtree:true});
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -63,6 +63,13 @@ export const all = [
     "date": "2026-08-16"
   },
   {
+    "slug": "chao-yue-zhi-shang",
+    "title": "《超越智商：为什么聪明人也会做蠢事》拆解笔记（What Intelligence Tests Miss）",
+    "author": "基思·斯坦诺维奇",
+    "summary": "作者：基思·斯坦诺维奇（Keith E. Stanovich），多伦多大学应用心理学荣誉退休教授，理性心理学开山者，创造",
+    "date": "2026-11-04"
+  },
+  {
     "slug": "checklist-manifesto",
     "title": "《清单革命》拆书笔记（2026-08-13）",
     "author": "Atul Gawande",
@@ -231,6 +238,13 @@ export const all = [
     "date": "2026-09-27"
   },
   {
+    "slug": "hei-ke-yu-hua-jia",
+    "title": "《黑客与画家》深拆笔记（Hackers and Painters）",
+    "author": "Paul Graham",
+    "summary": "创造者（黑客与画家一样）是\"做东西的人\"：财富来自为他人解决问题而非分配权力；品味与创造互为因果；创业是把\"做个好东西\"直接换成钱的最短路径。",
+    "date": "2026-11-01"
+  },
+  {
     "slug": "homo-deus",
     "title": "《未来简史》拆书笔记",
     "author": "Yuval",
@@ -259,6 +273,13 @@ export const all = [
     "date": "2026-10-17"
   },
   {
+    "slug": "jin-zi-ta-yuan-li",
+    "title": "《金字塔原理》拆书笔记",
+    "author": "芭芭拉·明托",
+    "summary": "书名：《金字塔原理》（The Minto Pyramid Principle: Logic in Writing, Th",
+    "date": "2026-10-26"
+  },
+  {
     "slug": "jing-yi-chuang-ye",
     "title": "《精益创业》拆书笔记（轻拆）",
     "author": "",
@@ -273,6 +294,13 @@ export const all = [
     "date": "2026-08-18"
   },
   {
+    "slug": "jun-zhu-lun",
+    "title": "《君主论》拆书笔记",
+    "author": "尼科洛·马基雅维利",
+    "summary": "",
+    "date": "2026-10-29"
+  },
+  {
     "slug": "ke-xue-ge-ming-de-jie-gou",
     "title": "《科学革命的结构》拆书笔记",
     "author": "托马斯·库恩",
@@ -285,6 +313,13 @@ export const all = [
     "author": "安德斯·艾利克森",
     "summary": "顶尖能力不是天赋，而是\"有目的的刻意练习\"长期塑造的结果。",
     "date": "2026-08-21"
+  },
+  {
+    "slug": "li-xing-le-guan-pai",
+    "title": "《理性乐观派：一部人类经济进步史》拆书笔记（轻拆·结构化）",
+    "author": "马特·里德利",
+    "summary": "人类的繁荣不是靠伟人规划和拯救，而是靠「交换 + 专业分工」催生的集体大脑：只要思想能自由相遇、交配、变异，生活水平就会不可阻挡地继续变好——两百年来的每一个悲观预言，至今全部落空。",
+    "date": "2026-10-31"
   },
   {
     "slug": "man-bu-hua-er-jie",
@@ -518,6 +553,13 @@ export const all = [
     "date": "2026-09-17"
   },
   {
+    "slug": "xi-tong-zhi-mei",
+    "title": "《系统之美》拆书笔记",
+    "author": "德内拉·梅多斯",
+    "summary": "作者：德内拉·梅多斯（Donella H. Meadows），系统动力学奠基者之一，《增长的极限》主笔。\n一句话核心：复",
+    "date": "2026-10-27"
+  },
+  {
     "slug": "xiang-yu-qi-xiang-ren",
     "title": "《象与骑象人：幸福的假设》轻拆笔记",
     "author": "乔纳森·海特",
@@ -558,6 +600,13 @@ export const all = [
     "author": "肖星",
     "summary": "财报不是数字堆砌，而是一个企业的\"故事\"：用资产负债表讲家底、利润表讲赚钱能力、现金流量表讲血液循环，三张表互为勾稽，读懂它们就能看穿一家企业的生存状态。",
     "date": "2026-09-16"
+  },
+  {
+    "slug": "yi-ji-wang",
+    "title": "《一如既往》(Same as Ever) 轻拆笔记",
+    "author": "",
+    "summary": "与其预测千变万化的未来，不如押注那些数百年从未改变的人性法则——风险、期望、故事、复利与余裕，从未改变。",
+    "date": "2026-11-03"
   },
   {
     "slug": "yingxiangli",
@@ -623,6 +672,13 @@ export const all = [
     "date": "2026-09-27"
   },
   {
+    "slug": "zhi-jue-beng",
+    "title": "《直觉泵和其他思考工具》结构化拆解笔记",
+    "author": "丹尼尔·丹尼特",
+    "summary": "作者: 丹尼尔·丹尼特（Daniel C. Dennett）\n一句话核心: 把哲学大师毕生搜集的 70 多件\"思维工具\"",
+    "date": "2026-11-02"
+  },
+  {
     "slug": "zhi-shen-shi-nei",
     "title": "《置身事内：中国政府与经济发展》拆书笔记 — 2026-09-10",
     "author": "兰小欢，复旦大学经济学院副教授，弗吉尼亚大学经济学博士",
@@ -635,6 +691,13 @@ export const all = [
     "author": "",
     "summary": "普通人不需要选股、不需要看盘，只需「低估时定投指数基金、正常估值持有、高估时卖出」，用纪律和耐心把工资现金流变成生息资产，长期即可跑赢大多数专业投资者。",
     "date": "2026-09-24"
+  },
+  {
+    "slug": "zhong-lai-rework",
+    "title": "《重来：更为简单有效的商业思维》拆书笔记（深拆）",
+    "author": "贾森·弗里德、戴维·海涅迈尔·汉森",
+    "summary": "商业常识大多被写反了：不是加功能、加人手、加计划、加会议，而是减到只剩震中、小到可以掉头、真到可以摸到——用减法对抗不确",
+    "date": "2026-10-30"
   },
   {
     "slug": "zhong-sheng-cheng-zhang",
@@ -670,6 +733,13 @@ export const all = [
     "author": "墨多先生",
     "summary": "真正能治愈你的，从来不是时间或某个人，而是你自己的格局与释怀——自渡不是天赋，而是一套可以习得的能力：自见 → 自爱 → 自洽 → 自愈 → 自渡。",
     "date": "2026-09-29"
+  },
+  {
+    "slug": "zi-si-de-ji-yin",
+    "title": "《自私的基因》拆书笔记",
+    "author": "理查德·道金斯",
+    "summary": "作者：理查德·道金斯（Richard Dawkins），1976 年初版，40 周年增订版补了大量注释与反驳。\n一句话核",
+    "date": "2026-10-28"
   },
   {
     "slug": "ziben-lun",

@@ -5,6 +5,8 @@ const SITE = 'https://chai-book-blog.pages.dev';
 export async function GET() {
   const pages = [
     { loc: `${SITE}/`, lastmod: new Date().toISOString().slice(0, 10), priority: '1.0' },
+    { loc: `${SITE}/shijing/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.9' },
+    { loc: `${SITE}/bowuguan/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.9' },
     ...[...all]
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
       .map(b => ({

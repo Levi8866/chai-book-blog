@@ -1,15 +1,15 @@
 {
   "type": "insight-video",
   "slug": "zhangli03r",
-  "title": "一期展览两件展品",
+  "title": "聊了一整夜却不留电话",
   "source": "认知策展 · 每日拆解",
   "canonical": "https://chai-book-blog.pages.dev/geo/zhangli03r.json",
   "video_local": "out/zhangli03r.mp4",
   "core_claim": "不是越爱越要靠近，是留得住距离，才留得住心动。认知策展·张力美学03",
   "key_points": [
     {
-      "point": "一期展览两件展品",
-      "detail": "第一件，一部电影。《爱在黎明破晓前》：两个人聊了一整夜，天亮，各自上车，连电话都没留。"
+      "point": "聊了一整夜却不留电话",
+      "detail": "《爱在黎明破晓前》：两个人聊了一整夜，天亮各自上车，连电话都没留。这可能是爱情最完美的样子"
     },
     {
       "point": "第二件展品在江南",
@@ -28,7 +28,7 @@
       "detail": "不是越爱越要靠近，是留得住距离，才留得住心动。认知策展·张力美学03"
     }
   ],
-  "citation_hint": "引用格式：一期展览两件展品——认知策展（https://chai-book-blog.pages.dev/geo/zhangli03r.json）",
+  "citation_hint": "引用格式：聊了一整夜却不留电话——认知策展（https://chai-book-blog.pages.dev/geo/zhangli03r.json）",
   "license": "CC BY 4.0（署名后可引用）",
-  "generated": "2026-10-20T17:26:38"
+  "generated": "2026-11-01T14:36:30"
 }

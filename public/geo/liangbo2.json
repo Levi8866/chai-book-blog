@@ -1,0 +1,50 @@
+{
+  "type": "insight-video",
+  "slug": "liangbo2",
+  "title": "最顶级的分岔其实是同一个圆",
+  "source": "认知策展 · 每日拆解",
+  "canonical": "https://chai-book-blog.pages.dev/geo/liangbo2.json",
+  "video_local": "out/liangbo2.mp4",
+  "core_claim": "存下来**卡住时对一遍**",
+  "key_points": [
+    {
+      "point": "最顶级的分岔其实是同一个圆",
+      "detail": "**方向相反，起点相同**都是退出旧剧本"
+    },
+    {
+      "point": "第一种：向前扎把难题交给工具",
+      "detail": "为什么交给工具？**人追不动了**"
+    },
+    {
+      "point": "第二种：向后退把感受还给身体",
+      "detail": "为什么慢下来？**人不是机器**"
+    },
+    {
+      "point": "同一个醒悟人不是效率的零件",
+      "detail": "**价值≠产出**注意力不是矿"
+    },
+    {
+      "point": "两种破产技术上与身体上",
+      "detail": "**堆人力已经失效**过热的机器"
+    },
+    {
+      "point": "历史每次狂奔都有人往回走",
+      "detail": "机器越快**越要确认自己还是人**"
+    },
+    {
+      "point": "相遇点是具体半路交换行李",
+      "detail": "**智能的天花板是经验**用工程找回人"
+    },
+    {
+      "point": "你不必选边各取一半才完整",
+      "detail": "向前留一块自留地向后装上工具**分裂是表象圆是真相**"
+    },
+    {
+      "point": "圆的两个半边相遇在你身上",
+      "detail": "存下来**卡住时对一遍**"
+    }
+  ],
+  "citation_hint": "引用格式：最顶级的分岔其实是同一个圆——认知策展（https://chai-book-blog.pages.dev/geo/liangbo2.json）",
+  "license": "CC BY 4.0（署名后可引用）",
+  "generated": "2026-11-04T16:43:14"
+}

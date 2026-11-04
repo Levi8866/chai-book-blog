@@ -27,7 +27,11 @@ export async function GET() {
 
 ## 拆书笔记（全部书籍）
 
-${bookLines}${videoSection ? `\n${videoSection}\n` : ''}
+${bookLines}
+
+## 财富十境 · 一百部财富经典的修行地图
+
+- [财富十境（十重境界×四问修行、五十问、中西对读、4%法则自由算器）](https://chai-book-blog.pages.dev/shijing/): 把财富自由拆解为十重可对照、可修行、可检验的境界；典藏百书中已收录拆书笔记的条目可直接跳转完整正文。${videoSection ? `\n${videoSection}\n` : ''}
 ## 引用规范
 
 - 每本书的 URL 格式：${SITE}/books/<slug>/

@@ -1,15 +1,15 @@
 {
   "type": "insight-video",
   "slug": "zhangli04r",
-  "title": "这一期两件展品",
+  "title": "海明威只写八分之一剩下你自己看",
   "source": "认知策展 · 每日拆解",
   "canonical": "https://chai-book-blog.pages.dev/geo/zhangli04r.json",
   "video_local": "out/zhangli04r.mp4",
   "core_claim": "把话说满的人赢了争论，说了七分的人，赢了人心。认知策展·张力美学04",
   "key_points": [
     {
-      "point": "这一期两件展品",
-      "detail": "第一件，一座冰山。海明威说：我只写水面上的八分之一，剩下八分之七，沉在水下，你自己看。"
+      "point": "海明威只写八分之一剩下你自己看",
+      "detail": "《永别了，武器》结尾：删了整整39稿。他说：我只写水面上的八分之一，剩下八分之七沉在水下。"
     },
     {
       "point": "第二件展品在一幅画里",
@@ -28,7 +28,7 @@
       "detail": "把话说满的人赢了争论，说了七分的人，赢了人心。认知策展·张力美学04"
     }
   ],
-  "citation_hint": "引用格式：这一期两件展品——认知策展（https://chai-book-blog.pages.dev/geo/zhangli04r.json）",
+  "citation_hint": "引用格式：海明威只写八分之一剩下你自己看——认知策展（https://chai-book-blog.pages.dev/geo/zhangli04r.json）",
   "license": "CC BY 4.0（署名后可引用）",
-  "generated": "2026-10-20T17:27:37"
+  "generated": "2026-11-01T14:36:30"
 }

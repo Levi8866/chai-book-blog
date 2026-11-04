@@ -223,6 +223,18 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       }
       * { box-sizing:border-box; }
       html { scroll-behavior:smooth; }
+      html, body { overflow-x:clip; }
+      :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+      .rd-voice:active, .rd-btn:active:not(:disabled), .fab:active { transform:translateY(1px); }
+      .back:active { opacity:.7; }
+      /* 主题图标：CSS 按 data-theme 显隐（暗显月亮，亮显太阳） */
+      .ic-sun { display:none; }
+      html[data-theme="light"] .ic-sun { display:inline-block; }
+      html[data-theme="light"] .ic-moon { display:none; }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme]) .ic-sun { display:inline-block; }
+        html:not([data-theme]) .ic-moon { display:none; }
+      }
       body {
         margin:0; background:var(--paper); color:var(--ink);
         font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -234,7 +246,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         background:var(--accent); z-index:100; transition:width .08s linear;
       }
       header {
-        padding:38px 24px 34px; text-align:center;
+        padding:40px 24px 36px; text-align:center;
         background:linear-gradient(180deg,var(--paper-2),var(--paper));
         border-bottom:1px solid var(--line);
       }
@@ -262,7 +274,8 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .cover-meta b { display:block; font-size:.96rem; font-weight:650; line-height:1.4; margin:0 0 6px; }
       .cover-meta span { display:block; font-size:.75rem; opacity:.85; letter-spacing:.08em; }
       h1 { font-size:clamp(1.4rem,3.5vw,1.75rem); margin:0 0 10px; font-weight:700; line-height:1.35; }
-      .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
+      .meta { color:var(--muted); font-size:.88rem; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; }
+      .meta span + span::before { content:""; display:inline-block; width:1px; height:10px; background:var(--line); margin:0 10px; }
       .related-books { margin-top:32px; padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
       .related-books h2 { font-size:1rem; margin:0 0 14px; color:var(--accent); letter-spacing:.05em; }
       .related-books ul { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
@@ -330,14 +343,14 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .reader {
         display:flex; flex-wrap:wrap; align-items:center; gap:10px;
         background:var(--card); border:1px solid var(--line); border-radius:12px;
-        padding:14px 16px; margin-bottom:24px;
+        padding:16px; margin-bottom:24px;
       }
       .rd-voices { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
       .rd-label { color:var(--muted); font-size:.82rem; letter-spacing:.15em; margin-right:2px; }
       .rd-voice {
         border:1px solid var(--line); background:var(--paper-3); color:var(--ink-2);
-        padding:7px 14px; border-radius:9999px; cursor:pointer; font-size:.88rem;
-        font-family:inherit; transition:all .15s ease;
+        padding:8px 16px; border-radius:9999px; cursor:pointer; font-size:.88rem;
+        font-family:inherit; transition:border-color .15s ease, color .15s ease, background .15s ease;
       }
       .rd-voice:hover { border-color:var(--accent); color:var(--deep); }
       .rd-voice.rd-active {
@@ -346,11 +359,11 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .rd-btn {
         border:1px solid var(--line); background:var(--paper-3); color:var(--ink-2);
         padding:8px 16px; border-radius:9999px; cursor:pointer; font-size:.88rem;
-        font-family:inherit; transition:all .15s ease;
+        font-family:inherit; transition:border-color .15s ease, color .15s ease, background .15s ease;
       }
       .rd-btn:hover:not(:disabled) { border-color:var(--accent); color:var(--deep); }
       .rd-btn:disabled { opacity:.4; cursor:not-allowed; }
-      .rd-btn.rd-primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+      .rd-btn.rd-primary { background:var(--accent); color:#fffbf5; border-color:var(--accent); font-weight:600; }
       .rd-btn.rd-primary:hover:not(:disabled) { background:var(--deep); border-color:var(--deep); }
       .rd-status { flex-basis:100%; color:var(--muted); font-size:.82rem; margin-top:2px; }
       /* 可复用思维模型卡片 */
@@ -403,13 +416,13 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         article { font-size:.98rem; padding:26px 20px 48px; }
       }
       @media (max-width:480px) {
-        header { padding:26px 16px 24px; }
+        header { padding:28px 16px 24px; }
         .wrap, article, .kb { padding-left:16px; padding-right:16px; }
         .meta { font-size:.82rem; }
         .summary { font-size:.86rem; }
         .reader { gap:8px; padding:12px; }
-        .rd-voice, .rd-btn { padding:7px 12px; font-size:.84rem; }
-        .fab-stack { right:14px; bottom:14px; }
+        .rd-voice, .rd-btn { padding:8px 12px; font-size:.84rem; }
+        .fab-stack { right:16px; bottom:16px; }
         .fab { width:40px; height:40px; }
         footer { padding:22px 16px; }
       }
@@ -559,7 +572,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
           </div>
         </div>
         <h1 style="margin-top:6px">{title}</h1>
-        <div class="meta">{author ? author + ' · ' : ''}策展于{date || '沉浮之间'}{readMinutes ? ` · 全文约 ${readMinutes} 分钟` : ''}</div>
+        <div class="meta">{author && <span>{author}</span>}<span>策展于 {date || '沉浮之间'}</span>{readMinutes && <span>全文约 {readMinutes} 分钟</span>}</div>
         {summary && <div class="summary" id="tldr" data-tldr="true"><b>TL;DR · </b>{summary}</div>}
         {relatedBooks.length > 0 && (
           <aside class="related-books" aria-label="相关拆书笔记">
@@ -588,8 +601,8 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
               </button>
             ))}
           </div>
-          <button id="rd-play" class="rd-btn rd-primary" type="button">▶ 播放</button>
-          <button id="rd-stop" class="rd-btn" type="button" disabled>⏹ 停止</button>
+          <button id="rd-play" class="rd-btn rd-primary" type="button">播放</button>
+          <button id="rd-stop" class="rd-btn" type="button" disabled>停止</button>
           <div id="rd-status" class="rd-status">选择音色开始播放</div>
         </div>
       ) : null}
@@ -598,7 +611,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
 
     {kb && kb.count > 0 && (
       <section class="kb">
-        <h2 class="kb-title">♻ 可复用思维模型 · {kb.count} 条</h2>
+        <h2 class="kb-title">可复用思维模型（{kb.count} 条）</h2>
         <div class="kb-grid">
           {kb.items.map((it) => (
             <div class="kb-card">
@@ -618,11 +631,11 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     )}
 
     <footer>
-      <b>拆书沉浮</b> · Levi认知策展 · 是把一本书嚼碎，再喂给自己
+      <b>拆书沉浮</b>｜Levi认知策展｜是把一本书嚼碎，再喂给自己
     </footer>
 
     <div class="fab-stack">
-      <button type="button" class="fab" id="theme-toggle" title="切换明暗主题" aria-label="切换明暗主题">🌙</button>
+      <button type="button" class="fab" id="theme-toggle" title="切换明暗主题" aria-label="切换明暗主题"><svg class="ic-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.7A6 6 0 0 1 6.3 2.5a6 6 0 1 0 7.2 7.2z" fill="currentColor"/></svg><svg class="ic-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></button>
       <button type="button" class="fab fab-backtop" id="fab-backtop" title="返回顶部" aria-label="返回顶部">↑</button>
     </div>
 
@@ -642,7 +655,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         function render(){
           var t = root.getAttribute('data-theme');
           var light = t === 'light' || (!t && sysPrefersLight());
-          btn.textContent = light ? '☀️' : '🌙';
+          // 图标显隐由 CSS 按 data-theme 控制
         }
         btn.addEventListener('click', function(){
           var t = root.getAttribute('data-theme');
@@ -667,13 +680,13 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .toc {
         display:none; position:fixed; top:110px; right:calc(50% - 640px);
         width:248px; max-height:72vh; overflow-y:auto; z-index:20;
-        font-size:.82rem; padding:16px 14px 12px;
+        font-size:.82rem; padding:16px 16px 12px;
         background:var(--card); border:1px solid var(--line); border-radius:14px;
         box-shadow:var(--shadow); scrollbar-width:thin;
       }
       @media (min-width:1280px) { .toc { display:block; } }
       @media (min-width:1280px) and (max-width:1439px) {
-        .toc { top:100px; right:12px; width:200px; font-size:.78rem; padding:12px 10px; opacity:.92; }
+        .toc { top:100px; right:12px; width:200px; font-size:.78rem; padding:12px 12px; opacity:.92; }
         .toc a.toc-h3 { padding-left:18px; }
       }
       .toc-title {
@@ -689,7 +702,8 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
       .toc a.toc-h2 { font-weight:600; color:var(--ink); }
       .toc a.toc-h3 { padding-left:24px; font-size:.78rem; }
       .toc a:hover { background:var(--paper-2); color:var(--deep); }
-      .toc a.toc-active { background:var(--paper-2); color:var(--accent); font-weight:600; }
+      .toc a:active { background:var(--paper-3); }
+      .toc a.toc-active { background:var(--paper-2); color:var(--ink); font-weight:600; box-shadow:inset 3px 0 0 var(--accent); }
           </style>
 {slug === 'tu-jie-k-xian-tu' && <script is:inline define:vars={{atlasBase: 'https://kline-atlas.pages.dev'}}>
   // 形态图与图鉴站联动：点击形态图打开图鉴对应弹窗

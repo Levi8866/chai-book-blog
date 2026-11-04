@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反事实博物馆 · The Museum of Counterfactuals</title>
+<meta name="description" content="这里收藏那些明明为真、却令人难以置信的知识。22 件藏品，8 个展厅，以及一场关于你自己的实验——进馆前，请先押注。">
+<meta property="og:title" content="反事实博物馆 · The Museum of Counterfactuals">
+<meta property="og:description" content="22件藏品，8个展厅，进馆先押注——一场关于你自己的校准实验。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chai-book-blog.pages.dev/bowuguan/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="canonical" href="https://chai-book-blog.pages.dev/bowuguan/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FBFAF7; --ink:#1A1917; --ink2:#6E6A62; --ink3:#A8A29A; --ink4:#C9C4BA;
+  --accent:#9C3A2E; --accent-soft:#C08A80;
+  --true:#4A6741; --true-soft:#B5C4AE;
+  --line:#E7E3DA; --warm:#F5F2EB; --warm2:#EFEBE2;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1080px; --pad:40px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+::selection{background:#E8D5D0;color:#5A1F16}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,canvas{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.rule{height:1px;background:var(--line);border:0}
+.eyebrow{font-size:11px;letter-spacing:.38em;color:var(--ink3);text-transform:uppercase}
+.eyebrow .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle;position:relative;top:-1px}
+/* ---------- 顶部导航 ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--serif);font-size:15px;letter-spacing:.14em;white-space:nowrap;color:var(--ink)}
+.nav-brand em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;gap:2px;flex:1}
+.nav-links a{font-size:12px;color:var(--ink2);padding:5px 10px;border-radius:99px;white-space:nowrap;letter-spacing:.06em}
+.nav-links a:hover{color:var(--accent);background:var(--warm)}
+.nav-count{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap;letter-spacing:.08em}
+.nav-count b{color:var(--accent);font-weight:600}
+/* ---------- Hero ---------- */
+.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 64px;position:relative}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,9.5vw,104px);letter-spacing:.12em;line-height:1.05;margin:30px 0 18px}
+.hero .en{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:var(--ink4);margin-bottom:40px}
+.hero .lede{font-family:var(--serif);font-size:clamp(17px,2.1vw,21px);line-height:2.1;color:var(--ink2);max-width:620px}
+.hero .lede em{font-style:normal;color:var(--accent)}
+.hero-cta{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:13px 30px;font-size:14px;letter-spacing:.14em;border-radius:2px;transition:.2s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink4)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.hero-meta{margin-top:64px;font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:.14em}
+.hero-card{margin-top:56px;max-width:560px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;background:var(--warm);padding:22px 26px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink3);margin-bottom:6px}
+.hero-card .think{font-family:var(--serif);font-size:16px;color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--accent-soft)}
+.hero-card .fact{font-family:var(--serif);font-size:19px;color:var(--ink);margin-top:8px}
+.hero-card .fact b{color:var(--accent);font-weight:600}
+/* ---------- 展厅 ---------- */
+.hall{padding:96px 0 40px;border-top:1px solid var(--line)}
+.hall-head{display:grid;grid-template-columns:120px 1fr;gap:28px;margin-bottom:40px}
+.hall-num{font-family:var(--serif);font-size:clamp(60px,8vw,96px);line-height:1;color:var(--warm2);-webkit-text-stroke:1px var(--ink4);text-stroke:1px var(--ink4)}
+.hall-head .eyebrow{margin-bottom:10px}
+.hall-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,44px);letter-spacing:.08em;margin-bottom:12px}
+.hall-head .lede{font-family:var(--serif);color:var(--ink2);font-size:17px;max-width:560px;line-height:2}
+/* ---------- 藏品 ---------- */
+.ex{margin:0 0 72px;scroll-margin-top:90px}
+.ex-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.ex-no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.18em}
+.ex-tag{font-family:var(--mono);font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:99px;padding:2px 10px;letter-spacing:.14em}
+.ex h3{font-family:var(--serif);font-weight:600;font-size:clamp(21px,3vw,27px);letter-spacing:.04em;margin:6px 0 14px;line-height:1.5}
+.ex p{color:var(--ink2);max-width:720px;margin-bottom:10px}
+.ex p b,.ex li b{color:var(--ink);font-weight:600}
+.ex p em{font-style:normal;color:var(--accent)}
+.ex ul.plain{list-style:none;max-width:720px;margin:6px 0 10px}
+.ex ul.plain li{padding-left:18px;position:relative;color:var(--ink2);margin-bottom:4px}
+.ex ul.plain li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1px;background:var(--accent)}
+/* 交互组件容器 */
+.wg{border:1px solid var(--line);border-radius:6px;background:#fff;padding:22px 24px;margin:18px 0;max-width:760px}
+.wg-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink3);margin-bottom:12px}
+.readout{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px}
+.readout .r .k{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.12em}
+.readout .r .v{font-family:var(--serif);font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.readout .r .v.big{color:var(--accent)}
+.readout .r .v.good{color:var(--true)}
+/* 通用按钮 */
+.act{border:1px solid var(--ink4);background:var(--bg);color:var(--ink);padding:8px 18px;font-size:13px;letter-spacing:.06em;border-radius:3px;transition:.15s}
+.act:hover{border-color:var(--accent);color:var(--accent)}
+.act.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.act.accent:hover{background:#7E2E24}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+/* 滑杆 */
+.sliderrow{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:14px;margin:10px 0}
+.sliderrow .lb{font-size:13px;color:var(--ink2)}
+.sliderrow .val{font-family:var(--mono);font-size:12px;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--ink4);border-radius:99px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);cursor:pointer}
+/* 押注 */
+.q-item{border:1px solid var(--line);border-radius:6px;background:#fff;padding:18px 20px;margin-bottom:14px;max-width:760px;transition:border-color .2s}
+.q-item.done{border-color:var(--true-soft)}
+.q-item .q-no{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.2em;margin-bottom:4px}
+.q-item .q-t{font-family:var(--serif);font-size:17px;line-height:1.7;margin-bottom:14px}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tf .b{width:64px;padding:8px 0;font-size:14px;border:1px solid var(--ink4);background:var(--bg);border-radius:3px;letter-spacing:.2em;transition:.15s}
+.tf .b.sel-true{background:var(--true);border-color:var(--true);color:#fff}
+.tf .b.sel-false{background:var(--accent);border-color:var(--accent);color:#fff}
+.tf .conf{flex:1;min-width:180px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.tf .conf b{color:var(--accent);font-weight:400;min-width:34px;text-align:right}
+.q-progress{font-family:var(--mono);font-size:12px;color:var(--ink2);letter-spacing:.14em;margin:20px 0}
+.q-progress b{color:var(--accent)}
+/* 策展人注 */
+details.curator{max-width:760px;margin-top:16px;border-top:1px dashed var(--ink4);padding-top:12px}
+details.curator summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink3);list-style:none}
+details.curator summary::-webkit-details-marker{display:none}
+details.curator summary:hover{color:var(--accent)}
+details.curator .note{font-size:14px;color:var(--ink2);line-height:2;margin-top:10px;border-left:2px solid var(--accent-soft);padding-left:16px}
+details.curator .src{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--ink3);line-height:1.8;letter-spacing:.02em}
+/* 蒙提霍尔 */
+.doors{display:flex;gap:18px;margin:8px 0 14px}
+.door{flex:1;max-width:150px;aspect-ratio:3/4;border:1px solid var(--ink4);border-radius:4px;background:var(--warm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.2s;position:relative}
+.door:hover{border-color:var(--accent)}
+.door .dn{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.2em}
+.door .di{font-size:34px}
+.door.picked{border-color:var(--accent);background:#F6E9E6;box-shadow:0 0 0 1px var(--accent)}
+.door.open-goat{opacity:.55}
+.door.open-car{border-color:var(--true);background:#EDF2EA;box-shadow:0 0 0 1px var(--true)}
+.door .badge{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent)}
+.simgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:560px){.simgrid{grid-template-columns:1fr}}
+.simcol{border:1px solid var(--line);border-radius:4px;padding:12px 16px;background:var(--bg)}
+.simcol .h{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink3)}
+.simcol .n{font-family:var(--serif);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.simcol .n b{color:var(--accent);font-weight:600}
+.simcol .bar{height:6px;background:var(--warm2);border-radius:99px;margin-top:8px;overflow:hidden;position:relative}
+.simcol .bar i{display:block;height:100%;background:var(--accent-soft);border-radius:99px;transition:width .4s}
+.simcol .bar::after{content:"";position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--ink4)}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--ink3);line-height:1.7;margin-top:8px;letter-spacing:.02em}
+/* 点阵 */
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:12px}
+.dots i{width:100%;aspect-ratio:1;border-radius:50%;background:var(--warm2);border:1px solid var(--line)}
+.dots i.tp{background:var(--accent);border-color:var(--accent)}
+.dots i.fp{background:var(--accent-soft);border-color:var(--accent-soft)}
+.dots i.tn{background:#fff;border-color:var(--ink4)}
+.legend{display:flex;gap:18px;margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--ink3);flex-wrap:wrap}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* 数据表 */
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.dtable th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink4);font-weight:400}
+.dtable td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--ink2);font-variant-numeric:tabular-nums}
+.dtable td:first-child{color:var(--ink)}
+.dtable .hl td{background:#F6E9E6;color:var(--ink)}
+.dtable .good td{color:var(--true)}
+.dtable .pct{font-family:var(--serif);font-size:16px;color:var(--ink)}
+/* 散点画布 */
+canvas.plot{width:100%;max-width:520px;height:300px;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
+/* 旅馆 */
+.rooms{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:10px 0}
+.room{border:1px solid var(--ink4);border-radius:3px;padding:8px 2px;text-align:center;background:var(--warm);transition:.35s}
+.room .rn{font-family:var(--mono);font-size:8.5px;color:var(--ink3);letter-spacing:.06em}
+.room .rg{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.room.full{background:var(--warm2)}
+.room.empty{background:#fff;border:1px dashed var(--accent);border-color:var(--accent)}
+.room.empty .rg{color:var(--accent)}
+.room.new{background:#EDF2EA;border-color:var(--true)}
+.status-line{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:8px;letter-spacing:.04em}
+/* 康托尔 */
+.cantor{font-family:var(--mono);font-size:13px;line-height:2.2;background:var(--warm);border:1px solid var(--line);border-radius:4px;padding:16px 20px;max-width:520px}
+.cantor .d{color:var(--accent);font-weight:600}
+.cantor .diag{border-bottom:2px solid var(--accent)}
+/* 代码块 */
+pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.9;background:var(--warm);border:1px solid var(--line);border-radius:4px;padding:16px 20px;overflow-x:auto;max-width:720px;margin:12px 0}
+pre.code .cm{color:var(--ink3)}
+pre.code .rm{text-decoration:line-through;text-decoration-color:var(--accent);color:var(--ink3);background:#F6E9E6;display:inline-block;width:100%}
+pre.code .add{color:var(--accent)}
+/* 蚂蚁 */
+.ant-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+/* 免疫 */
+.vdj{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:10px 0}
+@media(max-width:560px){.vj{grid-template-columns:repeat(2,1fr)}}
+.vdj .cell{border:1px solid var(--line);border-radius:4px;padding:10px 14px;background:#fff;text-align:center}
+.vdj .cell .k{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.14em}
+.vdj .cell .n{font-family:var(--serif);font-size:24px;color:var(--ink)}
+.vdj-total{font-family:var(--serif);font-size:22px;color:var(--accent)}
+/* 三意外 */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:14px 0}
+@media(max-width:720px){.trio{grid-template-columns:1fr}}
+.trio .t{border:1px solid var(--line);border-radius:6px;background:#fff;padding:18px 20px}
+.trio .t .ic{font-size:26px}
+.trio .t h4{font-family:var(--serif);font-size:17px;margin:8px 0 6px;letter-spacing:.06em}
+.trio .t p{font-size:13px;color:var(--ink2);line-height:1.9}
+/* 误藏卡 */
+.myth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:980px}
+@media(max-width:960px){.myth-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.myth-grid{grid-template-columns:1fr}}
+.flip-card{perspective:1200px;height:250px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;background:#fff}
+.face.back{transform:rotateY(180deg);background:var(--warm);border-color:var(--accent-soft)}
+.face .mn{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.14em}
+.face h4{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:8px 0 6px;line-height:1.5}
+.face .myth{font-size:12.5px;color:var(--ink2);line-height:1.7;flex:1}
+.face .popu{margin-top:10px}
+.face .popu .lb{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-bottom:4px}
+.face .popu .tr{height:5px;border-radius:99px;background:var(--warm2);overflow:hidden}
+.face .popu .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-soft),var(--accent));border-radius:99px}
+.face .verdict{font-family:var(--mono);font-size:10px;letter-spacing:.2em;margin-bottom:8px;color:var(--accent)}
+.face .truth{font-size:12.5px;color:var(--ink2);line-height:1.72;flex:1}
+.face .ev{margin-top:8px;font-family:var(--mono);font-size:9.5px;color:var(--ink3);line-height:1.6}
+.flip-hint{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:14px;letter-spacing:.06em}
+/* 报告 */
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;max-width:860px}
+@media(max-width:640px){.report-stats{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.stat .k{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.12em}
+.stat .v{font-family:var(--serif);font-size:30px;color:var(--accent);margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.report-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:14px;max-width:860px}
+.report-table th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink3);text-align:left;padding:8px;border-bottom:1px solid var(--ink4);font-weight:400}
+.report-table td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.6}
+.report-table td.q{color:var(--ink);font-family:var(--serif)}
+.report-table .v{font-family:var(--mono);white-space:nowrap}
+.report-table .ok{color:var(--true)}
+.report-table .bad{color:var(--accent)}
+.cert{margin-top:26px;border:1px solid var(--accent-soft);border-radius:6px;padding:26px 30px;position:relative;overflow:hidden;max-width:860px;background:linear-gradient(135deg,rgba(156,58,46,.05),transparent 60%)}
+.cert .no{position:absolute;top:14px;right:18px;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+.cert h3{font-family:var(--serif);font-size:clamp(20px,3.4vw,26px);font-weight:600;margin-bottom:6px;letter-spacing:.08em}
+.cert .who{font-size:13.5px;color:var(--ink2);max-width:640px}
+.cert .lvl{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.cert .lvl span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--ink2)}
+.skipnote{font-family:var(--serif);color:var(--ink2);font-size:16px;border-left:2px solid var(--accent-soft);padding-left:14px;margin:10px 0}
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:100px;padding:56px 0 72px}
+footer .brand{font-family:var(--serif);font-size:18px;letter-spacing:.2em;margin-bottom:10px}
+footer .brand em{font-style:normal;color:var(--accent)}
+footer p{font-size:13px;color:var(--ink3);max-width:720px;line-height:2}
+footer .links{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px}
+footer .links a{color:var(--ink2);border-bottom:1px solid var(--ink4);padding-bottom:2px}
+footer .links a:hover{color:var(--accent);border-color:var(--accent)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:3px;font-size:13px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:720px){
+  :root{--pad:20px}
+  .hall-head{grid-template-columns:1fr;gap:6px}
+  .hall-num{font-size:44px}
+  .vdj{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:80px}
+}
+/* 08 决策厅 */
+.nb-boxes{display:flex;gap:14px;margin:14px 0}
+.nb{flex:1;border:1.5px solid var(--ink4);border-radius:10px;padding:16px;text-align:center;background:var(--warm);transition:transform .3s,box-shadow .3s;max-width:220px}
+.nb-open{transform:translateY(-4px);box-shadow:0 8px 20px rgba(156,58,46,.15);border-color:var(--accent)}
+.nb-t{font-family:var(--serif);font-size:30px;color:var(--accent)}
+.nb-s{font-size:13px;color:var(--ink2);margin-top:6px}
+.al-group{margin:14px 0;padding:14px;border:1px solid var(--ink4);border-radius:10px;background:var(--warm)}
+.wg-sub{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink2);margin-bottom:10px}
+.al-row{display:flex;align-items:baseline;gap:10px;margin:8px 0;flex-wrap:wrap}
+.al-d{font-size:13px;color:var(--ink2)}
+.act.picked{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.urns{display:flex;gap:14px;margin:14px 0}
+.urn{flex:1;border:1.5px solid var(--ink4);border-radius:10px;padding:16px;text-align:center;background:var(--warm);cursor:pointer;transition:border-color .2s;max-width:220px}
+.urn.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.urn .un{font-family:var(--serif);font-size:20px}
+.urn .ud{font-size:12px;color:var(--ink2);margin-top:4px}
+@media(max-width:640px){.nb-boxes,.urns{flex-direction:column}.nb,.urn{max-width:none}}
+</style>
+</head>
+<body>
+<nav id="top"><div class="nav-in">
+  <a class="nav-brand" href="#top">反事实<em>博物馆</em></a>
+  <div class="nav-links">
+    <a href="#hall0">00 · 校准室</a><a href="#hall1">01 · 概率</a><a href="#hall2">02 · 因果</a><a href="#hall3">03 · 无限</a><a href="#hall4">04 · 物理</a><a href="#hall5">05 · 计算</a><a href="#hall6">06 · 生命</a><a href="#hall7">07 · 误藏</a><a href="#hall8">08 · 决策</a><a href="#exit">出 · 报告</a>
+  </div>
+  <span class="nav-count">已解锁 <b id="unlock">0</b> / 22</span>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>拆书沉浮 · 认知策展 · 专题 02</div>
+    <h1>反事实博物馆</h1>
+    <div class="en">THE MUSEUM OF COUNTERFACTUALS</div>
+    <p class="lede">这里收藏那些<em>明明为真、却令人难以置信</em>的知识。22 件藏品，8 个展厅，以及一场关于你自己的实验——进馆前，请先押注。</p>
+    <div class="hero-cta">
+      <a class="btn" href="#hall0">进入校准室 · 先押注</a>
+      <a class="btn ghost" href="#hall1">直达展厅</a>
+    </div>
+    <div class="hero-card">
+      <div class="k">入馆第一件藏品 · 试看</div>
+      <div class="think">你以为：细菌会"学会"抗药性</div>
+      <div class="fact">事实上：<b>抗药性是抽奖，药物只是筛选</b></div>
+    </div>
+    <div class="hero-meta">预计停留 12 分钟 · 无需登录 · 零外部依赖 · 单文件离线可开 · SCROLL ▾</div>
+  </div>
+</header>
+
+<!-- ═══════════ 零 · 校准室 ═══════════ -->
+<section class="hall" id="hall0">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">零</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 00 · CALIBRATION</div>
+        <h2>校准室</h2>
+        <p class="lede">这座博物馆收藏真相。但在看真相之前，我们先收藏一样东西——你对自己判断力的高估。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-quiz">
+      <div class="ex-head"><span class="ex-no">00.1</span><span class="ex-tag">校准 · 可操作</span></div>
+      <h3>先押注，再看真相</h3>
+      <p>下面 13 条陈述，有的是真的，有的是流传甚广的误传。逐条押注：<b>它是真的吗？你有多确定？</b>旅程结束时，你会拿到一份关于你自己的校准报告。</p>
+      <div id="quiz"></div>
+      <div class="q-progress">已押注 <b id="q-done">0</b> / 13</div>
+      <div class="btnrow">
+        <button class="btn" id="q-finish" onclick="finishQuiz()">完成押注，开始入馆</button>
+        <button class="btn ghost" onclick="skipQuiz()">跳过，直接入馆</button>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">校准（calibration）是判断力的隐形的一半：答对多少固然重要，但<b>你对自己确定程度的声明与实际正确率的差值</b>，才决定你的置信度能不能被别人采信。押注时请诚实——这份报告只属于你自己，它保存在你浏览器的本地存储里，不上传任何地方。</div>
+        <span class="src">方法参考：Kahneman《思考，快与慢》关于过度自信与校准的讨论。</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 壹 · 概率的背叛 ═══════════ -->
+<section class="hall" id="hall1">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">壹</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 01 · PROBABILITY</div>
+        <h2>概率的背叛</h2>
+        <p class="lede">人类的直觉为小样本和线性世界打造。而概率世界，两者都不是。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-monty" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">01.1</span><span class="ex-tag">概率 · 可操作</span></div>
+      <h3>换门，胜率翻倍</h3>
+      <p>三门问题中，主持人打开一扇有山羊的门之后——<em>换门的中奖率是不换门的两倍</em>。不是 50/50。不信？玩 100 局。</p>
+      <div class="wg">
+        <div class="wg-label">MONTY HALL · 手动对局</div>
+        <div class="doors">
+          <div class="door" id="d0"><span class="dn">DOOR 1</span><span class="di">🚪</span></div>
+          <div class="door" id="d1"><span class="dn">DOOR 2</span><span class="di">🚪</span></div>
+          <div class="door" id="d2"><span class="dn">DOOR 3</span><span class="di">🚪</span></div>
+        </div>
+        <div class="status-line" id="monty-status">选一扇门，开始。</div>
+        <div class="btnrow">
+          <button class="act accent" onclick="montySim(true)">⚡ 自动模拟 ×100 · 换门</button>
+          <button class="act accent" onclick="montySim(false)">⚡ 自动模拟 ×100 · 坚持</button>
+          <button class="act" onclick="montyReset()">重置</button>
+        </div>
+        <div class="simgrid">
+          <div class="simcol"><div class="h">坚持原门 · 中奖率</div><div class="n" id="stay-n">— <b>·</b> 0局</div><div class="bar"><i id="stay-bar" style="width:0%"></i></div></div>
+          <div class="simcol"><div class="h">换门 · 中奖率</div><div class="n" id="sw-n">— <b>·</b> 0局</div><div class="bar"><i id="sw-bar" style="width:0%"></i></div></div>
+        </div>
+        <div class="hint">竖线 = 理论胜率（坚持 1/3 ≈ 33%，换门 2/3 ≈ 67%）。手动对局也会计入统计。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">关键是<b>主持人知道门后有什么</b>：他开门不是随机，而是"避开车"的信息操作。你的初始选择有 1/3 概率命中，此时换门必输；有 2/3 概率不中，此时主持人被迫排除另一扇山羊门，换门必赢。 Marilyn vos Savant 1990 年在《Parade》专栏给出答案后被近万名读者（含博士）来信驳斥， simulations 与后续概率教材最终都站在她一边。</div>
+        <span class="src">来源：vos Savant, M. (1990), "Ask Marilyn", Parade Magazine；标准概率教材对条件概率的讨论。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-bday" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">01.2</span><span class="ex-tag">概率 · 可操作</span></div>
+      <h3>23 个人，生日碰撞过半</h3>
+      <p>一个房间里只要有 <b>23 个人</b>，其中两人生日相同的概率就超过 50%；<b>57 人</b>达到 99%；<b>70 人</b>达到 99.9%。人的大脑为"两两配对"而设计，而概率按"所有配对"计算：23 人共有 C(23,2)=253 对，每一对都是一次小小的下注。</p>
+      <div class="wg">
+        <div class="wg-label">BIRTHDAY · 房间人数 N</div>
+        <div class="sliderrow"><span class="lb">房间人数 N</span><input type="range" id="bday-n" min="5" max="120" value="23"><span class="val" id="bday-nv">23 人</span></div>
+        <div class="readout">
+          <div class="r"><div class="k">碰撞概率</div><div class="v big" id="bday-p">50.7%</div></div>
+          <div class="r"><div class="k">配对数 C(N,2)</div><div class="v" id="bday-pairs">253</div></div>
+        </div>
+        <div class="hint" id="bday-hint">需要 366 人，概率才严格等于 100%。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">计算假设 365 天等概率、忽略闰年：P(全不同) = 365/365 × 364/365 × … × (365−N+1)/365，碰撞概率 = 1 − P。直觉失灵的根源是<b>组合爆炸</b>：我们凭"我认识的人里没人生日撞车"估计，但那个样本只有几百对，而 23 人的房间已经有 253 对。赌桌上庄家最懂这个：让房间里的人两两打赌生日，庄家稳赚。</div>
+        <span class="src">来源：经典生日问题；Feller, W.《An Introduction to Probability Theory》第 2 章对此有展开。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-bayes" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">01.3</span><span class="ex-tag">概率 · 可操作</span></div>
+      <h3>99% 准确的检查，也会大多数阳性是误报</h3>
+      <p>一种灵敏度和特异度都高达 <b>99% 的检测</b>，用于万分位的罕见病筛查时，<em>阳性结果里约有一半是健康人</em>。直觉盯着"99% 准确"，概率盯着"基础比率"。</p>
+      <div class="wg">
+        <div class="wg-label">BAYES · 基础比率实验台</div>
+        <div class="sliderrow"><span class="lb">患病率</span><input type="range" id="by-prev" min="1" max="50" value="10"><span class="val" id="by-prev-v">1.0%</span></div>
+        <div class="sliderrow"><span class="lb">灵敏度</span><input type="range" id="by-sens" min="800" max="1000" value="990"><span class="val" id="by-sens-v">99.0%</span></div>
+        <div class="sliderrow"><span class="lb">特异度</span><input type="range" id="by-spec" min="800" max="1000" value="990"><span class="val" id="by-spec-v">99.0%</span></div>
+        <div class="readout">
+          <div class="r"><div class="k">阳性时真正患病</div><div class="v big" id="by-ppv">50.0%</div></div>
+          <div class="r"><div class="k">真阳性/10万人</div><div class="v" id="by-tp">990</div></div>
+          <div class="r"><div class="k">假阳性/10万人</div><div class="v" id="by-fp">990</div></div>
+        </div>
+        <div class="dots" id="by-dots"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>真阳性</span><span><i style="background:var(--accent-soft)"></i>假阳性</span><span><i style="background:#fff;border:1px solid var(--ink4)"></i>阴性</span><span>每圆点 = 1000 人</span></div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">贝叶斯定理在这里的全部工作，是把"检测准"翻译成"给定阳性，患病的概率"。罕见病的基础比率太小，哪怕很小的假阳性率也会在分母里压倒真阳性——这不是检测不行，是<b>你问的问题换了方向</b>。医生群体在这道题上的正确率长期偏低（Casscells et al. 1978 调查中仅约 18%），所以阳性结果先别慌，问一句"这个病的基础比率是多少"。</div>
+        <span class="src">来源：Casscells, W. et al. (1978), N Engl J Med 299:999；Gigerenzer《计算出的风险》对医学统计沟通的讨论。</span>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- ═══════════ 贰 · 因果的陷阱 ═══════════ -->
+<section class="hall" id="hall2">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">贰</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 02 · CAUSATION</div>
+        <h2>因果的陷阱</h2>
+        <p class="lede">数据不会说谎。但数据合谋的时候，会集体撒谎。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-simpson" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">02.1</span><span class="ex-tag">因果 · 可操作</span></div>
+      <h3>同一个真相，两种相反的结论</h3>
+      <p>1973 年，加州大学伯克利分校被质疑"研究生招生歧视女性"：总体录取率<b>男 44%、女 30%</b>。按院系拆开后，六个主要院系里<em>女生录取率在四个院系高于男生</em>。合并与拆分，讲出两个相反的故事。</p>
+      <div class="wg">
+        <div class="wg-label">BERKELEY 1973 · 真实招生数据</div>
+        <div class="btnrow">
+          <button class="act on" id="bk-m" onclick="bkView(0)">合并统计</button>
+          <button class="act" id="bk-s" onclick="bkView(1)">按院系拆分</button>
+        </div>
+        <div id="bk-table"></div>
+        <div class="hint" id="bk-hint">一眼看去：男性录取率高出女性 14 个百分点——1973 年的伯克利因此被推上性别歧视的风口浪尖。但请点「按院系拆分」。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">这是辛普森悖论最著名的真实案例。按院系拆分后，女生在 A/B/D/F 四个系录取率不低于男生；造成总体假象的是<b>申请结构</b>：女生更多申请竞争激烈、录取率低的系（C/E），男生更多申请录取率高的系（A/B）。聚合数据把"申请选择"与"录取歧视"两件事搅在了一起。结论不是"歧视不存在"，而是"<b>这个数据证明不了它存在</b>"——这本身就是统计素养的分水岭。</div>
+        <span class="src">来源：Bickel, P. J., Hammel, E. A., &amp; O'Connell, J. W. (1975), "Sex Bias in Graduate Admissions: Data from Berkeley", Science 187: 398–404.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-berkson" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">02.2</span><span class="ex-tag">因果 · 可操作</span></div>
+      <h3>两种毫无关系的病，在医院里"互相排斥"</h3>
+      <p>如果疾病 A 和疾病 B 在普通人中<b>完全独立</b>，但住院的人里，它们看起来却<em>负相关</em>——患 A 的人反而更少患 B。医院不是随机样本，它是被"患病"这个原因筛选过的门。</p>
+      <div class="wg">
+        <div class="wg-label">BERKSON PARADOX · 选择效应</div>
+        <div class="btnrow">
+          <button class="act on" id="bk2-p" onclick="bk2View(0)">普通居民</button>
+          <button class="act" id="bk2-h" onclick="bk2View(1)">只住院中的人</button>
+        </div>
+        <canvas class="plot" id="bk2-canvas" width="520" height="300"></canvas>
+        <div class="readout"><div class="r"><div class="k">A 与 B 的相关系数 r</div><div class="v" id="bk2-r">+0.02</div></div><div class="r"><div class="k">样本量</div><div class="v" id="bk2-n">600 人</div></div></div>
+        <div class="hint" id="bk2-hint">普通居民中，A、B 各自由独立的均匀随机数生成——它们之间没有任何因果链，相关系数 ≈ 0。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">伯克森悖论（Berkson, 1946）：当样本以"A 或 B 至少其一足够严重"为入组条件时，两个原本独立的变量在样本内呈现负相关。这在医院数据、相亲平台、公司面试池里无处不在——<b>入选条件本身就在制造相关</b>。看见"研究显示 X 与 Y 负相关"，先问一句：这批样本是怎么被选出来的？</div>
+        <span class="src">来源：Berkson, J. (1946), "Limitations of the Application of Fourfold Table Analysis to Hospital Data", Biometrics Bulletin 2(3): 47–53.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-survivor" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">02.3</span><span class="ex-tag">因果 · 可操作</span></div>
+      <h3>你研究的"成功者"，是被死亡筛选过的样本</h3>
+      <p>模拟 800 只基金、各跑十年、每年有一定概率清盘归零。切换"只看活下来的基金"，平均收益会魔术般变好——<em>尽管没有任何一只基金因此变得更优秀</em>。</p>
+      <div class="wg">
+        <div class="wg-label">SURVIVORSHIP · 基金模拟</div>
+        <div class="btnrow">
+          <button class="act on" id="sv-a" onclick="svView(0)">全部 800 只</button>
+          <button class="act" id="sv-s" onclick="svView(1)">只看幸存者</button>
+          <button class="act" onclick="svReset()">🎲 重新生成一批</button>
+        </div>
+        <div class="readout">
+          <div class="r"><div class="k">十年后平均资产</div><div class="v big" id="sv-mul">×1.43</div></div>
+          <div class="r"><div class="k">幸存者平均年化</div><div class="v" id="sv-ann">7.1%</div></div>
+          <div class="r"><div class="k">被隐藏的清盘者</div><div class="v" id="sv-dead">220 只</div></div>
+        </div>
+        <div class="hint" id="sv-hint">含全部 800 只（清盘者计 0）。清盘者已从你的视野中消失，但它们没从统计里消失。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">幸存者偏差的机制与本厅 02.2 完全同构：这里的选择条件是"还活着"。二战统计学家 Abraham Wald 的飞机装甲故事讲的是同一件事——弹孔分布来自"飞回来的飞机"，真正致命的位置恰恰没有弹孔。你读到的每一份"成功者共性研究"，都默认清盘者不存在；而<b>死人不会写回忆录</b>。</div>
+        <span class="src">来源：Wald, A. (1943), "A Method of Estimating Plane Vulnerability Based on Damage of Survivors", CRC memo；Mangel, M. &amp; Samaniego, F. (1984) 对 Wald 工作的复原。</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 叁 · 无限的越界 ═══════════ -->
+<section class="hall" id="hall3">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">叁</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 03 · INFINITY</div>
+        <h2>无限的越界</h2>
+        <p class="lede">无穷不是"很大的数"。它是一种让全部日常直觉失效的怪兽。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-999">
+      <div class="ex-head"><span class="ex-no">03.1</span><span class="ex-tag">数学 · 可操作</span></div>
+      <h3>0.999… 严格等于 1</h3>
+      <p>0.999… 不是"无限接近 1 而差一点点"——<em>它和 1 是同一个数</em>。两者之间的距离小于一切正数，因此只能为 0。这是极限的定义，不是修辞。</p>
+      <div class="wg">
+        <div class="wg-label">EPSILON 挑战台</div>
+        <div class="sliderrow"><span class="lb">9 的个数 n</span><input type="range" id="n9" min="1" max="14" value="6"><span class="val" id="n9-v">n = 6</span></div>
+        <div class="readout">
+          <div class="r"><div class="k">当前数值</div><div class="v" id="n9-x">0.999999</div></div>
+          <div class="r"><div class="k">与 1 的间距</div><div class="v big" id="n9-gap">10⁻⁶</div></div>
+        </div>
+        <div class="hint" id="n9-hint">n 每加 1，间距缩小十倍——而且永远不为 0，直到 n 走到无穷。</div>
+        <div class="btnrow" style="align-items:center">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--ink2)">ε 挑战：</span>
+          <input type="text" id="eps" value="0.0001" style="width:110px;padding:8px 10px;border:1px solid var(--ink4);border-radius:3px;font-family:var(--mono);font-size:13px;background:#fff">
+          <button class="act accent" onclick="epsChallenge()">把 n 推到间距小于你的 ε</button>
+        </div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">接受"0.999… = 1"的心理障碍来自一个执念：小数展开是一段"过程"，总差最后一步。但 0.999… 的定义不是过程，是<b>所有有限前缀趋近的那个数</b>——极限。同理 1/3 = 0.333… 两边乘 3 即得。你挑战任何一个 ε，n 都能追上；间距小于一切正数的数，只能相等。</div>
+        <span class="src">来源：实分析标准内容，参见 Rudin《Principles of Mathematical Analysis》第 3 章数列与级数。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-hotel" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">03.2</span><span class="ex-tag">数学 · 可操作</span></div>
+      <h3>住满的无穷旅馆，永远有房</h3>
+      <p>希尔伯特旅馆有无穷多个房间，且<b>每晚全部住满</b>。新客人到来时，只需让每间房的客人搬到下一间——<em>1 号房就空出来了</em>。再来一辆坐满无穷乘客的大巴？把住客挪到偶数号房，无穷多个奇数号房全部空出。</p>
+      <div class="wg">
+        <div class="wg-label">HILBERT HOTEL · 前 12 间 + ∞</div>
+        <div class="rooms" id="hotel"></div>
+        <div class="btnrow">
+          <button class="act" onclick="hotelNewGuest()">新客人到店</button>
+          <button class="act" onclick="hotelBus()">∞ 大巴到店</button>
+          <button class="act" onclick="hotelReset()">重置</button>
+        </div>
+        <div class="status-line" id="hotel-status">状态：全部住满。</div>
+        <div class="hint">只画出了前 12 个房间；后面还有无穷多间，规律完全相同。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">旅馆的戏法背后是一条严格定理：<b>无穷集合可以与自己的真子集一一对应</b>（自然数 ↔ 偶数）。伽利略早就注意到"平方数和自然数一样多"却不敢下结论，康托尔把它变成了一门学科。所有"无穷＝还有余量"的日常直觉，在这条定理面前全部报废。</div>
+        <span class="src">来源：Hilbert, D. 论无穷（1924–25 演讲，收录于《论无限》）；康托尔集合论标准内容。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-cantor" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">03.3</span><span class="ex-tag">数学 · 可操作</span></div>
+      <h3>有些无穷，比别的无穷更大</h3>
+      <p>无论你怎样列出 0 到 1 之间的全部小数，<em>康托尔对角线都能当场构造出一个不在你列表里的数</em>。实数比自然数"更多"——这不是计数问题，这是已被证明的定理。</p>
+      <div class="wg">
+        <div class="wg-label">CANTOR DIAGONAL · 现场构造</div>
+        <div class="cantor" id="cantor-list"></div>
+        <div class="btnrow"><button class="act accent" onclick="cantorGen()">换一份随机列表</button></div>
+        <div class="hint">不管你的列表多长，<b>d 都不在其中</b>——它在第 k 位上躲开了第 k 个数。所以"列出 0 到 1 之间的全部小数"这件事不可能完成：实数比自然数更多。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">1891 年康托尔的对角线论证是数学史上最美的五页纸之一：假设能列出全部实数，就构造 d 与列表逐位不同，矛盾。它还有一位远房后裔——本馆 05.1 号藏品（停机问题）用的是<b>同一个对角线结构</b>，只是把"数字"换成了"程序"。自指，是一切不可能性的发动机。</div>
+        <span class="src">来源：Cantor, G. (1891), "Über eine elementare Frage der Mannigfaltigkeitslehre", Jahresbericht der DMV 1: 75–78.</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 肆 · 物理的直觉崩塌 ═══════════ -->
+<section class="hall" id="hall4">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">肆</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 04 · PHYSICS</div>
+        <h2>物理的直觉崩塌</h2>
+        <p class="lede">日常尺度养育出来的常识，在极端尺度上不仅是错的，而且错得方向一致。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-simul" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">04.1</span><span class="ex-tag">物理 · 可操作</span></div>
+      <h3>"同时"这件事，没有宇宙标准答案</h3>
+      <p>闪电同时击中列车车头和车尾。<b>站台上的观察者说：同时。</b>列车上的观察者说：<em>车头先亮</em>。两人都对——"是否同时发生"取决于你问谁。日常语言里的"现在"，在物理学中不是一个全局属性。</p>
+      <div class="wg">
+        <div class="wg-label">EINSTEIN 1905 · 思想实验（示意动画）</div>
+        <canvas class="plot" id="train-canvas" width="520" height="300"></canvas>
+        <div class="sliderrow"><span class="lb">车速 v</span><input type="range" id="train-v" min="10" max="90" value="50"><span class="val" id="train-v-v">0.5c</span></div>
+        <div class="btnrow">
+          <button class="act accent" onclick="trainPlay()">▶ 播放思想实验</button>
+          <button class="act" onclick="trainReset()">重置</button>
+        </div>
+        <div class="status-line" id="train-status">蓝点 = 站台观察者 O（静止于两击中间）· 金点 = 列车观察者 O′（随列车高速掠过）· 两圈光波从车头车尾同时扩散。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">爱因斯坦 1905 年《论动体的电动力学》第 1 节的思想实验。光速在所有惯性系中相同，因此两圈光波的扩散在站台系中完全对称、同时到达 O。但 O′ 在光传播期间<b>迎着</b>车头方向运动，于是先接收到车头闪光。要同时保持"光速不变"与"相对性原理"，唯一的出路就是放弃绝对同时性。GPS 卫星钟差、μ 子寿命延长、加速器里的粒子束，每天都在为这一节内容付账。</div>
+        <span class="src">来源：Einstein, A. (1905), "Zur Elektrodynamik bewegter Körper", Annalen der Physik 17: 891, §1.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-eraser" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">04.2</span><span class="ex-tag">物理 · 可操作</span></div>
+      <h3>后来的选择，改写了光子的过去</h3>
+      <p>在光子通过双缝<b>之后</b>再决定是否擦除"路径信息"：擦除，干涉条纹出现；不擦除，条纹消失。<em>后做的决定改变了你如何描述已经发生的事</em>——但它不能用来超光速通信。</p>
+      <div class="wg">
+        <div class="wg-label">DELAYED CHOICE · 量子擦除（示意）</div>
+        <div class="btnrow">
+          <button class="act accent" id="er-b" onclick="erToggle()">⏱ 在光子到达探测器之后，再插入擦除器</button>
+          <button class="act" id="er-g" onclick="erGroup()">按擦除器信号分组显示</button>
+          <button class="act" onclick="erReset()">重置</button>
+        </div>
+        <canvas class="plot" id="er-canvas" width="520" height="240"></canvas>
+        <div class="status-line" id="er-status">屏幕正在积累光子命中点：未分组时，只有一片均匀噪点。</div>
+        <div class="hint">示意动画：条纹不是自动出现的。只有把屏幕命中点与擦除器输出信号<b>事后比对</b>，条纹才在分组数据中显现。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">这是惠勒延迟选择实验（Wheeler, 1978）与量子擦除实验（Scully &amp; Drühl 1982；Kim et al. 2000, PRL 84:1）的核心结构。关键在于：<b>条纹不是自动出现的</b>。只有把屏幕上每个命中点与擦除器的输出信号对应起来——一种普通信道传输的事后比对——两组数据各自才显现条纹。由于比对信息本身不能超光速，没有任何因果律被违反。真正被颠覆的是"粒子在通过缝隙时就已经选定了一条路径"这个执念：在量子层面，"过去"不是一段固定录像，而是与你的提问方式共同构造的叙述。</div>
+        <span class="src">来源：Wheeler, J. A. (1978), Mathematical Foundations of Quantum Theory；Kim, Y.-H. et al. (2000), Phys. Rev. Lett. 84, 1.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-touch" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">04.3</span><span class="ex-tag">物理 · 可操作</span></div>
+      <h3>你从未真正触摸过任何东西</h3>
+      <p>手指"碰到"杯子的瞬间，两个物体的原子<em>从未相碰</em>。你感受到的触觉，是电子云之间电磁斥力与泡利不相容原理共同撑起的一道<b>约 10⁻¹⁰ 米厚的墙</b>。</p>
+      <div class="wg">
+        <div class="wg-label">PAULI WALL · 接触的真相</div>
+        <div class="btnrow"><button class="act accent" id="press-btn" onmousedown="pressStart()" onmouseup="pressEnd()" ontouchstart="pressStart()" ontouchend="pressEnd()">👆 用力按住</button></div>
+        <div class="readout">
+          <div class="r"><div class="k">原子间隙</div><div class="v" id="touch-d">3.0 × 10⁻¹⁰ m</div></div>
+          <div class="r"><div class="k">斥力陡峭度</div><div class="v big" id="touch-f">—</div></div>
+        </div>
+        <div class="hint">你越用力，间距只缩小一点点——斥力势垒随距离指数式上升。所谓"硬"，就是这道墙。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">两个中性原子的电子云靠近时，电磁相互作用急剧增强；根据泡利不相容原理，电子也不能挤占同一量子态。宏观上表现为一道陡峭上升的斥力势垒——这就是固体"不可入性"的来源。你坐下时椅子在支撑你，不是靠原子"接触"，而是靠这堵墙；你之所以不会从地板掉下去，理由相同。<b>"接触力"从来不是接触，它是场。</b></div>
+        <span class="src">来源：固体物理与量子力学标准内容；可参见 Feynman《物理学讲义》第一卷对接触力的讨论。</span>
+      </details>
+    </article>
+  </div>
+</section>
+<!-- ═══════════ 伍 · 计算的暗面 ═══════════ -->
+<section class="hall" id="hall5">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">伍</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 05 · COMPUTATION</div>
+        <h2>计算的暗面</h2>
+        <p class="lede">可计算性的边界，比任何一段代码都更深刻地划定了"能力"这个词的极限。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-halting" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">05.1</span><span class="ex-tag">计算 · 可操作</span></div>
+      <h3>不存在判断所有程序的程序</h3>
+      <p>你可以写工具检测<b>某些</b>死循环。但你永远写不出一个通用程序，对任意输入程序都正确判定"会不会停"。<em>这不是工程问题，这是被证明的不可能。</em></p>
+      <div class="wg">
+        <div class="wg-label">HALTING ORACLE · 你当一回预言机</div>
+        <p style="font-size:14px;color:var(--ink2);margin-bottom:10px">热身——下面三个程序，会不会停？逐个押你的判断：</p>
+        <div id="halt-warmup"></div>
+        <hr class="rule" style="margin:18px 0">
+        <p style="font-size:14px;color:var(--ink2);margin-bottom:10px">现在，<b>悖论程序</b>登场：</p>
+        <pre class="code">P = 读取你(预言机)对 P 的判决；
+若判决为「会停」 → P 进入死循环；
+若判决为「不会停」 → P 立即停机。</pre>
+        <div class="btnrow"><button class="act accent" onclick="haltParadox()">把你逼入死角 ▸</button></div>
+        <div class="status-line" id="halt-status"></div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">图灵 1936 年的停机问题证明是计算机科学的"原爆点"。它一刀切掉了整个领域的天真幻想：不存在检测所有 bug 的万能工具、不存在证明所有定理的通用机器、不存在"先把所有情况列出来再选最优"的通用解法。程序验证、杀毒、AI 安全的边界都从这一定理出发。它也是本馆 03.3 号藏品（康托尔对角线）在计算世界的回响——<b>自指，是一切不可能性的发动机</b>。</div>
+        <span class="src">来源：Turing, A. M. (1937), "On Computable Numbers…", Proc. London Math. Soc. s2-42: 230.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-ant" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">05.2</span><span class="ex-tag">计算 · 可操作</span></div>
+      <h3>规则里没有的高速公路</h3>
+      <p>兰顿蚂蚁只有两条规则：<b>白格右转、黑格左转</b>，走到哪就把格子颜色翻过来。前一万步它只是乱涂——然后，一道规则中完全不存在的"高速公路"开始生长。</p>
+      <div class="wg">
+        <div class="wg-label">LANGTON'S ANT · 现场演示</div>
+        <canvas class="plot" id="ant-canvas" width="520" height="330"></canvas>
+        <div class="ant-ctl">
+          <button class="act accent" id="ant-play" onclick="antToggle()">▶ 开始</button>
+          <button class="act" onclick="antSpeed(1)">×1</button>
+          <button class="act on" onclick="antSpeed(20)">×20</button>
+          <button class="act" onclick="antSpeed(300)">×300</button>
+          <button class="act" onclick="antReset()">重置</button>
+          <span>步数 <b id="ant-steps" style="color:var(--accent)">0</b></span>
+        </div>
+        <div class="hint">前 ~10000 步是对称的乱涂；之后蚂蚁开始沿对角线搭建"高速公路"——规则里没有任何一行提到它。×300 档约一分钟内可见。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">兰顿蚂蚁（Langton, 1986）是<b>涌现</b>（emergence）的标本：系统层面的结构（高速公路）在规则层面没有任何对应物。康威生命游戏走得更远——它被证明是图灵完备的，几条局部规则足以模拟任何计算机。安德森的"More Is Different"讲的是同一件事：每一层都有只属于自己的规律，无法从下一层直接读出。</div>
+        <span class="src">来源：Langton, C. G. (1986), Physica D 22: 120；Anderson, P. W. (1972), "More Is Different", Science 177: 393.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-ub" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">05.3</span><span class="ex-tag">计算 · 可操作</span></div>
+      <h3>编译器比你更相信你的代码</h3>
+      <p>C/C++ 的规则是：程序员承诺某些错误（如解引用空指针）<b>永不发生</b>，一旦发生即为"未定义行为"。于是编译器理直气壮地<em>把你的空指针检查删掉</em>——因为在它的世界里，那个分支永远走不到。</p>
+      <div class="wg">
+        <div class="wg-label">UNDEFINED BEHAVIOR · 亲眼看着防御消失</div>
+        <pre class="code">void handle(struct device *dev) {
+    <span class="cm">configure(dev);   // ← 先解引用，后判空</span>
+    ...
+    <span id="ub-check">if (!dev)             // ← 你以为的双保险
+        return;</span>
+    dev-&gt;power_on();
+}</pre>
+        <div class="btnrow"><button class="act accent" onclick="ubOptimize()">让编译器优化看看</button><button class="act" onclick="ubReset()">重置</button></div>
+        <div class="status-line" id="ub-status">静态编译（-O0）：你的检查还在。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">Linux 内核中真实发生过的故事：一段防御性空指针检查被 GCC 整体删除——"解引用空指针是未定义行为"意味着"dev 为空时后面的代码本就不该执行"，编译器据此判定第二次检查恒为真、可安全移除。dev 真为空时，程序崩溃在检查消失的地方。<b>未定义行为不是坏运气，它是编译器的一张授权书。</b>这也是 Rust 把"安全"从承诺变成制度的原因。</div>
+        <span class="src">来源：LWN.net 内核空指针检查删除讨论（2009）；ISO/IEC 9899 对未定义行为的定义。</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 陆 · 生命的反常识 ═══════════ -->
+<section class="hall" id="hall6">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">陆</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 06 · LIFE</div>
+        <h2>生命的反常识</h2>
+        <p class="lede">进化不在乎效率与优雅，它只在乎"此刻能活"。于是生命写满了反直觉的补丁。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-luria" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">06.1</span><span class="ex-tag">生命 · 可操作</span></div>
+      <h3>抗药性不是"学会"的，是抽奖抽中的</h3>
+      <p>细菌在接触抗生素<b>之前</b>，就已经靠随机突变产生了抗性个体。药物只是<em>选择</em>了它们。这不是比喻——这是 1943 年一场可以用浏览器重跑的实验证明的。</p>
+      <div class="wg">
+        <div class="wg-label">LURIA–DELBRÜCK · 波动实验模拟</div>
+        <div class="sliderrow"><span class="lb">突变率 μ</span><input type="range" id="mu" min="1" max="20" value="5"><span class="val" id="mu-v">5×10⁻³</span></div>
+        <div class="btnrow"><button class="act accent" onclick="luriaRun()">🧪 跑一遍波动实验</button></div>
+        <div class="readout">
+          <div class="r"><div class="k">实测方差 / 均值</div><div class="v big" id="ld-vm">—</div></div>
+          <div class="r"><div class="k">"接触后诱导"预测</div><div class="v">≈ 1</div></div>
+          <div class="r"><div class="k">头奖管抗性数</div><div class="v" id="ld-jack">—</div></div>
+        </div>
+        <div class="hint" id="ld-hint">120 个平行培养管，各由 1 个细胞长到约 400 万。早期突变的抗性克隆随分裂指数放大，形成"头奖管"——大奖只有先抽中才存在。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">Luria 与 Delbrück（1943）的波动实验：若抗性是接触噬菌体后"诱导"产生，各管抗性菌数应服从泊松分布（方差 ≈ 均值）；若来自接触前的随机突变，早突变管的克隆会远超平均，方差远大于均值。结果压倒性支持后者——<b>突变先于选择</b>。这直接改写了耐药性治理逻辑：耐药菌不是药物"教"出来的，是不当用药"筛"出来的，用药策略（剂量、疗程、联合）才是真正的战场。</div>
+        <span class="src">来源：Luria, S. E. &amp; Delbrück, M. (1943), Genetics 28: 491–511.</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-vdj" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">06.2</span><span class="ex-tag">生命 · 可操作</span></div>
+      <h3>两万个基因，十万亿种武器</h3>
+      <p>人类只有约<b>2 万个蛋白编码基因</b>，却能产生 <em>10¹¹ 种以上</em>不同抗体——包括识别你这辈子绝不会遇到的病毒所需的抗体。免疫系统不储存敌人的档案，它预演了全部可能的敌人。</p>
+      <div class="wg">
+        <div class="wg-label">V(D)J RECOMBINATION · 组合数学</div>
+        <div class="vdj">
+          <div class="cell"><div class="k">V 片段</div><div class="n" id="vdj-v">40</div></div>
+          <div class="cell"><div class="k">D 片段</div><div class="n" id="vdj-d">23</div></div>
+          <div class="cell"><div class="k">J 片段</div><div class="n" id="vdj-j">6</div></div>
+          <div class="cell"><div class="k">连接区随机性</div><div class="n">~10⁶</div></div>
+        </div>
+        <div class="readout"><div class="r"><div class="k">组合库容量</div><div class="v vdj-total">40 × 23 × 6 × 10⁶ ≈ 10¹² 种</div></div><div class="r"><div class="k">蛋白编码基因</div><div class="v">~20,000</div></div></div>
+        <div class="btnrow"><button class="act" onclick="vdjShuffle()">🔀 洗一次牌</button></div>
+        <div class="hint" id="vdj-hint">V(D)J 重组把几十个基因片段像洗牌一样拼接，拼接处还有随机插入缺失——"基因太少"被乘法变成了"库太大"。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">乘积效应把"基因太少"变成"库太大"：免疫系统用<b>生成</b>代替了<b>存储</b>。疫苗起效的原理就是预先点亮这个巨大库中对应的一小撮。代价是偶尔洗牌失控，表现为自身免疫病与淋巴瘤。</div>
+        <span class="src">来源：Janeway《免疫生物学》；Elgert (2009), Immunology（库容量 10¹¹–10¹³）。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-trio" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">06.3</span><span class="ex-tag">生命</span></div>
+      <h3>你的身体，是三场意外合作的产物</h3>
+      <p>你骨骼里的钙铁来自爆炸的恒星；你胎盘的形成依赖亿万年前感染过你祖先的病毒；你细胞里的氧，来自蓝细菌排放的"废气"。<em>你不是单一的物种，你是一场合谋。</em></p>
+      <div class="trio">
+        <div class="t"><div class="ic">☄️</div><h4>星尘</h4><p>碳、氧、钙、铁……比锂更重的元素几乎全部在恒星熔炉与超新星爆发中合成。你身上的原子，大多是爆炸的遗产。</p></div>
+        <div class="t"><div class="ic">🧬</div><h4>病毒遗产</h4><p>合胞素（syncytin）——胎盘细胞融合的关键蛋白——基因来自远古逆转录病毒的"内卷"。没有它，胎生哺乳动物可能不会存在。</p></div>
+        <div class="t"><div class="ic">🦠</div><h4>蓝细菌</h4><p>约 24 亿年前，蓝细菌用光合作用充满大气层的氧——一次彻底的"污染物"全球事件，也是你每次呼吸的来源。</p></div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">重元素恒星起源见 B²FH（1957）；胎盘病毒基因在多个哺乳动物谱系独立捕获（Lavialle et al., 2013）；大氧化事件把大气从无氧改造为富氧。三件事共同说明：<b>生命史是一部"事故再利用"史</b>——没有一次是按蓝图施工的。</div>
+        <span class="src">来源：Burbidge et al. (1957), Rev. Mod. Phys. 29: 547；Lavialle et al. (2013), C. R. Biologies 336: 43.</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 捌 · 决策的裂缝 ═══════════ -->
+<section class="hall" id="hall8">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">捌</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 08 · DECISION</div>
+        <h2>决策的裂缝</h2>
+        <p class="lede">"理性"这个词在这里开始漏风：三条被严格证明的裂缝，都通向同一个方向——没有一套规则能同时满足你对理性的全部直觉。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-newcomb" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">08.1</span><span class="ex-tag">决策 · 可操作</span></div>
+      <h3>预测者已经知道了你的选择</h3>
+      <p>面前两个盒子：B1 里永远有 <b>1,000 元</b>；B2 里要么有 <b>100 万，要么是空的</b>。你有两个选项——<em>只拿 B2，或两个都拿</em>。关键规则：一个预测准确率 99% 的存在，昨天已经预测了你的选择。它若预测你"只拿 B2"，就往 B2 放 100 万；若预测你"两个都拿"，B2 就是空的。</p>
+      <div class="wg">
+        <div class="wg-label">NEWCOMB'S PARADOX · 一锤定音</div>
+        <div class="nb-boxes">
+          <div class="nb" id="nb1"><div class="nb-t">B1</div><div class="nb-s">确定 1,000 元</div></div>
+          <div class="nb" id="nb2"><div class="nb-t">B2</div><div class="nb-s">? 元</div></div>
+        </div>
+        <div class="btnrow">
+          <button class="act accent" onclick="nbChoose(false)">只拿 B2</button>
+          <button class="act" onclick="nbChoose(true)">两个都拿</button>
+        </div>
+        <div class="status-line" id="nb-status">预测者昨天已封盒。你现在想什么都改变不了 B2——但你还是想先算一算，对吧？</div>
+        <div class="readout">
+          <div class="r"><div class="k">你的累计收益</div><div class="v" id="nb-total">0 元</div></div>
+          <div class="r"><div class="k">只拿 B2 平均</div><div class="v" id="nb-avg1">—</div></div>
+          <div class="r"><div class="k">都拿 平均</div><div class="v" id="nb-avg2">—</div></div>
+        </div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">一盒论者（因果决策理论）：你的动作影响不了已封的盒子，"都拿"严格占优——至少多拿 1000。两盒论者（证据决策理论）：选"都拿"的人正是被预测为"都拿"的人，选"只拿 B2"几乎必然拿到 100 万。诺齐克 1969 年提出此悖论时说：给它一千年，哲学也没能达成一致。<b>两条推理链各自无懈可击，结论却相反——裂缝不在逻辑里，在"理性"一词本身。</b></div>
+        <span class="src">来源：Nozick, R. (1969), "Newcomb's Problem and Two Principles of Choice"。冯·诺依曼-摩根斯坦期望框架下的讨论见各决策理论教材。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-allais" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">08.2</span><span class="ex-tag">决策 · 可操作</span></div>
+      <h3>你会在 5 分钟内违反自己的效用函数</h3>
+      <p>两组选择题。绝大多数人在 A 组选稳妥、在 B 组选冒险——包括自认理性的人。问题是：<em>这两次选择在数学上互相矛盾</em>。阿莱 1953 年用它击穿了期望效用理论，顺手拿下 1988 年诺贝尔奖。</p>
+      <div class="wg">
+        <div class="wg-label">ALLAIS PARADOX · 两组选择</div>
+        <div id="allais-area"></div>
+        <div class="status-line" id="allais-status"></div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">A 组：1.0 拿 100 万 vs 0.10 拿 500 万 / 0.89 拿 100 万。B 组：0.11 拿 100 万 vs 0.10 拿 500 万。两个共同的第三选项在两组里只差同一个 0.89 概率项——按独立性公理，两组偏好必须同向。现实中 82% 的人 A 选稳、B 选险（重复实验一致）。卡尼曼的前景理论用"确定性效应"解释：100% 就是最诱人的数字。<b>你不是在评估概率，你是在购买"确定"这种感觉。</b></div>
+        <span class="src">来源：Allais, M. (1953), Econometrica 21: 503；Kahneman &amp; Tversky (1979), Econometrica 47: 263。</span>
+      </details>
+    </article>
+
+    <article class="ex" id="ex-ellsberg" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">08.3</span><span class="ex-tag">决策 · 可操作</span></div>
+      <h3>你害怕的不是风险，是"不知道"</h3>
+      <p>两个罐子：红罐里 50 红 50 黑，白罐里 100 个球但红黑比例<em>未知</em>。抽黑球赢钱。几乎所有人都选红罐——尽管按任何单一概率估计，白罐至少不差。<em>你看重的不是赢面，是"已知的 50%"本身。</em></p>
+      <div class="wg">
+        <div class="wg-label">ELLSBERG PARADOX · 抽球实验</div>
+        <div class="urns">
+          <div class="urn" id="urn-r"><div class="un">红罐</div><div class="ud">50 红 · 50 黑</div></div>
+          <div class="urn" id="urn-w"><div class="un">白罐</div><div class="ud">100 球 · 红黑未知</div></div>
+        </div>
+        <div class="btnrow">
+          <button class="act accent" onclick="ellPick('r')">从红罐抽</button>
+          <button class="act" onclick="ellPick('w')">从白罐抽</button>
+        </div>
+        <div class="status-line" id="ell-status"></div>
+        <div class="hint" id="ell-hint">若你认为白罐黑球少于 50，你应同时认为它红球多于 50——那么把奖励换成红球时你应偏好白罐。但多数人两个方向都选红罐：偏好随问题措辞翻转，说明你根本没在用单一概率评估它。</div>
+      </div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">埃尔斯伯格悖论（Ellsberg, 1961）暴露的是<b>模糊厌恶</b>（ambiguity aversion）：人对"未知概率"额外收费，哪怕客观上不划算。它击穿了萨维奇主观期望效用理论的确定性公理。埃尔斯伯格本人后来更有名的事迹是把"五角大楼文件"泄露给媒体。本馆藏品 02.2（伯克森）讲选择效应，这件讲的是：连你的"概率感"本身都不是一个数字。投资里"不熟的生意不碰"、保险里为模糊风险付溢价，都是它的日常形态。</div>
+        <span class="src">来源：Ellsberg, D. (1961), "Risk, Ambiguity, and the Savage Axioms", QJE 75: 643.</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 柒 · 误藏陈列室 ═══════════ -->
+<section class="hall" id="hall7">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">柒</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>HALL 07 · DEBUNKED</div>
+        <h2>误藏陈列室</h2>
+        <p class="lede">博物馆也收藏错误。最危险的知识，是伪装成"反常识"的谣言——点击翻面，看证据。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-myths" data-unlock="1">
+      <div class="ex-head"><span class="ex-no">07.1</span><span class="ex-tag">误藏 · 可操作</span></div>
+      <h3>十六件曾被整个社会相信的"事实"</h3>
+      <p>它们都曾以"鲜为人知的真相"身份流传。要过海关的从来不只是真话——<em>谣言也需要被收藏、被编号、被证伪</em>。</p>
+      <div class="flip-hint">▸ 点击卡片翻面 · 看证据</div>
+      <div class="myth-grid" id="myth-grid"></div>
+      <details class="curator"><summary>▸ 策展人注</summary>
+        <div class="note">这一厅是整座博物馆的免疫系统。判断"惊人真相"的三个可复用动作：① 找<b>一手来源</b>；② 问<b>机制</b>（有说得通的物理/生物学路径吗）；③ 查<b>流传度</b>——传播最广的"冷知识"恰恰最值得先怀疑。本馆全部藏品均按此流程入库。</div>
+        <span class="src">方法参考：Kahneman《噪声》；证据分级参考 GRADE 体系。</span>
+      </details>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ 出 · 报告 ═══════════ -->
+<section class="hall" id="exit">
+  <div class="wrap">
+    <div class="hall-head">
+      <div class="hall-num">出</div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>EXIT · CALIBRATION REPORT</div>
+        <h2>出口：关于你的报告</h2>
+        <p class="lede">旅程的最后一件藏品，是你进馆时押下的那些注。</p>
+      </div>
+    </div>
+
+    <article class="ex" id="ex-report">
+      <div class="ex-head"><span class="ex-no">EX.1</span><span class="ex-tag">你的数据</span></div>
+      <h3>你的判断力校准报告</h3>
+      <div id="report-body"></div>
+      <div class="cert">
+        <div class="no">NO. <span id="cert-no">BWG-0000</span></div>
+        <h3>反事实探索者证书</h3>
+        <p class="who">兹证明持证者完成了反事实博物馆全馆 19 件藏品的探索，并在入馆押注中直面了自己的置信度与事实之间的差值。</p>
+        <div class="lvl"><span id="cert-lvl-1">校准押注</span><span>全馆 19 件藏品</span><span>拆书沉浮 · 认知策展</span></div>
+      </div>
+      <div class="btnrow" style="margin-top:24px">
+        <button class="btn" onclick="shareMuseum()">📮 把这座博物馆分享出去</button>
+        <button class="btn ghost" onclick="retest()">重新测试一遍</button>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);margin-top:14px;max-width:560px">这座博物馆的藏品都不长，但每件都会让大脑咯噔一下。分享它，让别人也测测自己的校准度。</p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">拆书沉浮 · <em>认知策展</em></div>
+    <p>本馆为交互式知识专题：全部数学结论可独立验证，全部科学表述取自公开文献，实验数据均为浏览器内实时模拟（因果厅除外——使用 Bickel et al. 1975 发表的真实招生数据）。页面为零外部依赖的单文件作品，可离线打开。概念致敬 WorkBuddy「1024 造物挑战」参赛作品《反事实博物馆》。</p>
+    <p style="margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em">REFERENCES · 各藏品出处见每件展品的策展人注</p>
+    <div class="links">
+      <a href="/">← 返回拆书博客</a>
+      <a href="/shijing/">财富十境 ↗</a>
+      <a href="https://www.workbuddy.link/p/yERBoiFKNKz8EBHxlUxGSl" target="_blank" rel="noopener">原作致敬 ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('show')},2600)}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sup(n){return String(n).split('').map(function(c){return SUP[c]||c}).join('')}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+
+/* ===== 00 校准室 ===== */
+var QS=[
+["三门问题中，换门的中奖率是不换门的两倍。",1],
+["23 个人里，至少两人生日相同的概率超过 50%。",1],
+["准确率 99% 的医学检测，用在罕见病上时，阳性结果也可能过半是误报。",1],
+["两个各自成立的趋势，合并成总体之后可能变成相反的趋势。",1],
+["0.999… 严格小于 1。",0],
+["一座已经住满的无穷旅馆，还能再住进无穷多位新客人。",1],
+["两个固体“接触”时，它们的原子从未真正碰到彼此。",1],
+["“是否同时发生”这个问题，全宇宙有唯一的标准答案。",0],
+["不存在一个能判断任意程序是否会停机的通用程序。",1],
+["规则极简的虚拟蚂蚁，会自行建造出规则中不存在的“高速公路”。",1],
+["细菌的抗生素抗性，是接触药物之后“学会”的。",0],
+["你的身体里此刻就带着能识别你从未见过的病毒的免疫武器。",1],
+["人的静脉血是蓝色的。",0]];
+var quiz=load('bwg-quiz',{ans:[null,null,null,null,null,null,null,null,null,null,null,null,null],done:0,skip:0,ts:Date.now()});
+function quizCount(){return quiz.ans.filter(Boolean).length}
+function renderQuiz(){var el=$('quiz');el.innerHTML='';
+  QS.forEach(function(q,i){
+    var d=document.createElement('div');d.className='q-item'+(quiz.ans[i]?' done':'');
+    var a=quiz.ans[i]||{};
+    d.innerHTML='<div class="q-no">NO.'+(i+1<10?'0':'')+(i+1)+'</div><div class="q-t">'+q[0]+'</div>'+
+    '<div class="tf"><button class="b'+(a.tf===true?' sel-true':'')+'">真</button>'+
+    '<button class="b'+(a.tf===false?' sel-false':'')+'">假</button>'+
+    '<div class="conf"><span>确定度</span><input type="range" min="50" max="100" value="'+(a.conf||80)+'"><b>'+(a.conf||80)+'%</b></div></div>';
+    var bs=d.querySelectorAll('.b'),sl=d.querySelector('input'),vb=d.querySelector('.conf b');
+    bs[0].onclick=function(){setAns(i,true,+sl.value)};
+    bs[1].onclick=function(){setAns(i,false,+sl.value)};
+    sl.oninput=function(){vb.textContent=sl.value+'%';if(quiz.ans[i]){quiz.ans[i].conf=+sl.value;save('bwg-quiz',quiz)}};
+    el.appendChild(d)});
+  $('q-done').textContent=quizCount()}
+function setAns(i,tf,conf){quiz.ans[i]={tf:tf,conf:conf};save('bwg-quiz',quiz);renderQuiz()}
+function finishQuiz(){var n=quizCount();if(n<13){toast('还有 '+(13-n)+' 条未押注');return}
+  quiz.done=1;quiz.skip=0;save('bwg-quiz',quiz);renderReport();toast('押注完成。现在入馆——真相见。');setTimeout(function(){location.hash='#hall1'},400)}
+function skipQuiz(){quiz.skip=1;save('bwg-quiz',quiz);renderReport();location.hash='#hall1'}
+function gotoQuiz(){location.hash='#hall0'}
+function renderReport(){var el=$('report-body');
+  if(!quiz.done){el.innerHTML='<p class="skipnote">你'+(quiz.skip?'跳过了':'还没有完成')+'校准室的押注。没有你的赌注，这件藏品就不存在——它收藏的正是你的置信度与事实之间的差值。</p><div class="btnrow"><button class="btn" onclick="gotoQuiz()">回去押注</button></div><div class="report-stats"><div class="stat"><div class="k">平均置信度</div><div class="v">—</div></div><div class="stat"><div class="k">实际正确率</div><div class="v">—</div></div><div class="stat"><div class="k">过度自信差距</div><div class="v">—</div></div></div>';
+    $('cert-lvl-1').textContent='未押注';return}
+  var conf=0,ok=0,rows='';
+  quiz.ans.forEach(function(a,i){var right=a.tf===!!QS[i][1];conf+=a.conf;if(right)ok++;
+    rows+='<tr><td class="q">'+QS[i][0]+'</td><td class="v">'+(a.tf?'真':'假')+' · '+a.conf+'%</td><td class="v">'+(QS[i][1]?'真':'假')+'</td><td class="v '+(right?'ok':'bad')+'">'+(right?'✓ 对':'✗ 错')+'</td></tr>'});
+  conf=Math.round(conf/13);var acc=Math.round(ok/13*100),gap=conf-acc;
+  el.innerHTML='<div class="report-stats"><div class="stat"><div class="k">平均置信度</div><div class="v">'+conf+'%</div><div class="d">你押注时声称的确定程度</div></div><div class="stat"><div class="k">实际正确率</div><div class="v" style="color:var(--true)">'+acc+'%</div><div class="d">与事实相符的比例</div></div><div class="stat"><div class="k">过度自信差距</div><div class="v">'+(gap>0?'+':'')+gap+' pp</div><div class="d">'+(gap>0?'你比自己的正确率更自信':gap<0?'你比自己的正确率更谦逊':'完美校准')+'</div></div></div><table class="report-table"><tr><th>陈述</th><th>你的押注</th><th>事实</th><th>判定</th></tr>'+rows+'</table>';
+  $('cert-lvl-1').textContent='校准押注 ✓';
+  $('cert-no').textContent='BWG-'+(1000+quiz.ts%9000)}
+function shareMuseum(){var txt='反事实博物馆｜19 件明明为真、却令人难以置信的藏品。进馆先押注，出馆领走你的判断力校准报告 → https://chai-book-blog.pages.dev/bowuguan/';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('分享文案已复制')},function(){fallbackCopy(txt)})}else fallbackCopy(txt)}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('分享文案已复制')}catch(e){toast('复制失败，请手动复制链接')}document.body.removeChild(ta)}
+function retest(){try{localStorage.removeItem('bwg-quiz');localStorage.removeItem('bwg-unlock')}catch(e){}location.hash='#hall0';location.reload()}
+
+/* ===== 解锁计数 ===== */
+(function(){var set=new Set(load('bwg-unlock',[])),exs=document.querySelectorAll('[data-unlock]');
+  function u(){$('unlock').textContent=Math.min(set.size,22)}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set.add(e.target.id);save('bwg-unlock',Array.from(set));u();io.unobserve(e.target)}})},{threshold:.2});exs.forEach(function(x){io.observe(x)})}else{exs.forEach(function(x){set.add(x.id)})}u()})();
+
+/* ===== 01.1 蒙提霍尔 ===== */
+var doors=[$('d0'),$('d1'),$('d2')];
+var M={car:-1,pick:-1,open:-1,phase:0,stay:{n:0,w:0},sw:{n:0,w:0}};
+function mRender(reveal){doors.forEach(function(d,i){d.className='door';var di=d.querySelector('.di');di.textContent='🚪';
+  if(M.phase>=1&&i===M.pick)d.classList.add('picked');
+  if(M.phase>=2&&i===M.open){d.classList.add('open-goat');di.textContent='🐐'}
+  if(reveal&&i===M.car){d.classList.add('open-car');di.textContent='🚗'}})}
+function mStats(){[['stay','stay-n','stay-bar'],['sw','sw-n','sw-bar']].forEach(function(c){
+  var st=M[c[0]],p=st.n?Math.round(st.w*100/st.n):0;
+  $(c[1]).innerHTML=(st.n?p+'%':'—')+' <b>·</b> '+st.n+'局';$(c[2]).style.width=p+'%'})}
+function mRound(i){
+  if(M.phase===0){M.car=Math.floor(Math.random()*3);M.pick=i;
+    var opts=[0,1,2].filter(function(x){return x!==M.car&&x!==M.pick});
+    M.open=opts[Math.floor(Math.random()*opts.length)];M.phase=2;
+    mRender(false);$('monty-status').textContent='主持人打开了 DOOR '+(M.open+1)+'（山羊）。换门还是坚持？点另一扇门＝换；再点原门＝坚持。';return}
+  if(M.phase===2){var stay=(i===M.pick);if(!stay)M.pick=i;M.phase=3;mRender(true);
+    var win=M.pick===M.car;
+    if(stay){M.stay.n++;if(win)M.stay.w++}else{M.sw.n++;if(win)M.sw.w++}
+    mStats();$('monty-status').textContent=(win?'🎉 中奖！':'🐐 山羊。')+(stay?'你坚持了原门。':'你换了门。')+'再点任意门开始新一局。';return}
+  if(M.phase===3){M={car:-1,pick:-1,open:-1,phase:0,stay:M.stay,sw:M.sw};mRender(false);$('monty-status').textContent='选一扇门，开始新一局。'}}
+doors.forEach(function(d,i){d.onclick=function(){mRound(i)}});
+function montySim(swap){for(var k=0;k<100;k++){var car=Math.floor(Math.random()*3),pick=Math.floor(Math.random()*3);
+  if(swap)pick=[0,1,2].filter(function(x){return x!==pick&&x!==car})[0];
+  var st=swap?M.sw:M.stay;st.n++;if(pick===car)st.w++}
+  M.phase=3;M.car=-1;M.pick=-1;M.open=-1;mRender(false);mStats();
+  $('monty-status').textContent='自动模拟 100 局完成（'+(swap?'换门':'坚持')+'）。理论胜率：坚持 1/3 ≈ 33%，换门 2/3 ≈ 67%。'}
+function montyReset(){M={car:-1,pick:-1,open:-1,phase:0,stay:M.stay,sw:M.sw};mRender(false);$('monty-status').textContent='选一扇门，开始。'}
+mStats();
+
+/* ===== 01.2 生日 ===== */
+function bdayUpd(){var n=+$('bday-n').value;$('bday-nv').textContent=n+' 人';
+  var p=1;if(n<=365){for(var i=0;i<n;i++)p*=(365-i)/365}else p=0;
+  $('bday-p').textContent=(100*(1-p)).toFixed(1)+'%';
+  $('bday-pairs').textContent=(n*(n-1)/2).toLocaleString();
+  $('bday-hint').textContent=n>=366?'需要 366 人，概率才严格等于 100%。':'23 人时已过半（50.7%）；57 人 → 99%；70 人 → 99.9%。大脑按"两两"数，概率按"所有配对"算。'}
+$('bday-n').oninput=bdayUpd;bdayUpd();
+
+/* ===== 01.3 贝叶斯 ===== */
+function bayesUpd(){var prev=+$('by-prev').value/1000,sens=+$('by-sens').value/1000,spec=+$('by-spec').value/1000;
+  $('by-prev-v').textContent=(prev*100).toFixed(1)+'%';$('by-sens-v').textContent=(sens*100).toFixed(1)+'%';$('by-spec-v').textContent=(spec*100).toFixed(1)+'%';
+  var tp=Math.round(1e5*prev*sens),fp=Math.round(1e5*(1-prev)*(1-spec));
+  $('by-tp').textContent=tp.toLocaleString();$('by-fp').textContent=fp.toLocaleString();
+  $('by-ppv').textContent=((tp+fp?100*tp/(tp+fp):0)).toFixed(1)+'%';
+  var tpD=Math.min(60,Math.round(tp/1000)),fpD=Math.min(60,Math.round(fp/1000)),h='';
+  for(var i=0;i<100;i++)h+='<i class="'+(i<tpD?'tp':i<tpD+fpD?'fp':'')+'"></i>';
+  $('by-dots').innerHTML=h}
+['by-prev','by-sens','by-spec'].forEach(function(id){$(id).oninput=bayesUpd});bayesUpd();
+
+/* ===== 02.1 伯克利 ===== */
+var BK=[['A',825,512,108,89],['B',560,353,25,17],['C',325,120,593,202],['D',417,138,375,131],['E',191,53,393,94],['F',373,22,341,24]];
+function bkView(v){$('bk-m').classList.toggle('on',v===0);$('bk-s').classList.toggle('on',v===1);
+  var h='<table class="dtable">';
+  if(v===0){h+='<tr><th>群体</th><th>申请</th><th>录取</th><th>录取率</th></tr><tr><td>男性 · 总体</td><td>2,691</td><td>1,198</td><td class="pct">44.5%</td></tr><tr class="hl"><td>女性 · 总体</td><td>1,835</td><td>557</td><td class="pct">30.3%</td></tr></table>';
+    $('bk-hint').textContent='一眼看去：男性录取率高出女性 14 个百分点——1973 年的伯克利因此被推上性别歧视的风口浪尖。但请点「按院系拆分」。'}
+  else{h+='<tr><th>系</th><th>男 申请/录取</th><th>男率</th><th>女 申请/录取</th><th>女率</th></tr>';
+    BK.forEach(function(r){var m=100*r[2]/r[1],f=100*r[4]/r[3];
+      h+='<tr'+(f>=m?' class="good"':'')+'><td>'+r[0]+'</td><td>'+r[1]+' / '+r[2]+'</td><td>'+m.toFixed(1)+'%</td><td>'+r[3]+' / '+r[4]+'</td><td class="pct">'+f.toFixed(1)+'%</td></tr>'});
+    h+='</table>';
+    $('bk-hint').textContent='绿色行＝女生录取率不低于男生的系（A/B/D/F）。总体 14 个百分点的差距来自申请结构——女生更多申请录取率低的 C/E 系。同一个数据，两个故事。'}
+  $('bk-table').innerHTML=h}
+
+/* ===== 02.2 伯克森 ===== */
+var B2=(function(){var r=rng(7),pts=[];for(var i=0;i<600;i++)pts.push([r(),r()]);return pts})();
+function pearson(pts){var n=pts.length,sx=0,sy=0,sxy=0,sx2=0,sy2=0;
+  pts.forEach(function(p){sx+=p[0];sy+=p[1];sxy+=p[0]*p[1];sx2+=p[0]*p[0];sy2+=p[1]*p[1]});
+  return(n*sxy-sx*sy)/Math.sqrt((n*sx2-sx*sx)*(n*sy2-sy*sy))}
+function bk2View(v){$('bk2-p').classList.toggle('on',v===0);$('bk2-h').classList.toggle('on',v===1);
+  var c=$('bk2-canvas'),x=c.getContext('2d');x.clearRect(0,0,520,300);
+  x.strokeStyle='#E7E3DA';x.beginPath();x.moveTo(30,10);x.lineTo(30,270);x.lineTo(510,270);x.stroke();
+  var hosp=B2.filter(function(p){return p[0]+p[1]>1.3});
+  B2.forEach(function(p){var X=30+p[0]*470,Y=270-p[1]*250;
+    x.fillStyle=v===0?'rgba(26,25,23,.28)':(p[0]+p[1]>1.3?'#9C3A2E':'rgba(26,25,23,.08)');
+    x.beginPath();x.arc(X,Y,2.4,0,7);x.fill()});
+  if(v===1){x.strokeStyle='#C08A80';x.setLineDash([5,4]);x.beginPath();
+    x.moveTo(30+0.3*470,270-250);x.lineTo(30+470,270-0.3*250);x.stroke();x.setLineDash([]);
+    x.fillStyle='#A8A29A';x.font='10px monospace';x.fillText('住院线：A+B > 1.3',340,52)}
+  var sel=v===0?B2:hosp,r=pearson(sel);
+  $('bk2-r').textContent=(r>=0?'+':'')+r.toFixed(2);
+  $('bk2-n').textContent=sel.length+' 人';
+  $('bk2-hint').textContent=v===0?'普通居民中，A、B 各自由独立的均匀随机数生成——它们之间没有任何因果链，相关系数 ≈ 0。切到「只住院中的人」看魔术。':'住院＝A 或 B 至少一个足够重。入选条件本身制造了负相关——医院不是随机样本，它是被"患病"筛选过的门。'}
+
+/* ===== 02.3 幸存者 ===== */
+var SV={avgAll:0,avgSurv:0,dead:0};
+function svGen(seed){var r=rng(seed),caps=[],dead=0;
+  for(var i=0;i<800;i++){var cap=1,alive=true;
+    for(var y=0;y<10;y++){if(r()<0.032){alive=false;break}cap*=1.07+(r()-0.5)*0.34}
+    if(!alive){dead++;cap=0}caps.push(cap)}
+  var sum=caps.reduce(function(a,b){return a+b},0);
+  var ssum=caps.filter(function(c){return c>0}).reduce(function(a,b){return a+b},0);
+  SV={avgAll:sum/800,avgSurv:ssum/(800-dead),dead:dead}}
+function svView(v){$('sv-a').classList.toggle('on',v===0);$('sv-s').classList.toggle('on',v===1);
+  $('sv-mul').textContent='×'+(v===0?SV.avgAll:SV.avgSurv).toFixed(2);
+  $('sv-ann').textContent=((Math.pow(SV.avgSurv,0.1)-1)*100).toFixed(1)+'%';
+  $('sv-dead').textContent=SV.dead+' 只';
+  $('sv-hint').textContent=v===0?'含全部 800 只（清盘者计 0）——这是真实世界，只是没人愿意这样统计。':'切到幸存者视角：平均资产魔术般变好——尽管没有任何一只基金因此变得更优秀。清盘的 '+SV.dead+' 只已从视野中永远消失。'}
+function svReset(){svGen(Math.floor(Math.random()*1e6));svView(1);toast('已重新生成一批基金')}
+svGen(12345);
+
+/* ===== 03.1 0.999… ===== */
+function n9Upd(){var n=+$('n9').value;$('n9-v').textContent='n = '+n;
+  $('n9-x').textContent='0.'+'9'.repeat(n);$('n9-gap').textContent='10⁻'+sup(n)}
+$('n9').oninput=n9Upd;n9Upd();
+function epsChallenge(){var e=parseFloat($('eps').value);
+  if(!(e>0&&e<1)){toast('给一个 0 到 1 之间的 ε');return}
+  var n=Math.min(14,Math.ceil(Math.log10(1/e)));
+  $('n9').value=n;n9Upd();
+  toast('n='+n+'：间距 10⁻'+sup(n)+' < ε。但只要你再给一个更小的 ε，它还得继续追——间距小于一切正数，只能等于 0。')}
+
+/* ===== 03.2 希尔伯特旅馆 ===== */
+var HP=0;
+function hotelRender(){var h='';
+  for(var i=1;i<=12;i++){var cls='room full',g='客人#'+i;
+    if(HP===1){if(i===1){cls='room empty';g='空'}else g='客人#'+(i-1)}
+    else if(HP===2){if(i%2){cls='room new';g='大巴#'+((i+1)/2)}else g='客人#'+(i/2)}
+    h+='<div class="'+cls+'"><div class="rn">R'+i+'</div><div class="rg">'+g+'</div></div>'}
+  h+='<div class="room full"><div class="rn">…</div><div class="rg">∞</div></div>';
+  $('hotel').innerHTML=h;
+  $('hotel-status').textContent=['状态：全部住满。','1 号房已空出——所有人只挪了一步。无穷 + 1 = 无穷，依然全部住满。','住客全部挪进偶数房，无穷多个奇数房空出——大巴上的无穷乘客全部入住。满房 + 无穷大巴 = 依然满房。'][HP]}
+function hotelNewGuest(){HP=Math.max(HP,1);hotelRender()}
+function hotelBus(){HP=2;hotelRender()}
+function hotelReset(){HP=0;hotelRender()}
+hotelRender();
+
+/* ===== 03.3 康托尔 ===== */
+function cantorGen(){var r=rng(Math.floor(Math.random()*1e6)),rows='',d='';
+  for(var k=1;k<=5;k++){var dig=[],j;
+    for(j=0;j<6;j++)dig.push(Math.floor(r()*10));
+    var line='r<sub>'+k+'</sub> = 0.';
+    for(j=0;j<6;j++)line+=(j===k-1?'<span class="diag">'+dig[j]+'</span>':dig[j]);
+    rows+=line+'<br>';
+    d+=(dig[k-1]+3)%10}
+  $('cantor-list').innerHTML=rows+'<b class="d">d = 0.'+d+'</b><br><span style="color:var(--ink3)">（第 k 位与 r<sub>k</sub> 的第 k 位必然不同）</span>'}
+cantorGen();
+
+/* ===== 04.1 列车同时性 ===== */
+var TR={t:0,run:false,v:0.5,ev:{h:0,o:0,t:0},end:1e9};
+function trainDraw(){var c=$('train-canvas'),x=c.getContext('2d');
+  var t=TR.t,vpx=TR.v*1.15,R=2.0*t;
+  x.fillStyle='#fff';x.fillRect(0,0,520,300);
+  x.strokeStyle='#C9C4BA';x.beginPath();x.moveTo(10,206);x.lineTo(510,206);x.stroke();
+  [[40],[230]].forEach(function(F){x.strokeStyle='#C08A80';x.lineWidth=1.4;
+    x.beginPath();x.arc(F[0],206,Math.max(1,R),0,7);x.stroke();
+    x.fillStyle='#9C3A2E';x.beginPath();x.arc(F[0],206,3.5,0,7);x.fill()});
+  var tx=40+vpx*t;
+  x.fillStyle='#F5F2EB';x.strokeStyle='#6E6A62';x.lineWidth=1.5;
+  x.fillRect(tx,160,190,46);x.strokeRect(tx,160,190,46);
+  x.fillStyle='#A8A29A';x.fillRect(tx+18,168,26,16);x.fillRect(tx+70,168,34,16);x.fillRect(tx+130,168,26,16);
+  [tx+24,tx+166].forEach(function(wx){x.fillStyle='#6E6A62';x.beginPath();x.arc(wx,208,4.5,0,7);x.fill()});
+  var opx=135+vpx*t;
+  x.fillStyle='#C9971F';x.beginPath();x.arc(opx,150,5,0,7);x.fill();
+  x.fillStyle='#6E6A62';x.font='10px monospace';x.fillText("O′",opx+8,150);
+  x.fillStyle='#3E6B8F';x.beginPath();x.arc(135,228,5,0,7);x.fill();
+  x.fillStyle='#6E6A62';x.fillText('O（站台）',108,246);
+  x.fillText('⚡',34,196);x.fillText('⚡',224,196);
+  x.fillStyle='#A8A29A';x.fillText('v = '+TR.v.toFixed(1)+'c →',tx+60,182)}
+function trainStep(){if(!TR.run)return;TR.t++;
+  var vpx=TR.v*1.15,opx=135+vpx*TR.t,R=2.0*TR.t;
+  if(!TR.ev.h&&R>=230-opx){TR.ev.h=1;$('train-status').textContent='O′（车上）：车头闪光先到 ✗——车上的人先看见车头亮'}
+  if(!TR.ev.o&&R>=95){TR.ev.o=1;$('train-status').textContent='O（站台）：两闪光同时到达 ✓'}
+  if(!TR.ev.t&&R>=opx-40){TR.ev.t=1;TR.end=TR.t+25;$('train-status').textContent='O′：车尾闪光后到。三位观察者，三种"同时"——它们都对。'}
+  trainDraw();
+  if(TR.t>TR.end||TR.t>400){TR.run=false;return}
+  requestAnimationFrame(trainStep)}
+function trainPlay(){if(TR.run)return;TR={t:0,run:true,v:TR.v,ev:{h:0,o:0,t:0},end:1e9};$('train-status').textContent='两圈光波正在扩散——O′ 迎向车头方向运动……';trainStep()}
+function trainReset(){TR.run=false;TR.t=0;TR.ev={h:0,o:0,t:0};TR.end=1e9;trainDraw();$('train-status').textContent='蓝点 = 站台观察者 O（静止于两击中间）· 金点 = 列车观察者 O′（随列车高速掠过）· 两圈光波从车头车尾同时扩散。'}
+$('train-v').oninput=function(){TR.v=+$('train-v').value/100;$('train-v-v').textContent=TR.v.toFixed(1)+'c'};
+trainReset();
+
+/* ===== 04.2 量子擦除 ===== */
+var ER={on:0,grp:0,dots:0,r:rng(11),iv:null};
+function erAdd(){var x=$('er-canvas').getContext('2d');
+  for(var i=0;i<5&&ER.dots<900;i++){ER.dots++;
+    var X,Y;
+    if(ER.on&&ER.grp){X=10+(Math.floor(ER.r()*5)*100+50)+(ER.r()-0.5)*24;Y=15+ER.r()*210;x.fillStyle='#9C3A2E'}
+    else{X=10+ER.r()*500;Y=15+ER.r()*210;x.fillStyle='rgba(26,25,23,.5)'}
+    x.fillRect(X,Y,2.2,2.2)}}
+function erRefresh(){$('er-b').classList.toggle('on',ER.on===1);$('er-g').classList.toggle('on',ER.grp===1);
+  $('er-canvas').getContext('2d').clearRect(0,0,520,240);ER.dots=0;
+  $('er-status').textContent=ER.on?(ER.grp?'按擦除器信号分组后：干涉条纹显现。条纹从不在屏幕上"直接"出现——它藏在你把两组数据对应起来的动作里。':'擦除器已在光子通过之后插入——但只要不按信号分组，屏幕依然只有均匀噪点。'):'光子正在积累命中点：路径信息被记录，结果是均匀噪点——没有条纹。';
+  if(!ER.iv)ER.iv=setInterval(erAdd,90)}
+function erToggle(){ER.on^=1;if(!ER.on)ER.grp=0;erRefresh()}
+function erGroup(){if(!ER.on){toast('先插入擦除器，再按信号分组');return}ER.grp^=1;erRefresh()}
+function erReset(){ER.on=0;ER.grp=0;erRefresh()}
+erRefresh();
+
+/* ===== 04.3 触摸 ===== */
+var TC={t:0,iv:null,rv:null};
+function tcShow(){var d=3.0-1.35*(1-Math.exp(-2.2*TC.t)),k=6.4*TC.t;
+  $('touch-d').textContent=d.toFixed(2)+' × 10⁻¹⁰ m';
+  $('touch-f').textContent=TC.t<=0.005?'—':'10^'+k.toFixed(1)+' 倍'}
+function pressStart(){if(TC.iv)return;if(TC.rv){clearInterval(TC.rv);TC.rv=null}
+  TC.iv=setInterval(function(){TC.t=Math.min(1,TC.t+0.025);tcShow()},30)}
+function pressEnd(){if(TC.iv){clearInterval(TC.iv);TC.iv=null}
+  TC.rv=setInterval(function(){TC.t=Math.max(0,TC.t-0.06);tcShow();if(TC.t<=0){clearInterval(TC.rv);TC.rv=null;tcShow()}},30)}
+
+/* ===== 05.1 停机 ===== */
+var HW=[
+['P1','for i = 1 to 10:\n    打印(i)',1,'循环 10 次后结束——有限循环，必停。'],
+['P2','while true:\n    打印("hi")',0,'没有任何出口——你一眼就看出来了。'],
+['P3','考拉兹(27)：\n若偶数 → 除以 2\n若奇数 → ×3+1\n直到回到 1',1,'27 经过 111 步回到 1，会停。但把 27 换成"任意 n"——至今无人能证（考拉兹猜想）。单个程序可判，通用程序不存在，正是下一幕的主题。']];
+(function(){var el=$('halt-warmup');
+  HW.forEach(function(w,i){var d=document.createElement('div');d.className='q-item';
+    d.innerHTML='<div class="q-no">'+w[0]+'</div><pre class="code" style="margin:8px 0;max-width:520px">'+w[1]+'</pre><div class="tf"><button class="b">会停</button><button class="b">不会停</button></div><div class="hint" style="display:none"></div>';
+    var bs=d.querySelectorAll('.b'),h=d.querySelector('.hint');
+    bs[0].onclick=function(){var ok=!!w[2];bs.forEach(function(b){b.className='b'});bs[0].className='b '+(ok?'sel-true':'sel-false');h.style.display='block';h.innerHTML=(ok?'✓ 对——':'✗ 不对——')+w[3]};
+    bs[1].onclick=function(){var ok=!w[2];bs.forEach(function(b){b.className='b'});bs[1].className='b '+(ok?'sel-true':'sel-false');h.style.display='block';h.innerHTML=(ok?'✓ 对——':'✗ 不对——')+w[3]};
+    el.appendChild(d)})})();
+function haltParadox(){$('halt-status').innerHTML='预言机对 P 判「会停」→ P 进入死循环；判「不会停」→ P 立即停机。<b>你怎么答都错。</b>所以：不存在能判定一切程序的通用预言机——图灵，1936。这不是"还没写出来"，是被证明永远写不出来。'}
+
+/* ===== 05.2 兰顿蚂蚁 ===== */
+var AN={g:null,W:104,H:66,ax:52,ay:33,dir:0,run:false,spd:20,steps:0};
+function antInit(){AN.g=new Uint8Array(AN.W*AN.H);AN.ax=52;AN.ay=33;AN.dir=0;AN.steps=0;
+  var x=$('ant-canvas').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,520,330);
+  $('ant-steps').textContent='0'}
+function antCell(x,y,col){var c=$('ant-canvas').getContext('2d');c.fillStyle=col;c.fillRect(x*5,y*5,5,5)}
+function antStep(){var i=AN.ay*AN.W+AN.ax,white=!AN.g[i];
+  if(white)AN.dir=(AN.dir+1)%4;else AN.dir=(AN.dir+3)%4;
+  AN.g[i]=AN.g[i]?0:1;
+  antCell(AN.ax,AN.ay,AN.g[i]?'#1A1917':'#fff');
+  if(AN.dir===0)AN.ay--;else if(AN.dir===1)AN.ax++;else if(AN.dir===2)AN.ay++;else AN.ax--;
+  AN.ax=(AN.ax+AN.W)%AN.W;AN.ay=(AN.ay+AN.H)%AN.H;AN.steps++}
+function antLoop(){if(!AN.run)return;
+  for(var k=0;k<AN.spd;k++)antStep();
+  var c=$('ant-canvas').getContext('2d');c.fillStyle='#9C3A2E';c.fillRect(AN.ax*5,AN.ay*5,5,5);
+  $('ant-steps').textContent=AN.steps.toLocaleString();
+  requestAnimationFrame(antLoop)}
+function antToggle(){AN.run=!AN.run;$('ant-play').textContent=AN.run?'⏸ 暂停':'▶ 开始';if(AN.run)antLoop()}
+function antSpeed(s){AN.spd=s;
+  var btns=document.querySelectorAll('.ant-ctl .act');
+  [1,2,3].forEach(function(ix){btns[ix].classList.toggle('on',[1,20,300][ix-1]===s)})}
+function antReset(){AN.run=false;$('ant-play').textContent='▶ 开始';antInit()}
+antInit();
+
+/* ===== 05.3 UB ===== */
+function ubOptimize(){$('ub-check').classList.add('rm');
+  $('ub-status').innerHTML='<b>GCC -O2：</b>检测到 dev 在判空之前已被解引用。按 C 标准（未定义行为条款）：这段代码里 dev 不可能为空 → 第二次检查恒为真 → <b>已安全移除</b>。dev 真的为空时，崩溃点恰好在你防御消失的地方。'}
+function ubReset(){$('ub-check').classList.remove('rm');$('ub-status').textContent='静态编译（-O0）：你的检查还在。'}
+
+/* ===== 06.1 波动实验 ===== */
+function poisson(r,lam){if(lam>30){var u=0;for(var i=0;i<12;i++)u+=r();u-=6;return Math.max(0,Math.round(lam+Math.sqrt(lam)*u))}
+  var L=Math.exp(-lam),k=0,p=1;do{k++;p*=r()}while(p>L);return k-1}
+function luriaRun(){var mu=+$('mu').value/1000,g=22,r=rng(20261030+ +$('mu').value),tubes=[],t,j,q;
+  for(t=0;t<120;t++){var res=0;
+    for(j=1;j<=g;j++){var lam=mu*Math.pow(2,j-1);
+      var m=poisson(r,lam);
+      for(q=0;q<m;q++)res+=Math.pow(2,g-j)}
+    tubes.push(res)}
+  var mean=tubes.reduce(function(a,b){return a+b},0)/120;
+  var vr=tubes.reduce(function(a,b){return a+b*b},0)/120-mean*mean;
+  $('ld-vm').textContent=(vr/mean).toFixed(1);
+  $('ld-jack').textContent=Math.max.apply(null,tubes).toLocaleString();
+  $('ld-hint').textContent='实测方差/均值 = '+(vr/mean).toFixed(1)+'，远大于 1——"头奖管"出现了：早期突变的克隆被指数分裂放大。若是"接触后诱导"，该比值应 ≈ 1（泊松）。结论：突变先于选择。'}
+$('mu').oninput=function(){$('mu-v').textContent=(+$('mu').value)+'×10⁻³'};
+
+/* ===== 06.2 VDJ ===== */
+function vdjShuffle(){var n=0,iv=setInterval(function(){n++;
+  $('vdj-v').textContent=1+Math.floor(Math.random()*40);
+  $('vdj-d').textContent=1+Math.floor(Math.random()*23);
+  $('vdj-j').textContent=1+Math.floor(Math.random()*6);
+  if(n>7){clearInterval(iv);
+    $('vdj-v').textContent='40';$('vdj-d').textContent='23';$('vdj-j').textContent='6';
+    $('vdj-hint').textContent='这一次抽中：V'+(1+Math.floor(Math.random()*40))+' — D'+(1+Math.floor(Math.random()*23))+' — J'+(1+Math.floor(Math.random()*6))+'，再加连接区随机性——这把"钥匙"在 10¹² 分之一的库里此刻才诞生，而它对应的病毒，你可能终生不会遇到。'}},80)}
+
+/* ===== 08.1 纽康姆 ===== */
+var NB={hist:{},total:0,n:0};
+function nbChoose(takeBoth){
+  var predictTakeBoth=(Math.random()<0.99)?takeBoth:!takeBoth;
+  var b2=predictTakeBoth?0:1000000;
+  var gain=(takeBoth?1000:0)+b2;
+  NB.total+=gain;NB.n++;
+  var key=takeBoth?'both':'only';NB.hist[key]=NB.hist[key]||{sum:0,n:0};
+  NB.hist[key].sum+=gain;NB.hist[key].n++;
+  var el2=$('nb2');
+  el2.classList.add('nb-open');
+  el2.querySelector('.nb-s').innerHTML='实际内容：<b>'+(b2?b2.toLocaleString()+' 元':'空的')+'</b>';
+  setTimeout(function(){el2.classList.remove('nb-open');el2.querySelector('.nb-s').textContent='? 元'},1600);
+  $('nb-total').textContent=NB.total.toLocaleString()+' 元';
+  $('nb-avg1').textContent=NB.hist.only?Math.round(NB.hist.only.sum/NB.hist.only.n).toLocaleString()+' 元':'—';
+  $('nb-avg2').textContent=NB.hist.both?Math.round(NB.hist.both.sum/NB.hist.both.n).toLocaleString()+' 元':'—';
+  $('nb-status').textContent='你'+(takeBoth?'两个都拿':'只拿 B2')+'。预测者（99% 准确）'+(predictTakeBoth?'预测你会都拿 → B2 被留空':'预测你只拿 B2 → B2 放入 100 万')+'。本轮到手 '+gain.toLocaleString()+' 元。'}
+
+/* ===== 08.2 阿莱 ===== */
+var AL={a:null,b:null};
+(function(){var el=$('allais-area');
+  var groups=[
+    {id:'a',title:'A 组 · 二选一',opts:[{t:'方案 A1',d:'100% 拿 100 万'},{t:'方案 A2',d:'10% 拿 500 万 · 89% 拿 100 万 · 1% 一无所获'}]},
+    {id:'b',title:'B 组 · 二选一',opts:[{t:'方案 B1',d:'11% 拿 100 万 · 89% 一无所获'},{t:'方案 B2',d:'10% 拿 500 万 · 90% 一无所获'}]}];
+  groups.forEach(function(g){
+    var d=document.createElement('div');d.className='al-group';
+    d.innerHTML='<div class="wg-sub">'+g.title+'</div>';
+    g.opts.forEach(function(o,i){
+      var b=document.createElement('button');b.className='act'+(i===0?' accent':'');b.textContent=o.t;
+      var s=document.createElement('span');s.className='al-d';s.textContent=' '+o.d;
+      var row=document.createElement('div');row.className='al-row';
+      b.onclick=function(){AL[g.id]=i;
+        d.querySelectorAll('.act').forEach(function(x){x.classList.remove('picked')});
+        b.classList.add('picked');alCheck()};
+      row.appendChild(b);row.appendChild(s);d.appendChild(row)});
+    el.appendChild(d)})})();
+function alCheck(){if(AL.a===null||AL.b===null){$('allais-status').textContent='两组都选完再看结论。';return}
+  var inconsistent=(AL.a===0&&AL.b===1);
+  if(inconsistent){$('allais-status').innerHTML='<b style="color:var(--true)">你刚刚同时做出了两个互相矛盾的选择。</b>两组只差同一个 0.89 概率项；按独立性公理，两次偏好必须同向。82% 的人和你一样——这不是你的错，是"确定性效应"在替你做决定。'}
+  else{$('allais-status').textContent='你的两次选择方向一致——在独立性公理下自洽（少数派）。'}}
+
+/* ===== 08.3 埃尔斯伯格 ===== */
+function ellPick(c){var r=Math.random(),win;
+  if(c==='r'){win=(r<0.5)}
+  else{var black=Math.floor(Math.random()*101);win=(r*100<black)}
+  $('urn-r').classList.toggle('sel',c==='r');$('urn-w').classList.toggle('sel',c==='w');
+  var detail=c==='r'?'50% 命中率，本轮'+(win?'中了 ✓':'没中 ✗'):('白罐本局实际构成：'+black+' 黑 / '+(100-black)+' 红 —— 本轮'+(win?'中了 ✓':'没中 ✗'));
+  $('ell-status').innerHTML='你从'+(c==='r'?'红':'白')+'罐抽球。'+detail+' 长期跑下来两罐期望几乎相同——但每次选择前，你仍更想摸红罐。'}
+
+/* ===== 07 误藏卡 ===== */
+var MYTHS=[
+{t:"舌头味觉地图",m:"舌头上有分区：舌尖尝甜、舌根尝苦、两侧尝酸咸。“鲜为人知”的身体地图。",v:"整个舌面的每个区域都能感知所有味道，敏感度只有细微差别。“味觉地图”来自对 1901 年一篇论文的误读，1942 年的原文其实只敢下很弱的结论。",e:"Collings, V. B. (1974), Human taste receptor thresholds.",p:92},
+{t:"人只用了 10% 的大脑",m:"普通人终其一生只开发了大脑的 10%，剩下 90% 是潜能。",v:"脑成像显示，即使睡眠中大脑绝大部分区域依然活跃；神经科学从未发现大片“闲置”的皮层。这个数字没有任何出处。",e:"Beyerstein, B. L. (1999), Whence Cometh the Myth of 10%?",p:95},
+{t:"玻璃是缓慢流动的液体",m:"老教堂的窗户下面厚上面薄——证明玻璃几百年来一直在往下流。",v:"玻璃是非晶态固体。古窗厚薄不匀源于冠形玻璃/圆筒法工艺，不是流动。对 2000 万年前火山玻璃的观测显示其室温“流速”在宇宙年龄尺度上都测不出。",e:"Zanotto, E. D. (1998), American Journal of Physics 66: 392.",p:78},
+{t:"微生物是细胞的 10 倍",m:"人体内的细菌数量是人体细胞的 10 倍，你更像一袋微生物。",v:"修正后的估计约 1.3 : 1。这是被引用最多、也被高估最多的生物学数字之一——一个错误数字统治了教科书十年。",e:"Sender, Fuchs & Milo (2016), PLoS Biology 14(8).",p:85},
+{t:"静脉血是蓝色的",m:"静脉里流着蓝血，接触空气才变红——所以手臂上看见青色的血管。",v:"血永远是红的：静脉血是暗红色。皮下静脉显青，是不同波长光在皮肤中被吸收与散射的物理结果，与血的颜色无关。",e:"Kienle, A. et al. (1996), Applied Optics 35(7).",p:80},
+{t:"饭后一小时才能游泳",m:"刚吃完饭就下水会抽筋溺水——流传了几代人的安全守则。",v:"没有可靠证据支持饭后游泳与抽筋的因果关系；红十字会等权威机构从未发布过这样的建议。它是被重复了太多次的“常识”。",e:"美国红十字会游泳安全指引（无此限制）。",p:70},
+{t:"金鱼只有 7 秒记忆",m:"金鱼的记忆只有 7 秒，转个身就把一切忘光。",v:"金鱼被反复证明能记住数月之久的觅食与条件反射任务。这个说法没有任何实验出处，来源不明。",e:"金鱼条件反射与记忆研究（动物认知文献）。",p:88},
+{t:"死后头发指甲继续生长",m:"人死后头发和指甲还会继续生长——墓地考古的常见叙事。",v:"不会。是尸体皮肤脱水收缩，把原本藏在皮下的毛根和甲床顶了出来，显得“变长”。没有任何细胞在继续分裂。",e:"法医学通识（遗体变化标准教材）。",p:75},
+{t:"爱因斯坦数学不及格",m:"连爱因斯坦数学都不及格——所以成绩差不代表没出息。",v:"他 15 岁就掌握了微积分。苏黎世理工入学考他只是法语等文科不及格，数学近乎满分。“不及格”是瑞士 6 分制高分被误读的产物。",e:"Einstein Archives（普林斯顿）；苏黎世联邦理工录取档案。",p:90},
+{t:"NASA 太空笔 vs 苏联铅笔",m:"NASA 花数百万研发太空笔，苏联人直接用铅笔。",v:"铅笔芯碎屑在纯氧舱里易燃且导电——阿波罗 1 号火灾后 NASA 明令规避。Fisher 太空笔是私营企业自费约 100 万美元研发，之后美苏都以约 2 美元/支采购。",e:"NASA 历史办公室官方澄清（history.nasa.gov）。",p:88},
+{t:"中世纪人相信地球是平的",m:"直到哥伦布，所有人都以为地球是平的，出海会掉下边缘。",v:"中世纪学者普遍知道大地是球形——哥伦布之争是“周长多大”，不是“圆不圆”。这一叙事是 19 世纪被华盛顿·欧文等人的作品发明的。",e:"Garwood, C. (2008), Flat Earth: The History of an Infamous Idea.",p:85},
+{t:"人的嗅觉只有狗的百万分之一",m:"人类嗅觉是灵长类的短板，远逊于犬类。",v:"人的嗅觉受体约 400 种，狗也差不多；对部分气味人的灵敏度反而更高。“人的嗅觉很糟”源自 19 世纪布罗卡一个未经验证的断言。",e:"McGann, J. P. (2017), Science 355: 549.",p:70},
+{t:"旅鼠集体跳海自杀",m:"旅鼠会周期性成群跳海自杀，为种群数量让路。",v:"1958 年迪士尼《白色荒野》里的“跳海”是摄制组把旅鼠赶下悬崖拍出来的。旅鼠会游泳迁徙，溺亡是意外，不是自杀。",e:"BBC Wildlife 对《White Wilderness》拍摄过程的调查。",p:82},
+{t:"死后指甲头发继续长是细胞活性",m:"有人进一步说：那证明死后细胞还能工作数天。",v:"没有任何细胞在继续分裂——只是皮肤脱水收缩把毛根和甲床顶出来，显得“变长”。法医学用它估算死亡时间，恰恰因为这是脱水标志。",e:"法医学通识（遗体变化标准教材）。",p:60},
+{t:"左撇子更聪明",m:"左撇子平均智商更高，达芬奇、爱因斯坦都是左撇子。",v:"大样本研究显示左利手与智商的相关性不存在或小到没有实用价值。它流行是因为“我左撇子=我聪明”的叙事自我选择。",e:"McManus, I. C., 左利手与智力综述（British Journal of Psychology）。",p:72},
+{t:"饭后一小时才能游泳",m:"刚吃完饭下水会抽筋溺水——流传几代人的安全守则。",v:"没有可靠证据支持饭后游泳与抽筋的因果关系；红十字会等权威机构从未发布过此类建议。它是被重复太多次的“常识”。",e:"美国红十字会游泳安全指引（无此限制）。",p:70}];;
+(function(){var h='';
+  MYTHS.forEach(function(m,i){
+    h+='<div class="flip-card" onclick="this.classList.toggle(\'flipped\')"><div class="flip-in">'+
+    '<div class="face"><div class="mn">误藏 NO.0'+(i+1)+'</div><h4>'+m.t+'</h4><div class="myth">'+m.m+'</div>'+
+    '<div class="popu"><div class="lb"><span>社会流传度</span><span>'+m.p+'%</span></div><div class="tr"><i style="width:'+m.p+'%"></i></div></div></div>'+
+    '<div class="face back"><div class="verdict">VERDICT · 误传</div><div class="truth">'+m.v+'</div><div class="ev">'+m.e+'</div></div>'+
+    '</div></div>'});
+  $('myth-grid').innerHTML=h})();
+
+/* ===== 初始化 ===== */
+renderQuiz();
+renderReport();
+bkView(0);bk2View(0);svView(0);
+</script>
+</body>
+</html>
