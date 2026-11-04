@@ -7,6 +7,12 @@ export async function GET() {
     { loc: `${SITE}/`, lastmod: new Date().toISOString().slice(0, 10), priority: '1.0' },
     { loc: `${SITE}/shijing/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.9' },
     { loc: `${SITE}/bowuguan/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.9' },
+    { loc: `${SITE}/about/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.6' },
+    { loc: `${SITE}/c/money/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.7' },
+    { loc: `${SITE}/c/decisions/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.7' },
+    { loc: `${SITE}/c/business/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.7' },
+    { loc: `${SITE}/c/self/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.7' },
+    { loc: `${SITE}/c/humanities/`, lastmod: new Date().toISOString().slice(0, 10), priority: '0.7' },
     ...[...all]
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
       .map(b => ({

@@ -5,6 +5,7 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { renderChartBlocks } from '../../../scripts/chart-svg.mjs';
 import { all } from '../../data/books.js';
 import knowledge from '../../data/knowledge.json';
+import thinSlugs from '../../data/thin-slugs.json';
 
 export function getStaticPaths() {
   return all.map(b => ({ params: { slug: b.slug }, props: b }));
@@ -140,6 +141,7 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={summary || title} />
+    {thinSlugs.includes(slug) && <meta name="robots" content="noindex,follow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

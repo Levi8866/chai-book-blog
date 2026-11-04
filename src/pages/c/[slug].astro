@@ -1,0 +1,69 @@
+---
+import { all } from '../../data/books.js';
+export function getStaticPaths() {
+  const cats = [
+    { slug: 'money', name: '投资与金钱', desc: '理财、周期、风险管理——钱的问题大多是行为问题，不是知识问题。', kw: ['钱','财富','投资','理财','周期','风险','金融','股票','基金','巴菲特','林奇','格雷厄','资产','储蓄','攒'] },
+    { slug: 'decisions', name: '决策与认知', desc: '偏差、概率、思维工具——把重要决定从凭感觉升级为有方法。', kw: ['思维','思考','认知','决策','偏差','概率','逻辑','清醒','直觉','黑天鹅','反脆弱','怪诞','对赌'] },
+    { slug: 'business', name: '商业与创造', desc: '创业、产品、组织——理解生意如何运转，理解价值从哪来。', kw: ['商业','创业','产品','增长','战略','竞争','营销','公司','组织','管理','经理','从0到1','黑客','规模'] },
+    { slug: 'self', name: '自我管理', desc: '习惯、专注、情绪——改变自己这件事，靠系统不靠意志力。', kw: ['习惯','自控','刻意练习','专注','深度工作','情绪','原子','意志','自律','精力'] },
+    { slug: 'humanities', name: '人文与科学', desc: '哲学、历史、科学史——在更长的时间尺度上理解世界与自己。', kw: ['哲学','历史','人类','文明','科学','禅','生命','沉思','简史','纪录片','启蒙','心智'] },
+  ];
+  return cats.map(c => ({ params: { slug: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const books = all.filter(b => {
+  const t = ((b.title||'') + (b.summary||'') + (b.author||'')).toLowerCase();
+  return cat.kw.some(k => t.includes(k.toLowerCase()));
+}).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+const SITE = 'https://chai-book-blog.pages.dev';
+const canon = SITE + '/c/' + cat.slug + '/';
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content={cat.desc} />
+<title>{cat.name} · 拆书沉浮</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+<meta name="theme-color" content="#141210" />
+<link rel="canonical" href={canon} />
+<meta property="og:title" content={cat.name + ' · 拆书沉浮'} />
+<meta property="og:description" content={cat.desc} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={SITE + '/og/og-default.png'} />
+<meta property="og:url" content={canon} />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  body { margin:0; background:#f7f2e9; color:#1d1812; font-family:-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; line-height:1.7; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 22px; }
+  .back { color:#6b6258; font-size:.9rem; }
+  h1 { font-size:1.9rem; margin:14px 0 8px; }
+  .desc { color:#6b6258; margin:0 0 8px; }
+  .count { color:#6b6258; font-size:.85rem; margin-bottom:28px; }
+  .card { display:block; background:#fffdf8; border:1px solid rgba(0,0,0,.06); border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+  .card:hover { border-color:#b4552d; }
+  .card b { font-size:1.02rem; }
+  .card .meta { color:#6b6258; font-size:.85rem; margin-top:4px; }
+  .card p { margin:6px 0 0; font-size:.9rem; color:#6b6258; }
+  @media (max-width:640px){ .wrap{padding:32px 16px} h1{font-size:1.5rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 拆书沉浮</a>
+  <h1>{cat.name}</h1>
+  <p class="desc">{cat.desc}</p>
+  <p class="count">共 {books.length} 篇拆书笔记</p>
+  {books.map(b => (
+    <a class="card" href={'/books/' + encodeURIComponent(b.slug) + '/'}>
+      <b>{b.title}</b>
+      <div class="meta">{b.author ? b.author + ' · ' : ''}{b.date}</div>
+      {b.summary && <p>{b.summary}</p>}
+    </a>
+  ))}
+</div>
+</body>
+</html>
