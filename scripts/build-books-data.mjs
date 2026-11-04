@@ -36,10 +36,11 @@ function extractMeta(md) {
     .join(' ')
     .trim();
   // 若还不行，退回老逻辑
-  if (!summary || summary.length < 5 || /^(作者|出版|体例|核心)[：:]/.test(summary)) {
+  if (!summary || summary.length < 5 || /^(作者|出版|体例|核心)[：:]/.test(summary) || /(?:教授|退休|开山者|大学)[^。]*$/.test(summary.slice(0,40)) ) {
     const coreMatch2 =
       md.match(/一句话核心[：:]\s*([^\n]+)/) ||
       md.match(/(?:^|\n)\s*[->]\s*(?:一句话核心|核心)[：:]\s*([^\n]+)/) ||
+      md.match(/\*{0,2}一句话核心\*{0,2}[：:]\s*([^\n]+)/) ||
       md.match(/核心[：:]\s*([^\n]+)/);
     summary = (coreMatch2 ? coreMatch2[1] : '')
       .replace(/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:].*$/gm, '')
@@ -55,6 +56,16 @@ function extractMeta(md) {
     const qm = md.match(/一句话核心[\s\S]{0,20}?\n\s*(?:>\s*)?["“]?([^\n">]+)/);
     if (qm && qm[1].trim().length > 8) summary = qm[1].trim().slice(0, 90);
   }
+  // P0-2 TL;DR 清洗：去元数据开头、截断过长、保证句末标点
+  summary = (summary || '')
+    .replace(/^(?:一句话核心\s*[：:]?|作者\s*[：:][^，。；\n]*[，。；]?|书名\s*[：:][^，。；\n]*[，。；]?)/, '')
+    .trim();
+  if (summary.length > 110) {
+    const cut = summary.slice(0, 105);
+    const lastStop = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('；'), cut.lastIndexOf('！'), cut.lastIndexOf('？'));
+    summary = lastStop > 30 ? cut.slice(0, lastStop + 1) : cut + '。';
+  }
+  if (summary && !/[。！？…」]$/.test(summary)) summary += '。';
   return { title, author, summary };
 }
 

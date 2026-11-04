@@ -84,7 +84,15 @@ function cleanMeta(md) {
     if (/^(?:书名|作者|出版|主题|日期|体例|来源|拆解类型|整理方式)\s*[：:]/.test(t)) return false;
     return true;
   });
-  return filtered.join('\n').replace(/^\s*---\s*\n+/, '').trim();
+  // P0-3 生产痕迹不出现在正文（保留在源文件，仅渲染层剔除）
+  const leakFree = filtered.filter(l => {
+    const t = l.trim();
+    if (!t) return true;
+    if (/^[-*>\s]*(?:拆解日期|拆解方式|底本|来源|整理|拆解类型|体例)\s*[：:]/.test(t)) return false;
+    if (/source\//.test(t)) return false;
+    return true;
+  });
+  return leakFree.join('\n').replace(/^\s*---\s*\n+/, '').trim();
 }
 
 let html = '';
@@ -107,6 +115,8 @@ if (mdFile) {
   const md = cleanMeta(raw);
   const processor = await createMarkdownProcessor();
   html = (await processor.render(md)).code;
+  // P0-5 每页唯一 h1：正文首个 h1 与页头重复，降级为 h2
+  html = html.replace(/<h1(\s[^>]*)?>/, '<h2$1 class="page-kicker">').replace(/<\/h1>/, '</h2>');
   // 包一层横向滚动容器，避免 table 直接 display:block 破坏布局
   html = html.replace(/<table>([\s\S]*?<\/table>)/g, '<div class="table-wrap">$1</div>');
   // 构建时渲染 ```chart 代码块为品牌风格内联 SVG（零运行时JS）
