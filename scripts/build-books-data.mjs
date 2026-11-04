@@ -40,7 +40,7 @@ function extractMeta(md) {
     const coreMatch2 =
       md.match(/一句话核心[：:]\s*([^\n]+)/) ||
       md.match(/(?:^|\n)\s*[->]\s*(?:一句话核心|核心)[：:]\s*([^\n]+)/) ||
-      md.match(/\*{0,2}一句话核心\*{0,2}[：:]\s*([^\n]+)/) ||
+      md.match(/\*{0,2}一句话(?:核心|主旨)\*{0,2}[：:]?\s*\*{0,2}([^\n*]+)/) ||
       md.match(/核心[：:]\s*([^\n]+)/);
     summary = (coreMatch2 ? coreMatch2[1] : '')
       .replace(/^(作者|出版|体例|来源|整理|拆解类型|日期)[：:].*$/gm, '')
