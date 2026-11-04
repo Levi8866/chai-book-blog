@@ -66,6 +66,16 @@ function extractMeta(md) {
     summary = lastStop > 30 ? cut.slice(0, lastStop + 1) : cut + '。';
   }
   if (summary && !/[。！？…」]$/.test(summary)) summary += '。';
+  // P2-4 DESC 兜底：摘要过短（<40字）时从正文首段补足到 40–160 区间
+  if (summary.length < 40) {
+    const para = md.split(/\n{2,}/).find(p => p.trim() && !p.trim().startsWith('#') && !p.trim().startsWith('>') && !p.trim().startsWith('-') && !/^[^：:]{1,12}[：:]/.test(p.trim().slice(0,14)));
+    if (para) {
+      const plain = para.replace(/[#*>`\-]/g, '').replace(/\s+/g, ' ').trim();
+      const merged = (summary + plain).slice(0, 120);
+      const stop = Math.max(merged.lastIndexOf('。'), merged.lastIndexOf('！'), merged.lastIndexOf('？'));
+      summary = stop > 45 ? merged.slice(0, stop + 1) : merged + '。';
+    }
+  }
   return { title, author, summary };
 }
 
@@ -96,6 +106,15 @@ if (fs.existsSync(BOOKS_DIR)) {
     if ((!title || title === 'null') && fmTitle) title = fmTitle.trim();
     if ((!author || author === 'null' || author === '?') && fmAuthor) author = fmAuthor.trim();
     if (!title || title === 'null') continue;
+    // P2-4 标题归一化：去 LIGHT_notes 前缀、英文名括注、体例词、日期尾巴（只影响展示与 meta，源文件不动）
+    title = title
+      .replace(/^LIGHT\\_?notes\s*[—-]\s*/i, '')
+      .replace(/\s*[（(][A-Za-z][^）)]*[）)]\s*/g, ' ')
+      .replace(/\s*[—-]\s*\d{4}-\d{2}-\d{2}.*$/,'')
+      .replace(/\s*(?:拆解笔记|拆书笔记|深拆笔记|轻拆笔记|结构化拆解笔记|轻拆|深拆|全文深拆)\s*$/,'')
+      .replace(/\\_/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
     // 标题归一化：缺《》书名号的自动补上（如「竞争战略：拆出…」→《竞争战略》：…）
     if (!title.includes('《')) {
       const m = title.match(/^([^：:·—-]{1,30})/);

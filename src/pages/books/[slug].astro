@@ -43,10 +43,19 @@ function catOf(b){
   return '通识';
 }
 const myCat = catOf(Astro.props);
-const relatedBooks = all
-  .filter(b => b.slug !== slug && catOf(b) === myCat)
-  .sort((a, b) => (b.date||'').localeCompare(a.date||''))
-  .slice(0, 3);
+// P2-3 内链去孤岛：同分类 3（按哈希轮转，不再固定取最新3）+ 同作者 1 + 哈希轮转补位至 6
+function hashOf(s){ let h=0; for (const c of String(s)) h=((h*31+c.charCodeAt(0))>>>0); return h; }
+const hSelf = hashOf(slug);
+const catPool = all.filter(b => b.slug !== slug && catOf(b) === myCat);
+const catRot = catPool.slice(hSelf % Math.max(catPool.length,1)).concat(catPool.slice(0, hSelf % Math.max(catPool.length,1)));
+const catPick = catRot.slice(0, 3);
+const myAuthor = (Astro.props.author||'').trim();
+const authorPick = myAuthor ? all.filter(b => b.slug !== slug && (b.author||'').trim() === myAuthor && !catPick.includes(b)).slice(0,1) : [];
+const picked = new Set([...catPick, ...authorPick].map(b => b.slug));
+const pool = all.filter(b => b.slug !== slug && !picked.has(b.slug));
+const poolRot = pool.slice(hSelf % Math.max(pool.length,1)).concat(pool.slice(0, hSelf % Math.max(pool.length,1)));
+const fillPick = poolRot.slice(0, Math.max(0, 6 - picked.size));
+const relatedBooks = [...catPick, ...authorPick, ...fillPick];
 
 // 读取该书拆书正文
 const booksDir = path.join(process.env.HOME, '.openclaw/workspace/books', slug);
@@ -169,31 +178,8 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         url: `https://chai-book-blog.pages.dev/books/${slug}/`,
         ...(summary ? { description: summary } : {}),
       },
-      ...(summary ? [{
-        '@context': 'https://schema.org',
-        '@type': 'Review',
-        itemReviewed: { '@type': 'Book', name: (title.match(/《([^》]+)》/) || [])[1] || title },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        author: { '@type': 'Organization', name: '拆书沉浮 · Levi认知策展' },
-        reviewBody: summary,
-        url: `https://chai-book-blog.pages.dev/books/${slug}/`,
-      }] : []),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `《${(title.match(/《([^》]+)》/) || [])[1] || title}》的核心观点是什么？`,
-            acceptedAnswer: { '@type': 'Answer', text: summary || title },
-          },
-          {
-            '@type': 'Question',
-            name: `在哪里能看到《${(title.match(/《([^》]+)》/) || [])[1] || title}》完整的拆书笔记？`,
-            acceptedAnswer: { '@type': 'Answer', text: `拆书沉浮（Levi认知策展）提供《${(title.match(/《([^》]+)》/) || [])[1] || title}》完整拆书笔记，把全书拆解为可复用的思维模型：https://chai-book-blog.pages.dev/books/${slug}/` },
-          },
-        ],
-      },
+      // P2-1 已删除批量 Review（全站五星评分属机器标记，伤整站信任）
+      // P2-1 已删除模板 FAQPage（同句换书名的批量问答，Google 忽略且伤信任）
     ])} />
     <script is:inline>
       // 防闪：在绘制前恢复主题偏好（默认暗色，可选 light）
