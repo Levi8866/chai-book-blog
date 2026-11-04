@@ -1,0 +1,74 @@
+---
+const title = '关于 · 拆书沉浮';
+const description = '拆书沉浮 · 认知策展：把一本书压成一页能用的判断';
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content={description} />
+<title>{title}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#141210" />
+<link rel="canonical" href="https://chai-book-blog.pages.dev/about/" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://chai-book-blog.pages.dev/og/og-default.png" />
+<meta property="og:url" content="https://chai-book-blog.pages.dev/about/" />
+<meta property="og:site_name" content="拆书沉浮 · 认知策展" />
+<meta name="twitter:card" content="summary_large_image" />
+<style is:global>
+  :root { --ink:#1d1812; --ink-2:#6b6258; --bg:#f7f2e9; --card:#fffdf8; --accent:#b4552d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; line-height:1.75; }
+  a { color:var(--accent); }
+</style>
+<style>
+.about{max-width:720px;margin:0 auto;padding:56px 22px}
+.about h1{font-size:2rem;margin:0 0 18px;letter-spacing:.04em}
+.about h2{font-size:1.2rem;margin-top:2.2em}
+.back{display:inline-block;margin-bottom:28px;color:var(--ink-2);text-decoration:none;font-size:.9rem}
+.pos{font-size:1.06rem}
+.note{color:var(--ink-2)}
+@media (max-width:640px){.about{padding:36px 18px}.about h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<section class="about">
+  <a class="back" href="/">← 返回拆书沉浮</a>
+  <h1>关于拆书沉浮</h1>
+  <p class="pos">我是 Levi。这里是我给自己搭的「第二书架」：把读过的好书压成一页能带走的判断，供自己反复调用，也分享给同样被信息淹没的人。</p>
+
+  <h2>为什么拆书</h2>
+  <p>书架满了，做决定的时候还是凭本能。读过的东西如果不被压成可调用的模型，就会在需要的那一刻失联。拆书是我的外置记忆：一本书只留下能改变行动的部分。</p>
+
+  <h2>一篇拆书是怎么做出来的</h2>
+  <ul>
+    <li><b>选书</b>：经管、认知、思维的经典与高分新书，优先追溯思想源头。</li>
+    <li><b>拆解</b>：全书过一遍，提取骨架、思维模型、使用边界与反例。</li>
+    <li><b>提炼</b>：每本书压成「一句话核心 + 可调用框架 + 边界盲点 + 一个今天能做的动作」。</li>
+    <li><b>边界标注</b>：书的适用条件和失效场景会明确写出——不确定的判断不冒充事实。</li>
+  </ul>
+
+  <h2>体例</h2>
+  <p>速拆（约 1500 字，工具书）· 深拆（4000–6000 字，主力）· 全文深拆（8000 字以上，逐章，用于经典）。每篇头部标注体例与预计阅读时长。</p>
+
+  <h2>代表作</h2>
+  <ul>
+    <li><a href="/books/antifragile/">《反脆弱》：从波动中受益的生存哲学</a></li>
+    <li><a href="/books/bi-de-lin-qi-de-cheng-gong-tou-zi/">《彼得·林奇的成功投资》：业余投资者的优势地图</a></li>
+    <li><a href="/books/zhi-jue-beng/">《直觉泵和其他思考工具》：把哲学变成思维工具箱</a></li>
+  </ul>
+
+  <h2>专题</h2>
+  <p><a href="/shijing/">财富十境</a> · <a href="/bowuguan/">反事实博物馆</a>——两个可以玩起来的长专题。</p>
+
+  <h2>更新节奏与订阅</h2>
+  <p>目前每日更新，节奏可能调整。追更用 <a href="/rss.xml">RSS</a>。</p>
+</section>
+</body>
+</html>

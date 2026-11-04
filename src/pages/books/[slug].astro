@@ -131,10 +131,16 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={summary || title} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#141210" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={summary || title} />
     <meta property="og:type" content="article" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={`https://chai-book-blog.pages.dev/og/${slug}.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`https://chai-book-blog.pages.dev/og/${slug}.png`} />
     <title>{title} · 拆书沉浮</title>
     <link rel="canonical" href={`https://chai-book-blog.pages.dev/books/${slug}/`} />
     <meta property="og:url" content={`https://chai-book-blog.pages.dev/books/${slug}/`} />
@@ -149,8 +155,10 @@ const readMinutes = plainText ? Math.max(3, Math.round(plainText.replace(/\s+/g,
         inLanguage: 'zh-CN',
         url: `https://chai-book-blog.pages.dev/books/${slug}/`,
         mainEntityOfPage: `https://chai-book-blog.pages.dev/books/${slug}/`,
-        ...(author ? { author: { '@type': 'Person', name: author } } : {}),
+        author: { '@type': 'Person', name: 'Levi', url: 'https://chai-book-blog.pages.dev/about/' },
         publisher: { '@type': 'Organization', name: '拆书沉浮' },
+        ...(date ? { dateModified: date } : {}),
+        image: `https://chai-book-blog.pages.dev/og/${slug}.png`,
       },
       {
         '@context': 'https://schema.org',
