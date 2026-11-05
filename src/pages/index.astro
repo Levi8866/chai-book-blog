@@ -4,6 +4,9 @@ const kbBooks = (knowledge && knowledge.books) || {};
 const books = await import('../data/books.js').catch(() => ({ all: [] }));
 const list = Array.isArray(books.all) ? books.all : [];
 const sorted = [...list].sort((a,b) => (b.date||'').localeCompare(a.date||''));
+// P2-6 首页瘦身：首屏只渲染最新 12 张，全量检索走 /search.json 懒加载
+const LATEST_COUNT = 12;
+const latest = sorted.slice(0, LATEST_COUNT);
 
 // ColaSkill 风格暖色封面色卡（奶油纸底上的暖色块）
 const palettes = [
@@ -332,7 +335,7 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
 
     <main>
       <div class="grid" id="grid">
-        {sorted.map((b) => {
+        {latest.map((b) => {
           const s = shade(b.slug);
           const fw = firstWord(b.title);
           const cat = catOf(b);
@@ -353,8 +356,9 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
           </a>
           );
         })}
+        <div class="grid-more-slot" id="grid-more"></div>
       </div>
-      <div class="no-result" id="no-result">没有匹配的策展，换个关键词试试。</div>
+      <div class="no-result" id="no-result" style="display:none">没有匹配的策展，换个关键词试试。</div>
     </main>
 
     <footer>
@@ -366,19 +370,48 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
     <script is:inline>
       (function(){
         var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+        var grid = document.getElementById('grid');
+        var moreSlot = document.getElementById('grid-more');
         var cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
         var input = document.getElementById('q');
         var empty = document.getElementById('no-result');
         var cat = '全部';
+        var fullIndex = null;   // 懒加载的全量索引
+        var expanded = false;   // 是否已渲染全量卡片
+        function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function cardHtml(b){
+          return '<a class="bk-card" href="/books/' + encodeURIComponent(b.slug) + '/" data-cat="' + esc(b.cat) + '" data-search="' + esc((b.title+' '+(b.author||'')+' '+(b.summary||'')+' '+b.cat).toLowerCase()) + '">'
+            + '<div class="bk-top"><div class="bk-tile">' + esc((b.title.match(/《([^》]+)》/)||[,'书'])[1].slice(0,1)) + '</div>'
+            + '<span class="bk-cat">' + esc(b.cat) + '</span></div>'
+            + '<h2>' + esc(b.title) + '</h2>'
+            + (b.summary ? '<p>' + esc(b.summary) + '</p>' : '')
+            + '<div class="bk-meta">' + (b.author ? '<span>' + esc(b.author) + '</span>' : '') + '<span>策展于 ' + esc(b.date) + '</span></div></a>';
+        }
+        function ensureExpanded(){
+          if (expanded || !moreSlot) return Promise.resolve();
+          return fetch('/search.json?v=2').then(r => r.json()).then(data => {
+            var known = {};
+            cards.forEach(function(c){ known[c.getAttribute('href')] = 1; });
+            var rest = data.filter(function(b){ return !known['/books/' + encodeURIComponent(b.slug) + '/']; });
+            moreSlot.insertAdjacentHTML('beforebegin', rest.map(cardHtml).join(''));
+            moreSlot.style.display = 'none';
+            cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
+            expanded = true;
+          }).catch(function(){ expanded = true; });
+        }
         function apply(){
           var q = (input.value||'').trim().toLowerCase(), shown = 0;
-          cards.forEach(function(c){
-            var ok = (cat==='全部' || c.getAttribute('data-cat')===cat)
-                  && (!q || (c.getAttribute('data-search')||'').indexOf(q) > -1);
-            c.style.display = ok ? '' : 'none';
-            if (ok) shown++;
+          var interactive = q || cat !== '全部';
+          var work = interactive ? ensureExpanded() : Promise.resolve();
+          work.then(function(){
+            cards.forEach(function(c){
+              var ok = (cat==='全部' || c.getAttribute('data-cat')===cat)
+                    && (!q || (c.getAttribute('data-search')||'').indexOf(q) > -1);
+              c.style.display = ok ? '' : 'none';
+              if (ok) shown++;
+            });
+            empty.style.display = shown ? 'none' : 'block';
           });
-          empty.style.display = shown ? 'none' : 'block';
         }
         pills.forEach(function(p){
           p.addEventListener('click', function(){
