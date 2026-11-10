@@ -31,6 +31,7 @@ const canon = SITE + '/c/' + cat.slug + '/';
 <link rel="canonical" href={canon} />
 <meta property="og:title" content={cat.name + ' · 拆书沉浮'} />
 <meta property="og:description" content={cat.desc} />
+    <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name: cat.name,description: cat.desc,url: 'https://chai-book-blog.pages.dev/c/' + cat.slug + '/',inLanguage:'zh-CN'})} />
 <meta property="og:type" content="website" />
 <meta property="og:image" content={SITE + '/og/og-default.png'} />
 <meta property="og:url" content={canon} />
