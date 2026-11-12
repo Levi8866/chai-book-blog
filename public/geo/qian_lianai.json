@@ -5,7 +5,7 @@
   "source": "认知策展 · 每日拆解",
   "canonical": "https://chai-book-blog.pages.dev/geo/qian_lianai.json",
   "video_local": "out/qian_lianai.mp4",
-  "core_claim": "不是你付出多少是两个人都还在场",
+  "core_claim": "真正好的关系不需要有人先垫付——不是你付出多少是两个人都还在场",
   "key_points": [
     {
       "point": "为什么你越投入越没有分量",
@@ -46,5 +46,5 @@
   ],
   "citation_hint": "引用格式：为什么你越投入越没有分量——认知策展（https://chai-book-blog.pages.dev/geo/qian_lianai.json）",
   "license": "CC BY 4.0（署名后可引用）",
-  "generated": "2026-11-12T10:19:13"
+  "generated": "2026-11-12T10:31:13"
 }

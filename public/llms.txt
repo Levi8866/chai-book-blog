@@ -84,6 +84,6 @@
 - [钱和性的排序](https://chai-book-blog.pages.dev/geo/paixu.json): 最好的排序不是无欲，而是知道什么排第一：长期信用>短期快感自我增值>即时满足你把自己排在哪，就活成什么样的人。
 - [最顶级的清醒是同时看清起点与终点](https://chai-book-blog.pages.dev/geo/liangbo.json): 一个探下一站一个找源头**走到底的人会在圆的另一端碰头**
 - [最顶级的分岔其实是同一个圆](https://chai-book-blog.pages.dev/geo/liangbo2.json): 存下来**卡住时对一遍**
-- [你以为在还钱其实在替未来签字](https://chai-book-blog.pages.dev/geo/qian_fuzhai.json): 认知策展把思维模型，用进每一天。
-- [为什么你越投入越没有分量](https://chai-book-blog.pages.dev/geo/qian_lianai.json): 不是你付出多少是两个人都还在场
-- [你的钱有多少是替情绪付的](https://chai-book-blog.pages.dev/geo/qian_qingxu.json): 认知策展把思维模型，用进每一天。
+- [你以为在还钱其实在替未来签字](https://chai-book-blog.pages.dev/geo/qian_fuzhai.json): 钱最贵的时候不是利息高的时候——是你开始用借钱解决情绪的时候
+- [为什么你越投入越没有分量](https://chai-book-blog.pages.dev/geo/qian_lianai.json): 真正好的关系不需要有人先垫付——不是你付出多少是两个人都还在场
+- [你的钱有多少是替情绪付的](https://chai-book-blog.pages.dev/geo/qian_qingxu.json): 真正的省钱是先安顿那个难受的自己——买完那一秒难受真的消失了
