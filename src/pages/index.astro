@@ -4,8 +4,8 @@ const kbBooks = (knowledge && knowledge.books) || {};
 const books = await import('../data/books.js').catch(() => ({ all: [] }));
 const list = Array.isArray(books.all) ? books.all : [];
 const sorted = [...list].sort((a,b) => (b.date||'').localeCompare(a.date||''));
-// P2-6 首页瘦身：首屏只渲染最新 12 张，全量检索走 /search.json 懒加载
-const LATEST_COUNT = 12;
+// 首屏服务端渲染一页 24 张（与前端 PAGE_SIZE 对齐），全量数据随页内联，无额外请求
+const LATEST_COUNT = 24;
 const latest = sorted.slice(0, LATEST_COUNT);
 
 // ColaSkill 风格暖色封面色卡（奶油纸底上的暖色块）
@@ -30,22 +30,16 @@ function firstWord(title){
 function shortTitle(t){
   return String(t).replace(/\s*[·:：-]?\s*(轻拆|拆书)笔记\s*/g, ' ').replace(/\s+/g,' ').trim() || String(t);
 }
-// 关键词自动归类（确定性映射，仅用于前端筛选）
+// 分类：读构建期写入的 category 字段（scripts/book-categories.mjs 是唯一真相），
+// 前端不再靠关键词瞎猜；缺失才兜底「通识」。
 function catOf(b){
-  const t = (b.title||'') + (b.summary||'') + (b.author||'');
-  const has = (...kws) => kws.some(k => t.includes(k));
-  if (has('钱','财富','投资','战略','竞争','纳瓦尔','商业','创业','增长')) return '财富商业';
-  if (has('习惯','自控','刻意练习','原子')) return '效率习惯';
-  if (has('心理','勇气','心流','情绪','幸福','被讨厌')) return '心理';
-  if (has('思维','思考','认知','黑天鹅','反脆弱','清醒','逻辑','决策','怪诞')) return '认知思维';
-  if (has('哲学','沉思','禅','生命','活出','冥想')) return '哲学人生';
-  if (has('健康','睡眠','衰老','长寿')) return '健康';
-  if (has('历史','人类','简史','文明','科学','纪录片')) return '历史科学';
+  if (b && b.category) return b.category;
   return '通识';
 }
 const cats = [];
 for (const b of sorted) { const c = catOf(b); if (!cats.includes(c)) cats.push(c); }
-const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学人生','历史科学','健康','通识'].filter(c => cats.includes(c));
+const CAT_ORDER = ['财富商业','认知思维','心理','效率习惯','哲学人生','历史科学','健康','通识'];
+const catOrder = CAT_ORDER.filter(c => cats.includes(c));
 ---
 
 <!doctype html>
@@ -70,16 +64,6 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://chai-book-blog.pages.dev/og/og-default.png" />
     <link rel="alternate" type="application/rss+xml" title="拆书沉浮 · Levi认知策展" href="/rss.xml" />
-    <script is:inline>
-      // 防闪：在绘制前恢复主题偏好（默认暗色，可选 light）
-      (function(){
-        try {
-          var t = localStorage.getItem('chaishu-theme');
-          if (t === 'light') document.documentElement.setAttribute('data-theme','light');
-          else if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
-        } catch(e){}
-      })();
-    </script>
     <style>
       /* ===== 双主题 CSS 变量：默认暗色（暗色学术+琥珀金），亮色为奶油纸配色 ===== */
       :root {
@@ -257,6 +241,23 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
         flex-wrap:wrap;
       }
       .bk-meta span + span::before { content:""; display:inline-block; width:1px; height:9px; background:var(--line); margin:0 8px; vertical-align:-1px; }
+      .pager {
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        flex-wrap:wrap; padding:36px 0 8px;
+      }
+      .pager button {
+        min-width:38px; height:38px; padding:0 12px; cursor:pointer;
+        font:inherit; font-size:14px; font-variant-numeric:tabular-nums;
+        color:var(--fg); background:transparent;
+        border:1px solid var(--line); border-radius:10px;
+        transition:border-color .18s, background .18s, color .18s;
+      }
+      .pager button:hover:not(:disabled):not(.on) { border-color:var(--accent); color:var(--accent); }
+      .pager button:disabled { opacity:.35; cursor:not-allowed; }
+      .pager button.on { color:#fff8e6; background:var(--accent); border-color:var(--accent); font-weight:600; }
+      .pager .ellipsis { color:var(--muted); padding:0 2px; user-select:none; }
+      .pager-info { text-align:center; color:var(--muted); font-size:13px; padding:0 0 40px; }
+      .pager:empty, .pager-info:empty { display:none; }
       .no-result { display:none; text-align:center; color:var(--muted); padding:60px 0; }
       footer {
         border-top:1px solid var(--line); background:var(--paper-2);
@@ -297,6 +298,10 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
     </style>
   </head>
   <body>
+    <script type="application/json" id="book-data" set:html={JSON.stringify(sorted.map(b => ({
+      slug: b.slug, title: shortTitle(b.title), author: b.author || '',
+      summary: b.summary || '', date: b.date || '', cat: catOf(b)
+    })))}></script>
     <nav>
       <div class="nav-in">
         <a class="brand" href="/">
@@ -357,8 +362,9 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
           </a>
           );
         })}
-        <div class="grid-more-slot" id="grid-more"></div>
       </div>
+      <nav class="pager" id="pager" aria-label="分页导航"></nav>
+      <div class="pager-info" id="pager-info"></div>
       <div class="no-result" id="no-result" style="display:none">没有匹配的策展，换个关键词试试。</div>
     </main>
 
@@ -372,78 +378,174 @@ const catOrder = ['财富商业','认知思维','心理','效率习惯','哲学�
       (function(){
         var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
         var grid = document.getElementById('grid');
-        var moreSlot = document.getElementById('grid-more');
-        var cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
+        var pager = document.getElementById('pager');
+        var pagerInfo = document.getElementById('pager-info');
         var input = document.getElementById('q');
         var empty = document.getElementById('no-result');
+        var themeBtn = document.getElementById('theme-toggle');
+        var root = document.documentElement;
+
+        var PAGE_SIZE = 24;     // 每页 24 本
+        var page = 1;
         var cat = '全部';
-        var fullIndex = null;   // 懒加载的全量索引
-        var expanded = false;   // 是否已渲染全量卡片
-        function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+        // ===== 全量书目：构建期内联到页面，不额外发请求 =====
+        var ALL = [];
+        try {
+          var node = document.getElementById('book-data');
+          if (node) ALL = JSON.parse(node.textContent || '[]') || [];
+        } catch(e){ ALL = []; }
+        ALL = ALL.map(function(b){
+          b.search = ((b.title||'') + ' ' + (b.author||'') + ' ' + (b.summary||'') + ' ' + (b.cat||'')).toLowerCase();
+          return b;
+        });
+
+        function esc(s){
+          return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        // 与 Astro 端一致的暖色卡色（避免第 2 页起卡片无配色）
+        var PALETTES = [
+          { bg:'#ce8a39', fg:'#fff8e6' },
+          { bg:'#a4481a', fg:'#fffbf5' },
+          { bg:'#683159', fg:'#f4eddd' },
+          { bg:'#442d22', fg:'#efdcc2' },
+          { bg:'#447ac8', fg:'#fffbf5' },
+          { bg:'#b4a082', fg:'#201914' }
+        ];
+        function shade(slug){
+          var h = 0, str = String(slug);
+          for (var i = 0; i < str.length; i++) h = (h*31 + str.charCodeAt(i)) >>> 0;
+          return PALETTES[h % PALETTES.length];
+        }
+        function firstWord(title){
+          var m = String(title).match(/《([^》]+)》/);
+          return (m ? m[1] : String(title).trim()).slice(0,1) || '书';
+        }
+
+        // Astro scoped CSS：真实卡片的样式靠 data-astro-cid-* 属性命中，
+        // JS 动态生成的卡片必须带上同一属性，否则第 2 页起卡片会变成无样式纯文本。
+        var CID = (function(){
+          var el = document.querySelector('.bk-card');
+          if (!el) return '';
+          var attrs = el.attributes;
+          for (var i = 0; i < attrs.length; i++){
+            if (attrs[i].name.indexOf('data-astro-cid-') === 0) return attrs[i].name;
+          }
+          return '';
+        })();
+        // 把 scope 属性附加到每个标签上
+        function scopeAttrs(s){
+          if (!CID) return s;
+          return s.replace(/<(a|div|span|h2|p)\b/g, function(tag){ return tag + ' ' + CID; });
+        }
+
         function cardHtml(b){
-          return '<a class="bk-card" href="/books/' + encodeURIComponent(b.slug) + '/" data-cat="' + esc(b.cat) + '" data-search="' + esc((b.title+' '+(b.author||'')+' '+(b.summary||'')+' '+b.cat).toLowerCase()) + '">'
-            + '<div class="bk-top"><div class="bk-tile">' + esc((b.title.match(/《([^》]+)》/)||[,'书'])[1].slice(0,1)) + '</div>'
+          var s = shade(b.slug);
+          var fw = firstWord(b.title);
+          var html = '<a class="bk-card" href="/books/' + encodeURIComponent(b.slug) + '/"'
+            + ' data-cat="' + esc(b.cat) + '" data-search="' + esc(b.search) + '">'
+            + '<div class="bk-top"><div class="bk-tile" style="background:' + s.bg + ';color:' + s.fg + '">' + esc(fw) + '</div>'
             + '<span class="bk-cat">' + esc(b.cat) + '</span></div>'
             + '<h2>' + esc(b.title) + '</h2>'
             + (b.summary ? '<p>' + esc(b.summary) + '</p>' : '')
-            + '<div class="bk-meta">' + (b.author ? '<span>' + esc(b.author) + '</span>' : '') + '<span>策展于 ' + esc(b.date) + '</span></div></a>';
+            + '<div class="bk-meta">' + (b.author ? '<span>' + esc(b.author) + '</span>' : '')
+            + '<span>策展于 ' + esc(b.date) + '</span></div></a>';
+          return scopeAttrs(html);
         }
-        function ensureExpanded(){
-          if (expanded || !moreSlot) return Promise.resolve();
-          return fetch('/search.json?v=2').then(r => r.json()).then(data => {
-            var known = {};
-            cards.forEach(function(c){ known[c.getAttribute('href')] = 1; });
-            var rest = data.filter(function(b){ return !known['/books/' + encodeURIComponent(b.slug) + '/']; });
-            moreSlot.insertAdjacentHTML('beforebegin', rest.map(cardHtml).join(''));
-            moreSlot.style.display = 'none';
-            cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
-            expanded = true;
-          }).catch(function(){ expanded = true; });
-        }
-        function apply(){
-          var q = (input.value||'').trim().toLowerCase(), shown = 0;
-          var interactive = q || cat !== '全部';
-          var work = interactive ? ensureExpanded() : Promise.resolve();
-          work.then(function(){
-            cards.forEach(function(c){
-              var ok = (cat==='全部' || c.getAttribute('data-cat')===cat)
-                    && (!q || (c.getAttribute('data-search')||'').indexOf(q) > -1);
-              c.style.display = ok ? '' : 'none';
-              if (ok) shown++;
-            });
-            empty.style.display = shown ? 'none' : 'block';
+
+        function filtered(){
+          var q = (input.value || '').trim().toLowerCase();
+          return ALL.filter(function(b){
+            return (cat === '全部' || b.cat === cat) && (!q || (b.search || '').indexOf(q) > -1);
           });
         }
+
+        // 页码序列：首末页 + 当前页前后各一页，其余用省略号
+        function pageSeq(total, cur){
+          var out = [];
+          for (var i = 1; i <= total; i++){
+            if (i === 1 || i === total || Math.abs(i - cur) <= 1) out.push(i);
+            else if (out[out.length-1] !== '...') out.push('...');
+          }
+          return out;
+        }
+
+        // 唯一的渲染函数（此前被同名主题函数覆盖，导致点击分类无反应）
+        function renderList(){
+          var list = filtered();
+          var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+          if (page > totalPages) page = totalPages;
+          if (page < 1) page = 1;
+
+          var slice = list.slice((page-1) * PAGE_SIZE, page * PAGE_SIZE);
+          grid.innerHTML = slice.map(cardHtml).join('');
+          empty.style.display = list.length ? 'none' : 'block';
+
+          if (totalPages <= 1){
+            pager.innerHTML = '';
+            pagerInfo.innerHTML = list.length ? ('共 ' + list.length + ' 本') : '';
+            return;
+          }
+
+          var html = '<button type="button" data-go="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="上一页">←</button>';
+          pageSeq(totalPages, page).forEach(function(p){
+            if (p === '...') html += '<span class="ellipsis">…</span>';
+            else html += '<button type="button" data-go="' + p + '"' + (p === page ? ' class="on" aria-current="page"' : '') + '>' + p + '</button>';
+          });
+          html += '<button type="button" data-go="' + (page + 1) + '"' + (page === totalPages ? ' disabled' : '') + ' aria-label="下一页">→</button>';
+          pager.innerHTML = html;
+          pagerInfo.innerHTML = '第 ' + page + ' / ' + totalPages + ' 页 · 共 ' + list.length + ' 本';
+        }
+
+        function scrollToGrid(){
+          var main = document.querySelector('#grid');
+          if (main && main.scrollIntoView) main.scrollIntoView({ behavior:'smooth', block:'start' });
+        }
+
+        pager.addEventListener('click', function(e){
+          var btn = e.target.closest('button[data-go]');
+          if (!btn || btn.disabled) return;
+          page = parseInt(btn.getAttribute('data-go'), 10) || 1;
+          renderList();
+          scrollToGrid();
+        });
+
+        // 点击分类：重渲染并滚回列表（修「点了不跳」的核心）
         pills.forEach(function(p){
           p.addEventListener('click', function(){
             pills.forEach(function(x){ x.classList.remove('on'); });
             p.classList.add('on');
             cat = p.getAttribute('data-cat');
-            apply();
+            page = 1;
+            renderList();
+            scrollToGrid();
           });
         });
-        input.addEventListener('input', apply);
 
-        // 主题切换：暗色为默认；手动选择覆盖系统偏好并存 localStorage
-        var btn = document.getElementById('theme-toggle');
-        var root = document.documentElement;
+        var qtimer = null;
+        input.addEventListener('input', function(){
+          clearTimeout(qtimer);
+          qtimer = setTimeout(function(){ page = 1; renderList(); }, 180);
+        });
+
+        // ===== 主题切换 =====
         function sysPrefersLight(){
           return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
         }
-        function render(){
-          var t = root.getAttribute('data-theme');
-          var light = t === 'light' || (!t && sysPrefersLight());
-          // 图标显隐由 CSS 按 data-theme 控制
-        }
-        btn.addEventListener('click', function(){
+        themeBtn.addEventListener('click', function(){
           var t = root.getAttribute('data-theme');
           var light = t === 'light' || (!t && sysPrefersLight());
           var next = light ? 'dark' : 'light';
           root.setAttribute('data-theme', next);
           try { localStorage.setItem('chaishu-theme', next); } catch(e){}
-          render();
         });
-        render();
+
+        // 首次挂载：支持 ?page=N 深链
+        var mp = 0;
+        try { mp = parseInt(new URLSearchParams(location.search).get('page'), 10); } catch(e){}
+        page = (mp && mp > 0) ? mp : 1;
+        renderList();
       })();
     </script>
   </body>
