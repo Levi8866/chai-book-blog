@@ -21,6 +21,6 @@ if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
   exit 1
 fi
 
-npx wrangler pages deploy dist --project-name chai-book-blog --commit-dirty=true
+npx wrangler pages deploy dist --project-name chai-book-blog --branch=master --commit-dirty=true
 
 echo "✅ 部署完成: https://chai-book-blog.pages.dev/"

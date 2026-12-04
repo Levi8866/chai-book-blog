@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# 2026-11-21 Vex: 1.9G 主机上 Astro build 与 gateway 抢内存会被 OOM 杀（日志停在 Building static entrypoints）。显式限堆。
+# 2026-11-26 实测：exec 宿主内存限额约 492MiB，640 堆的 astro build 起步即被 SIGKILL（11-24 起连续 3 天发布全灭）。
+# 440 堆 + 直调 astro（跳过 npm 包装层）实测 138 页 7.6s 构建成功。勿回调 640。
+export NODE_OPTIONS=" --max-old-space-size=440"
 # 拆书发布+部署一体化脚本（A方案：从 agentTurn 剥出的独立发布步骤）
 #
 # 职责：拆书归档完成后，独立执行「博客构建部署 + 生成4平台发布草稿 + 线上校验」
@@ -67,7 +71,8 @@ if [ -n "$SLUG" ]; then
 fi
 
 # ③ Astro 构建（build 会清空 dist/，故草稿必须放在 build 之后生成）
-run npm run build
+# 2026-11-26: 直调 astro.js，省掉 npm 包装层 ~60-100MB，降低撞 exec 内存限额风险
+run node ./node_modules/astro/astro.js build
 
 # ②b 生成发布草稿（若需要）——必须在 build 后，否则 dist/publish 被清掉
 if [ "$NEED_DRAFT" = "yes" ]; then
@@ -82,15 +87,36 @@ else
   echo "[$(ts)] 跳过草稿生成（--deploy-only）" >&2
 fi
 
-# ④ 部署到 Cloudflare Pages（token 来自 .cf-token）
-export CLOUDFLARE_API_TOKEN="$(cat .cf-token)"
-run npx wrangler pages deploy dist --project-name chai-book-blog --commit-dirty=true
+# ④ 部署到 Cloudflare Pages（直传 API，替代 wrangler）
+# 为什么不用 wrangler（2026-11-18 实测）：本机 1.9G 内存、gateway 常驻 ~1.1G，
+# `wrangler pages deploy` 各形式均被宿主内存上限杀死（467–581 MiB 即挂），
+# 且 --api-token 参数不被当前版本接受。改用 scripts/cf-pages-upload.mjs：
+# 先上传全部资源（服务端按 hash 去重，未变化的文件秒过）→ 再创建部署。
+if [ "${SKIP_UPLOAD:-0}" = "1" ]; then
+  echo "[$(ts)] ⏭ 跳过上传（SKIP_UPLOAD=1），直接用现有 manifest 建部署" >&2
+  run node scripts/cf-pages-upload.mjs --dist dist --project chai-book-blog --branch master --manifest-only
+else
+  run node scripts/cf-pages-upload.mjs --dist dist --project chai-book-blog --branch master --max-batch-mb 8
+fi
 
 # ⑤ 线上校验
 COVER="$([ "$NEED_DRAFT" = "yes" ] && [ -n "$SLUG" ] && echo "books/$SLUG/" || echo "")"
-HTTP=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://chai-book-blog.pages.dev/$COVER")
-echo "[$(ts)] 线上校验 $COVER -> HTTP $HTTP" >&2
-[ "$HTTP" = "200" ] && echo "ONLINE_OK" >&2 || { echo "⚠️ 线上返回 $HTTP（可能仍需CDN传播，稍后再查）" >&2; }
+HTTP=$(curl -s -o /tmp/online-check-$$.html -w "%{http_code}" --max-time 20 "https://chai-book-blog.pages.dev/$COVER")
+# 2026-11-26: 本站对任意未知 slug 返回 200+首页（软404，已用假 slug 实测），单看 HTTP 200 不能证明页面上线。
+# 与首页内容比对：完全一致 = 软404 = 未上线。
+SOFT404="no"
+if [ -n "$COVER" ] && [ "$HTTP" = "200" ]; then
+  curl -s --max-time 20 "https://chai-book-blog.pages.dev/" -o /tmp/online-home-$$.html
+  if cmp -s /tmp/online-check-$$.html /tmp/online-home-$$.html; then SOFT404="yes"; fi
+  rm -f /tmp/online-home-$$.html
+fi
+echo "[$(ts)] 线上校验 $COVER -> HTTP $HTTP soft404=$SOFT404" >&2
+if [ "$HTTP" = "200" ] && [ "$SOFT404" = "no" ]; then
+  echo "ONLINE_OK" >&2
+else
+  echo "⚠️ 线上校验未过（HTTP=$HTTP soft404=$SOFT404，可能CDN传播中或页面未上线，稍后再查）" >&2
+fi
+rm -f /tmp/online-check-$$.html
 
 echo "[$(ts)] ✅ 发布+部署完成" >&2
 echo "DONE"
