@@ -61,8 +61,8 @@ const relatedBooks = [...catPick, ...authorPick, ...fillPick];
 // 读取该书拆书正文
 const booksDir = path.join(process.env.HOME, '.openclaw/workspace/books', slug);
 const files = fs.existsSync(booksDir) ? fs.readdirSync(booksDir) : [];
-let mdFile = files.find(f => f === 'LIGHT_notes.md')
-  || files.find(f => f.endsWith('formatted.md'))
+let mdFile = files.find(f => f.endsWith('formatted.md')) || files.find(f => f === 'book.md')
+  || files.find(f => f === 'LIGHT_notes.md')
   || files.find(f => f.endsWith('.md') && f !== 'models.md');
 
 // 清理拆书笔记正文的元信息行，只保留可读正文

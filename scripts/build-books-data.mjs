@@ -2,6 +2,7 @@
 // 执行: node scripts/build-books-data.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { classify } from './book-categories.mjs';
 
 const BOOKS_DIR = path.join(process.env.HOME, '.openclaw/workspace/books');
 const OUT = path.join(process.cwd(), 'src/data/books.js');
@@ -90,7 +91,9 @@ if (fs.existsSync(BOOKS_DIR)) {
     let mdPath = null;
     // 优先 formatted（通常含最完整 meta）
     mdPath = files.find(f => f.endsWith('formatted.md'));
-    // 其次 LIGHT_notes
+    // 其次深拆全文 book.md（2026-12-01：LIGHT 兜底版不得顶替深拆正文）
+    if (!mdPath) mdPath = files.find(f => f === 'book.md');
+    // 再其次 LIGHT_notes
     if (!mdPath) mdPath = files.find(f => f === 'LIGHT_notes.md');
     // 再其次任意主 md
     if (!mdPath) mdPath = files.find(f => f.endsWith('.md') && f !== 'models.md' && f !== 'LIGHT_notes.md');
@@ -126,7 +129,8 @@ if (fs.existsSync(BOOKS_DIR)) {
       title,
       author,
       summary,
-      date: fs.statSync(dir).mtime.toISOString().slice(0, 10)
+      date: fs.statSync(dir).mtime.toISOString().slice(0, 10),
+      category: classify(slug, title, summary).category
     });
   }
 }
@@ -138,4 +142,16 @@ const uniq = results.filter(r => (seen.has(r.slug) ? false : (seen.add(r.slug), 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, `export const all = ${JSON.stringify(uniq, null, 2)};\n`);
 console.log(`已生成 ${uniq.length} 本书数据 -> ${OUT}`);
+
+// 分类覆盖检查：走兜底（未登记进 CATEGORY_MAP）的书列出来，提醒补表
+const fallback = uniq.filter(b => classify(b.slug, b.title, b.summary).source === 'default');
+if (fallback.length) {
+  console.log(`\n⚠️ ${fallback.length} 本书未登记分类，暂落「通识」，建议补进 scripts/book-categories.mjs：`);
+  fallback.forEach(b => console.log(`   - ${b.slug} | ${b.title}`));
+} else {
+  console.log(`\n✅ 分类全命中（${uniq.length} 本，无兜底）`);
+}
+const dist = {};
+uniq.forEach(b => { dist[b.category] = (dist[b.category] || 0) + 1; });
+console.log('分类分布: ' + Object.entries(dist).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · '));
 uniq.forEach(b => console.log(` - ${b.title} | 作者:${b.author||'?'} | 核心:${(b.summary||'').slice(0,30)}`));
