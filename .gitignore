@@ -18,3 +18,9 @@ npm-debug.log*
 
 # system
 .DS_Store
+
+# token 备份与历史脚本/页面备份（本地保留，禁止提交）
+.cf-token*
+.ms-token*
+*.bak-*
+src/pages/_backups/
